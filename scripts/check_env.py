@@ -105,20 +105,10 @@ def main() -> int:
     if skip_claude:
         print("    (bỏ qua lời gọi claude -p do --skip-claude)")
     else:
-        cenv = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-        try:
-            p = run(["claude", "-p", "ok", "--output-format", "json", "--model", "haiku"], timeout=180, env=cenv)
-            d = json.loads(p.stdout) if p.stdout.strip() else {}
-            check("claude -p (haiku) exit 0", p.returncode == 0 and not d.get("is_error"), f"exit={p.returncode}")
-            schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"],
-                      "additionalProperties": False}
-            p = run(["claude", "-p", "Trả về ok=true.", "--output-format", "json", "--model", "haiku",
-                     "--json-schema", json.dumps(schema)], timeout=180, env=cenv)
-            d = json.loads(p.stdout) if p.stdout.strip() else {}
-            so = d.get("structured_output")
-            check("claude -p --json-schema → structured_output", isinstance(so, dict) and "ok" in so, str(so))
-        except FileNotFoundError:
-            check("claude CLI", False, "không tìm thấy trong PATH")
+        sys.path.insert(0, str(ROOT / "src"))
+        from aiops.claude_runner import smoke_test  # mọi lời gọi claude -p đi qua claude_runner (TC-AI-05)
+        ok, detail = smoke_test()
+        check("claude -p (gói Pro) chạy được và trả structured_output", ok, detail)
 
     # 8. venv + thư viện, git
     venv_py = ROOT / ".venv" / "Scripts" / "python.exe"

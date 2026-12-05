@@ -13,3 +13,4 @@ data/inbox/processed/
 .DS_Store
 Thumbs.db
 .tmp_lark/
+logs/

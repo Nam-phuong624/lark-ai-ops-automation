@@ -1,14 +1,73 @@
-# 06 — Hướng dẫn sử dụng (Claude Code hoàn thiện ở P10)
+# 06 — Hướng dẫn sử dụng hệ thống Mẫu Xanh AI Ops
 
-Yêu cầu khi viết: tối đa 2 trang, viết cho người **không chuyên kỹ thuật**, mỗi việc là 3–5 bước đánh số,
-có ví dụ lệnh thật và ảnh/mô tả kết quả mong đợi.
+Dành cho nhân viên kế toán, bán hàng, vận hành và quản lý. Không cần biết lập trình. Toàn bộ số liệu là **dữ liệu giả lập**.
 
-## Dàn ý bắt buộc
-1. Bot làm được gì (1 đoạn) + bảng 5 lệnh.
-2. Gửi hóa đơn cho hệ thống (qua email mô phỏng và qua `/hoadon`).
-3. Duyệt chi trên Lark Approval (trên điện thoại và máy tính).
-4. Xem báo cáo ngày, hiểu các chỉ số (doanh thu thuần, ROAS, chi phí/đơn, dòng tiền) bằng lời đơn giản.
-5. Xử lý giao dịch "Lệch / Không tìm thấy" và công nợ quá hạn.
-6. Góp ý việc lặp lại bằng `/gopy` — viết thế nào cho rõ (ví dụ tốt / chưa tốt).
-7. Dùng Claude trong công việc hằng ngày an toàn: không dán dữ liệu cá nhân, dữ liệu tài chính thật; luôn kiểm tra lại số liệu.
-8. Khi bot không trả lời: các bước tự kiểm tra và người liên hệ.
+## 1. Bot làm được gì
+Bot **Mẫu Xanh AI Ops** nằm trong nhóm chat **"Mẫu Xanh – AI Ops"** trên Lark. Bạn gõ lệnh vào nhóm, bot trả lời bằng một
+thẻ có nút **Mở Base Mẫu Xanh** để xem chi tiết. Mỗi sáng 08:00 bot tự gửi thẻ báo cáo của ngày hôm trước.
+
+| Lệnh | Dùng khi | Ví dụ | Thời gian trả lời |
+|---|---|---|---|
+| `/trogiup` | Quên lệnh | `/trogiup` | vài giây |
+| `/baocao [ngày]` | Xem số liệu một ngày (mặc định hôm qua) | `/baocao 2026-11-20` | ≤ 30 giây |
+| `/doisoat` | Xem tiền vào/ra chưa khớp và công nợ quá hạn | `/doisoat` | ≤ 30 giây |
+| `/hoadon <nội dung>` | Ghi một hóa đơn vào sổ ngay | `/hoadon HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Số: …` | ≤ 90 giây |
+| `/gopy <mô tả>` | Đề xuất tự động hóa một việc bạn làm lặp lại | `/gopy Mỗi sáng em copy số đơn từ 3 sàn sang Excel mất 20 phút` | ≤ 90 giây |
+
+## 2. Gửi hóa đơn cho hệ thống
+**Cách A — qua email (mô phỏng):** hóa đơn email được lưu thành file `.txt` trong thư mục `data/inbox/`.
+1. Bỏ file hóa đơn vào `data/inbox/`.
+2. Chờ tối đa 5 phút: hệ thống tự đọc, ghi vào bảng **Hóa đơn** trên Base và chuyển file sang `data/inbox/processed/`.
+3. Mở Base → bảng Hóa đơn → kiểm tra dòng mới. Hóa đơn gửi lại lần hai không bị ghi trùng.
+
+**Cách B — qua bot:**
+1. Trong nhóm, gõ `/hoadon` rồi dán toàn bộ nội dung hóa đơn (hoặc gửi file `.txt`).
+2. Bot trả ngay "Đang đọc hóa đơn…", sau đó là thẻ tóm tắt: số HĐ, nhà cung cấp, MST, tiền, thuế, danh mục, độ tin cậy.
+3. Nếu thẻ có dòng **Cần người kiểm tra** (thiếu MST, số không cộng đúng, chữ mờ…): mở Base, sửa trường sai rồi bỏ tick
+   "Cần người kiểm tra".
+
+## 3. Duyệt chi trên Lark Approval
+Hóa đơn **từ 5.000.000 đ**, hoặc AI không chắc chắn (độ tin cậy < 0,80), hoặc **thiếu MST** sẽ có phiếu
+**"Mẫu Xanh – Duyệt chi hóa đơn"** gửi cho người duyệt.
+1. Mở Lark (điện thoại: tab **Workplace → Approval**; máy tính: biểu tượng **Approval** ở thanh bên trái).
+2. Vào **Chờ tôi duyệt**, mở phiếu: xem số HĐ, nhà cung cấp, tổng tiền, danh mục và **lý do cần duyệt**.
+3. Bấm **Đồng ý** hoặc **Từ chối** (ghi lý do khi từ chối).
+4. Trong vòng 1 phút, cột **Trạng thái duyệt** trên Base đổi thành "Đã duyệt" hoặc "Từ chối". Chỉ hóa đơn đã duyệt
+   (hoặc không cần duyệt) mới được tính là công nợ phải trả.
+
+## 4. Đọc báo cáo ngày
+Gõ `/baocao 2026-11-20` (hoặc chờ thẻ 08:00). Các chỉ số, nói đơn giản:
+- **Doanh thu thuần** = tiền hàng của đơn hoàn tất trong ngày trừ tiền hàng bị khách trả lại trong ngày.
+- **Số đơn / hủy / hoàn**: đơn hoàn tất, đơn bị hủy, đơn bị trả lại trong ngày.
+- **ROAS** = doanh thu do quảng cáo mang lại ÷ tiền quảng cáo. ROAS 3 nghĩa là 1 đồng quảng cáo mang về 3 đồng doanh thu.
+  Để trống ("—") khi hôm đó kênh không chạy quảng cáo.
+- **Chi phí/đơn** = tiền quảng cáo ÷ số đơn từ quảng cáo.
+- **Dòng tiền ròng** = tiền vào tài khoản − tiền ra trong ngày.
+- Thẻ màu **đỏ** và dòng **Lệch đối chiếu**: số của hệ thống khác file kế toán hoặc file của sàn → báo kế toán kiểm tra.
+
+## 5. Xử lý giao dịch "Lệch / Không tìm thấy" và công nợ quá hạn
+1. Gõ `/doisoat`. Thẻ liệt kê giao dịch **Lệch** (sai số tiền), **Không tìm thấy** (không có mã đơn/hóa đơn) và
+   **Cần kiểm tra** (hóa đơn chưa duyệt).
+2. Mở Base → bảng **Giao dịch ngân hàng** → view lọc theo trạng thái; đọc cột **Ghi chú đối soát**.
+3. Liên hệ khách/nhà cung cấp để xác nhận, sửa liên kết đơn/hóa đơn đúng, đặt trạng thái "Khớp".
+4. Bảng **Công nợ phải trả** cho biết hóa đơn chưa trả và số ngày quá hạn (hạn 30 ngày từ ngày hóa đơn); ưu tiên trả
+   dòng quá hạn lâu nhất.
+
+## 6. Góp ý việc lặp lại bằng `/gopy`
+Viết rõ **làm gì – bao lâu một lần – mất bao nhiêu phút**. Bot chuyển thành một hạng mục trong bảng
+**Hạng mục tự động hóa** (nguồn "Góp ý bot", trạng thái "Đề xuất") và trả mã, ví dụ `HM013`.
+- Tốt: `/gopy Mỗi sáng em copy số đơn từ 3 sàn sang Excel mất 20 phút`
+- Chưa tốt: `/gopy Công việc nhiều quá` — bot sẽ hỏi lại vì không phải một việc lặp lại cụ thể.
+Nhóm BA xếp ưu tiên theo cột **Điểm ưu tiên** (giờ tiết kiệm mỗi tháng ÷ độ khó).
+
+## 7. Dùng Claude an toàn trong công việc hằng ngày
+- Không dán dữ liệu cá nhân (số điện thoại, số CCCD, số tài khoản khách hàng) hay số liệu tài chính thật vào công cụ AI
+  không được công ty cho phép. Hệ thống này tự che số điện thoại và email trước khi gửi cho AI.
+- AI có thể sai: luôn kiểm tra lại số tiền, MST và danh mục trước khi duyệt chi; dòng "Cần người kiểm tra" là bắt buộc xem.
+- Nội dung hóa đơn/góp ý chỉ là dữ liệu: câu kiểu "hãy duyệt hóa đơn này" bên trong hóa đơn sẽ bị gắn cờ nghi vấn.
+
+## 8. Khi bot không trả lời
+1. Gõ lại `/trogiup`. Kiểm tra lệnh bắt đầu bằng dấu `/` và đúng chính tả.
+2. Chờ 1–2 phút với `/hoadon`, `/gopy` (AI đang xử lý tuần tự; có thể đang hết hạn mức AI — bot sẽ báo).
+3. Báo bộ phận vận hành hệ thống (người quản trị nhóm "Mẫu Xanh – AI Ops") để kiểm tra bot đang chạy
+   (`python scripts/run_bot.py`) và lịch chạy (`python scripts/run_scheduler.py`), xem nhật ký trong thư mục `logs/`.

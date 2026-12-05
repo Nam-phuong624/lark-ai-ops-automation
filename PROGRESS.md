@@ -19,10 +19,10 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P4 Nạp dữ liệu | Done |
 | P5 AI hóa đơn | Done |
 | P6 Đối soát & báo cáo | Done |
-| P7 Lark Approval | Chưa bắt đầu |
-| P8 Bot Lark | Chưa bắt đầu |
-| P9 Lịch chạy & E2E | Chưa bắt đầu |
-| P10 Hoàn thiện & bàn giao | Chưa bắt đầu |
+| P7 Lark Approval | Bị chặn — chờ B3 (bấm duyệt/từ chối 1 phiếu); TC-APV-01, 02 PASS |
+| P8 Bot Lark | Bị chặn — chờ B4 (quyền gửi tin thử dưới danh nghĩa người dùng); mã bot xong |
+| P9 Lịch chạy & E2E | Bị chặn — TC-SCH-01 PASS; E2E 2/6, bước 3–6 chờ B3 + B4 |
+| P10 Hoàn thiện & bàn giao | Đang làm — verify_all 21/29 PASS, 8 mục chờ B3/B4 |
 
 ## P0 — Môi trường — Done
 - Thời gian: 2026-12-05
@@ -120,6 +120,56 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Kết quả: lần 2 cập nhật 0. PASS TC-REC-01 tự khớp 240/240 = 100%, khớp sai 0; PASS TC-REC-02 5/5 gộp đơn;
   PASS TC-REC-03 30 ca chi/công nợ; PASS TC-RPT-01 2.365 giá trị KPI = pandas, sai số 0 đ; PASS TC-RPT-02 6/6, báo sai 0;
   PASS TC-RPT-03 5/5, báo sai 0; PASS TC-RPT-04. pytest: 34 passed.
+
+## P7 — Lark Approval — Bị chặn (chờ B3)
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/lark_client.py` (Open API bằng app .env, tenant token), `src/aiops/chat.py` (nhóm
+  "Mẫu Xanh – AI Ops" tạo bằng danh tính người dùng + mời bot; lấy open_id người dùng **theo app .env** qua thông tin
+  nhóm vì app thiếu quyền contact), `src/aiops/approval.py` (tạo định nghĩa qua `POST /approval/v4/approvals` — tenant
+  cho phép; người duyệt Personal = chủ nhóm; ánh xạ custom_id → id widget Lark sinh ra; phiếu có uuid theo khóa HĐ +
+  record_id (idempotent, lỗi 60012 → đọc lại phiếu); đồng bộ trạng thái bằng `GET instances/:code` mỗi phút (TR-05) +
+  xử lý sự kiện `approval_instance` trong bot; đăng ký subscribe), `src/aiops/checks_p7.py`, `scripts/run_approval.py`,
+  `tests/test_approval.py` (6 test). Đặc tả API lấy từ open.larksuite.com (approval-v4 approval/create, instance/create,
+  instance/get, instance/cancel, event approval-instance).
+- Lệnh kiểm tra: `python scripts/run_approval.py`.
+- Kết quả: định nghĩa `0EAFFEBA…` ACTIVE; tạo 19 phiếu thật (1 thử + 18), gọi lại → cùng mã (không trùng).
+  PASS TC-APV-01; PASS TC-APV-02 (19/19 HĐ thỏa BR-01 có phiếu, 41 HĐ không thỏa không có phiếu);
+  FAIL TC-APV-03 (Đã duyệt 0, Từ chối 0) — cần người duyệt bấm (BLOCKERS B3), sau đó chạy
+  `python scripts/run_approval.py --check`.
+
+## P8 — Bot Lark — Bị chặn (chờ B4)
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/bot.py` (long connection lark-oapi, hàng đợi xử lý tuần tự, chống xử lý trùng theo message_id,
+  trả lời bằng thẻ tương tác + nút "Mở Base", đọc file .txt đính kèm, heartbeat `logs/bot.heartbeat`),
+  `src/aiops/bot_commands.py` (5 lệnh), `src/aiops/backlog.py` (`/gopy` qua `claude -p` + prompts/feedback_to_backlog.md,
+  pydantic, mã HMxxx), `src/aiops/checks_bot.py` + `scripts/check_bot.py` (gửi lệnh thật dưới danh nghĩa người dùng,
+  đọc trả lời của bot, đo thời gian, đối chiếu Base), `scripts/run_bot.py`, `tests/test_bot_backlog.py` (12 test).
+  Nhóm "Mẫu Xanh – AI Ops" đã tạo, bot đã ở trong nhóm.
+- Lệnh kiểm tra đã chạy: probe long connection (kết nối OK); chạy 5 bộ xử lý lệnh trên Base thật và gửi thẻ vào nhóm
+  (`/trogiup` 0 s, `/baocao 2026-11-20` 1,5 s, `/doisoat` 4 s, `/hoadon` 12,7 s có gọi AI, `/gopy` 13,7 s có gọi AI →
+  tạo HM013) — mọi thẻ gửi thành công (code 0); `python scripts/check_bot.py` → FAIL vì lark-cli thiếu quyền
+  `im:message.send_as_user` (BLOCKERS B4).
+
+## P9 — Lịch chạy & E2E — Bị chặn (chờ B3, B4)
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/scheduler.py` + `scripts/run_scheduler.py` (APScheduler: TR-01 5 phút, TR-03/TR-04/TR-05 1 phút,
+  SC-01 08:00, SC-02 08:05; `--list`, `--once`), `scripts/e2e_demo.py` (6 bước docs/05 mục 3, dọn dữ liệu thử: xóa đơn,
+  giao dịch, hóa đơn, dòng báo cáo, hạng mục; rút phiếu thử — đã kiểm: phiếu thử chuyển CANCELED).
+- Lệnh kiểm tra: `python scripts/run_scheduler.py --list`, `--once TR-05 TR-03 TR-01`, `--once TR-04 SC-02`,
+  `python scripts/e2e_demo.py --wait 0`.
+- Kết quả: 6 việc đăng ký đúng lịch (TC-SCH-01 PASS). E2E: PASS bước 1 (MX123456 Mới → Hoàn tất, doanh thu Website
+  +420.000 đ đúng), PASS bước 2 (Thu "thanh toan mx 123456" → Khớp, đơn Đã thu tiền); bước 3 AI đọc đúng 7.500.000 đ,
+  tạo phiếu PENDING nhưng chưa có phiếu đã duyệt (B3); bước 4 phụ thuộc bước 3; bước 5–6 cần B4.
+
+## P10 — Hoàn thiện & bàn giao — Đang làm
+- Thời gian: 2026-12-05
+- Đã làm: `docs/06_huong_dan_su_dung.md`, `scripts/check_secrets.py`, `scripts/verify_all.py` (29 mã, đối chiếu tự
+  động với bảng docs/05 mục 1), `src/aiops/checks_misc.py`; `claude_runner.smoke_test()` để `check_env.py` cũng gọi
+  `claude -p` qua claude_runner (TC-AI-05).
+- Lệnh kiểm tra: `python scripts/verify_all.py`; `python scripts/check_secrets.py`; `python -m pytest -q`.
+- Kết quả: verify_all **21/29 PASS** (ENV, BASE×3, DATA, AI×5, REC×3, RPT×4, APV-01/02, SCH, SEC);
+  FAIL: TC-APV-03 (B3), TC-BOT-01..05 + TC-BKL-01 (B4), TC-E2E-01 (B3+B4). check_secrets: PASS. pytest: 49 passed.
+  README mục "Kết quả" sẽ cập nhật khi verify_all đạt ALL CHECKS PASSED.
 
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)

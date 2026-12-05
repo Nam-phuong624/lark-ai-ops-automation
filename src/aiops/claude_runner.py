@@ -154,3 +154,28 @@ def ledger_entries(task: str | None = None) -> list[dict]:
         return []
     rows = [json.loads(l) for l in LEDGER.read_text(encoding="utf-8").splitlines() if l.strip()]
     return [r for r in rows if task is None or r["task"] == task]
+
+
+def smoke_test(runner=subprocess.run) -> tuple[bool, str]:
+    """Kiểm tra môi trường (P0, check_env.py): claude -p chạy được bằng gói Pro và trả structured_output.
+    Đây là phép thử kết nối, không phải tác vụ AI nghiệp vụ nên không ghi sổ/nhat_ky_ai và không dùng cache."""
+    s = load_settings()
+    exe = shutil.which(s.claude_cli_path) or s.claude_cli_path
+    SANDBOX.mkdir(exist_ok=True)
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"],
+              "additionalProperties": False}
+    probe = Prompt(name="smoke_test", version="v1", system="Trả về ok=true.")
+    with _LOCK:
+        try:
+            p = runner(build_command(exe, "Trả về ok=true.", probe, schema, s.claude_cli_model), input="",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=s.claude_cli_timeout, cwd=SANDBOX, env=env)
+        except (FileNotFoundError, subprocess.TimeoutExpired) as e:
+            return False, type(e).__name__
+    try:
+        d = json.loads(p.stdout) if p.stdout.strip() else {}
+    except json.JSONDecodeError:
+        d = {}
+    so = d.get("structured_output")
+    return (p.returncode == 0 and isinstance(so, dict) and so.get("ok") is True), f"exit={p.returncode} so={so}"
