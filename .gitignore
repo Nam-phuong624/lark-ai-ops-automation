@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+config/base_ids.json
+data/inbox/processed/
+.ai_sandbox/
+.ai_cache/
+*.log
+.DS_Store
+Thumbs.db

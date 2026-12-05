@@ -1,0 +1,49 @@
+# PROGRESS
+
+Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
+
+```
+## Px — <tên> — Done | Đang làm | Bị chặn
+- Thời gian: yyyy-mm-dd hh:mm
+- Đã làm: ...
+- Lệnh kiểm tra: `...`
+- Kết quả: ... (rút gọn, không chứa bí mật)
+```
+
+| Phase | Trạng thái |
+|---|---|
+| P0 Môi trường | Bị chặn (B1, B2) |
+| P1 Tài liệu BA bổ sung | Chưa bắt đầu |
+| P2 Dữ liệu giả lập | Chưa bắt đầu |
+| P3 Dựng Lark Base | Chưa bắt đầu |
+| P4 Nạp dữ liệu | Chưa bắt đầu |
+| P5 AI hóa đơn | Chưa bắt đầu |
+| P6 Đối soát & báo cáo | Chưa bắt đầu |
+| P7 Lark Approval | Chưa bắt đầu |
+| P8 Bot Lark | Chưa bắt đầu |
+| P9 Lịch chạy & E2E | Chưa bắt đầu |
+| P10 Hoàn thiện & bàn giao | Chưa bắt đầu |
+
+## P0 — Môi trường — Bị chặn
+- Thời gian: 2026-12-05
+- Đã làm: kiểm tra công cụ, skill, `.env` (chỉ SET/MISSING), auth lark-cli, `claude -p` (thường + `--json-schema`);
+  tạo `.venv` (Python 3.14.10), cài `requirements.txt`; `git init`; thêm `scripts/check_env.py` (chạy lại toàn bộ
+  kiểm tra P0, in OK/THIẾU, exit 0 khi đủ).
+- Lệnh kiểm tra: `.venv\Scripts\python.exe scripts/check_env.py`
+- Kết quả:
+  - OK: python 3.14.10; node v22.17.0; lark-cli 1.0.100; skill `lark-base` (+ các `lark-*`) ở `~/.claude/skills`;
+    `.env` tồn tại, trong `.gitignore`, không có `ANTHROPIC_API_KEY`; `lark-cli auth status --verify`: user ready
+    (token valid), bot ready, brand `lark`; bot "Mẫu Xanh AI Ops" (app trong `.env`) tìm thấy trong tenant của user;
+    `claude -p "ok" --model haiku` exit 0 không có `ANTHROPIC_API_KEY`; `--json-schema` trả `structured_output`;
+    `.venv` import đủ lark-oapi 1.9.0, python-dotenv, pandas 3.1.2, apscheduler 3.11.3, pydantic 2.14.4, pytest 9.2.0;
+    git đã init.
+  - THIẾU: `.env` thiếu `LARK_OWNER_EMAIL`, `CLAUDE_CLI_PATH`, `CLAUDE_CLI_MODEL`, `CLAUDE_CLI_TIMEOUT_SEC` → B1.
+  - Cần quyết định: CLAUDE.md (Anthropic API) mâu thuẫn với PLAN/.env.example/GOAL.md (`claude -p`) → B2.
+- Ghi chú cho các phase sau:
+  - lark-cli đăng nhập bằng app riêng của CLI, **khác** app "Mẫu Xanh AI Ops" trong `.env` (cùng tenant). Base tạo bằng
+    lark-cli (user) sẽ thuộc user; bot Python (app `.env`) cần được cấp quyền vào Base/nhóm chat ở P3–P8.
+  - App `.env` lấy được tenant_access_token, bot đã kích hoạt; chưa có scope `tenant:tenant:readonly` (không cần).
+  - Console Windows dùng cp1252: script Python phải `sys.stdout.reconfigure(encoding="utf-8")` hoặc chạy với `PYTHONUTF8=1`.
+
+## Thay đổi yêu cầu
+(Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
