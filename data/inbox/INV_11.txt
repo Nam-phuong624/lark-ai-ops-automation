@@ -1,4 +1,12 @@
-Tiêu đề email: Hóa đơn điện tử số 0027175 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0060009 — C?ng ty TNHH Gi?o vận Nh?nh Việt (giả lập)
 
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TDA</KHHDon><SHDon>0027175</SHDon><NLap>2026-10-15</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)</Ten><MST>9971154024</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Dịch vụ vệ sinh văn phòng định kỳ</THHDVu><ThTien>1157000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>1157000</TgTCThue><TSuat>10%</TSuat><TgTThue>115700</TgTThue><TgTTTBSo>1272700</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
+C?ng ty TNHH Gi?o vận Nh?nh Việt (giả lập)
+Mã số thuế: 9980103356
+HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TMN   Số 0060009
+Ng?y 13 th?ng 11 n?m 2026
+------------------------------------------------------------
+Phí giao hàng nội thành                              960.000
+------------------------------------------------------------
+Cộng tiền hàng                                       960.000
+Thuế GTGT 8%                                          76.800
+TỔNG CỘNG THANH TOÁN                               1.036.800

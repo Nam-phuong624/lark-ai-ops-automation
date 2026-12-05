@@ -1,11 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0001180 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0044060 — Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
 
-Thong bao phat hanh hoa don dien tu
-Nguoi ban: Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
-MST nguoi ban: 9971154024
-Ky hieu: 1C26TKM | So HD: 0001180 | Ngay: 2026-12-04
-Hang hoa/dich vu: Dịch vụ vệ sinh văn phòng định kỳ | Tien: 2.376.000 VND
-Tien truoc thue: 2.376.000 VND
-Thue suat: 10%
-Tien thue: 237.600 VND
-TONG CONG: 2.613.600 VND
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TMK — Số: 0044060 — Ngày 04 tháng 12 năm 2026
+Đơn vị bán: Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập) — MST: 9942279996
+1. Tiền thuê cửa hàng trưng bày — Thành tiền: 278.000
+Cộng tiền hàng: 278.000
+Thuế suất GTGT: 10% — Tiền thuế: 27.800 — Tổng thanh toán: 305.800

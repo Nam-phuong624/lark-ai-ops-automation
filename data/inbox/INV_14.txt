@@ -1,12 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0032713 — Công ty CP Bảo hiểm Bình An Xanh (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0027313 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
 
-Công ty CP Bảo hiểm Bình An Xanh (giả lập)
-Mã số thuế: 9982266098
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26THL   Số 0032713
-Ngày 28 tháng 10 năm 2026
-------------------------------------------------------------
-Phí bảo hiểm tài sản văn phòng                     1.046.000
-------------------------------------------------------------
-Cộng tiền hàng                                     1.046.000
-Thuế GTGT 10%                                        1O4.6OO
-TỔNG CỘNG THANH TOÁN                               1.150.600
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TEA
+- Số hóa đơn: 0027313
+- Ngày lập: 28/11/2026
+- Đơn vị bán: Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+- MST đơn vị bán: 9916212130
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Chiết xuất trà xanh dạng lỏng | ĐVT: gói | SL: 1 | Thành tiền: 4.163.000
+
+Cộng tiền hàng: 4.163.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 416.300 đồng
+Tổng cộng tiền thanh toán: 4.579.300 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)

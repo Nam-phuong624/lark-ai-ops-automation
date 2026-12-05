@@ -1,12 +1,12 @@
-Tiêu đề email: Hóa đơn điện tử số 0024679 — Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0048657 — Công ty TNHH Giao vận Nhanh Việt (giả lập)
 
-Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập)
-Mã số thuế: 9930524366
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TAG   Số 0024679
-Ngày 18 tháng 11 năm 2026
+Công ty TNHH Giao vận Nhanh Việt (giả lập)
+Mã số thuế: 9980103356
+HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TAK   Số 0048657
+Ngày 26 tháng 10 năm 2026
 ------------------------------------------------------------
-Phí dịch vụ thu hộ                                 2.906.000
+Phí giao hàng liên tỉnh                           15.493.000
 ------------------------------------------------------------
-Cộng tiền hàng                                     2.906.000
-Thuế GTGT 10%                                        290.600
-TỔNG CỘNG THANH TOÁN                               3.196.600
+Cộng tiền hàng                                    15.493.000
+Thuế GTGT 8%                                       1.239.440
+TỔNG CỘNG THANH TOÁN                              16.732.440

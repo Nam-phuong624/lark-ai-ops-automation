@@ -1,12 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0071419 — Công ty TNHH Giao vận Nhanh Việt (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0023791 — Công ty CP Dịch vụ số An Tâm (giả lập)
 
-Công ty TNHH Giao vận Nhanh Việt (giả lập)
-Mã số thuế: 9980020043
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TAH   Số 0071419
-Ngày 20 tháng 10 năm 2026
-------------------------------------------------------------
-Phí giao hàng nội thành                            9.112.000
-------------------------------------------------------------
-Cộng tiền hàng                                     9.112.000
-Thuế GTGT 8%                                         728.960
-TỔNG CỘNG THANH TOÁN                               9.840.960
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TMH — Số: 0023791 — Ngày 13 tháng 10 năm 2026
+Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập) — MST: 9983952468-004
+1. Dịch vụ chatbot trả lời khách hàng — Thành tiền: 25.431.000
+Cộng tiền hàng: 25.431.000
+Thuế suất GTGT: 10% — Tiền thuế: 2.543.100 — Tổng thanh toán: 27.974.100

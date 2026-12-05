@@ -1,11 +1,11 @@
-Tiêu đề email: Hóa đơn điện tử số 0017294 — Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0003875 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
 
 Thong bao phat hanh hoa don dien tu
-Nguoi ban: Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)
-MST nguoi ban: 9938285897
-Ky hieu: 1C26TEN | So HD: 0017294 | Ngay: 2026-10-09
-Hang hoa/dich vu: Giấy in A4 | Tien: 449.000 VND
-Tien truoc thue: 449.000 VND
+Nguoi ban: Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+MST nguoi ban: 9928120414
+Ky hieu: 1C26TAL | So HD: 0003875 | Ngay: 2026-09-17
+Hang hoa/dich vu: Dịch vụ vệ sinh văn phòng định kỳ | Tien: 1.958.000 VND
+Tien truoc thue: 1.958.000 VND
 Thue suat: 10%
-Tien thue: 44.900 VND
-TONG CONG: 493.900 VND
+Tien thue: 195.800 VND
+TONG CONG: 2.153.800 VND

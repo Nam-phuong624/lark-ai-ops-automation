@@ -1,7 +1,12 @@
-Tiêu đề email: Hóa đơn điện tử số 0054751 — Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0010812 — Công ty TNHH Truyền thông Ánh Dương (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TME — Số: 0054751 — Ngày 10 tháng 11 năm 2026
-Đơn vị bán: Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập) — MST: 9930524366
-1. Phí dịch vụ thu hộ — Thành tiền: 2.451.000
-Cộng tiền hàng: 2.451.000
-Thuế suất GTGT: 10% — Tiền thuế: 245.100 — Tổng thanh toán: 2.696.100
+Công ty TNHH Truyền thông Ánh Dương (giả lập)
+Mã số thuế: 9965372029
+HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TME   Số 0010812
+Ngày 13 tháng 10 năm 2026
+------------------------------------------------------------
+Thuê KOC đăng bài giới thiệu sản phẩm              1.974.000
+------------------------------------------------------------
+Cộng tiền hàng                                     1.974.000
+Thuế GTGT 8%                                         157.920
+TỔNG CỘNG THANH TOÁN                               2.131.920

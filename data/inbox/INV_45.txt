@@ -1,21 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0006267 — Công ty TNHH Phần mềm Mây Trắng (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0093515 — Công ty CP Bao bì Hoàng Gia (giả lập)
 
-Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
-
-Công ty TNHH Phần mềm Mây Trắng (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
-- Ký hiệu hóa đơn: 1C26TMD
-- Số hóa đơn: 0006267
-- Ngày lập: 22/09/2026
-- Đơn vị bán: Công ty TNHH Phần mềm Mây Trắng (giả lập)
-- MST đơn vị bán: 9975714415
-- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
-
-  STT 1 | Phí thuê bao phần mềm quản lý bán hàng | ĐVT: gói | SL: 1 | Thành tiền: 13.188.000
-
-Cộng tiền hàng: 13.188.000 đồng
-Thuế suất: 10%
-Tiền thuế GTGT: 1.318.800 đồng
-Tổng cộng tiền thanh toán: 14.506.800 đồng
-
-Trân trọng,
-Phòng Kế toán Công ty TNHH Phần mềm Mây Trắng (giả lập)
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TDD — Số: 0093515 — Ngày 14 tháng 09 năm 2026
+Đơn vị bán: Công ty CP Bao bì Hoàng Gia (giả lập) — MST: 9979481745
+1. Hũ nhựa PET 50g — Thành tiền: 3.340.000
+Cộng tiền hàng: 3.340.000
+Thuế suất GTGT: 10% — Tiền thuế: 334.000 — Tổng thanh toán: 3.674.000

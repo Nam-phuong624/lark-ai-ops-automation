@@ -1,4 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0059907 — Công ty CP Cổng thanh toán Tia Chớp (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0049156 — Công ty TNHH Văn phòng Lá Phong (giả lập)
 
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TBK</KHHDon><SHDon>0059907</SHDon><NLap>2026-10-08</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Cổng thanh toán Tia Chớp (giả lập)</Ten><MST>9912630220</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Phí cổng thanh toán trực tuyến</THHDVu><ThTien>3956000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>3956000</TgTCThue><TSuat>10%</TSuat><TgTThue>395600</TgTThue><TgTTTBSo>4351600</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Văn phòng Lá Phong (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TFH
+- Số hóa đơn: 0049156
+- Ngày lập: 27/09/2026
+- Đơn vị bán: Công ty TNHH Văn phòng Lá Phong (giả lập)
+- MST đơn vị bán: 9977113944
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Tiền thuê văn phòng | ĐVT: gói | SL: 1 | Thành tiền: 17.395.000
+
+Cộng tiền hàng: 17.395.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 1.739.500 đồng
+Tổng cộng tiền thanh toán: 19.134.500 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Văn phòng Lá Phong (giả lập)

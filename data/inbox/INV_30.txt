@@ -1,21 +1,11 @@
-Tiêu đề email: Hóa đơn điện tử số 0048133 — Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0073044 — Công ty CP Quảng cáo Sóng Xanh (giả lập)
 
-Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
-
-Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
-- Ký hiệu hóa đơn: 1C26TCN
-- Số hóa đơn: 0048133
-- Ngày lập: 04/10/2026
-- Đơn vị bán: Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
-- MST đơn vị bán: 9926075572-006
-- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
-
-  STT 1 | Dịch vụ xử lý đơn hoàn | ĐVT: gói | SL: 1 | Thành tiền: 26.685.000
-
-Cộng tiền hàng: 26.685.000 đồng
-Thuế suất: 8%
-Tiền thuế GTGT: 2.134.800 đồng
-Tổng cộng tiền thanh toán: 28.819.800 đồng
-
-Trân trọng,
-Phòng Kế toán Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
+Thong bao phat hanh hoa don dien tu
+Nguoi ban: Công ty CP Quảng cáo Sóng Xanh (giả lập)
+MST nguoi ban: 9914843390
+Ky hieu: 1C26TEH | So HD: 0073044 | Ngay: 2026-09-10
+Hang hoa/dich vu: In tờ rơi quảng bá | Tien: 371.000 VND
+Tien truoc thue: 371.000 VND
+Thue suat: 10%
+Tien thue: 37.1OO VND
+TONG CONG: 408.100 VND

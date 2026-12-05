@@ -36,10 +36,10 @@ def test_deterministic(runs):
 
 def test_counts(runs):
     s, out, _, _ = runs
-    assert s["anchor"] == "2026-12-04" and s["start"] == "2026-09-06"
+    assert s["anchor"] == "2026-12-04" and s["start"] == "2026-10-11"
     assert s["products"] == 30 and s["campaigns"] == 12
-    assert 2700 <= s["orders"] <= 3300
-    assert 800 <= s["ad_spend"] <= 1200
+    assert 1600 <= s["orders"] <= 1950  # ≤ 2.000 bản ghi/bảng (hạn mức Lark), chừa chỗ cho E2E
+    assert 450 <= s["ad_spend"] <= 800
     assert s["invoices"] == 60 and s["hard"] == 8 and s["big_invoices"] == 12
     assert s["accounting_diffs"] == 6 and s["marketplace_diffs"] == 5
     bc = s["bank_cases"]
@@ -86,7 +86,7 @@ def _kpis(out: Path):
     orders = _read(out / "seed" / "orders.csv")
     camps = _read(out / "seed" / "campaigns.csv")
     spend = _read(out / "seed" / "ad_spend.csv")
-    days = [date(2026, 9, 6) + timedelta(days=i) for i in range(90)]
+    days = [date(2026, 10, 11) + timedelta(days=i) for i in range(55)]
     return compute_kpis(orders, camps, spend, [], days), days
 
 

@@ -1,4 +1,4 @@
-Tiêu đề email: Hóa đơn điện tử số 0059936 — Công ty CP Cổng thanh toán Tia Chớp (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0043115 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
 
 Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TAA</KHHDon><SHDon>0059936</SHDon><NLap>2026-10-22</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Cổng thanh toán Tia Chớp (giả lập)</Ten><MST>9912630220</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Phí cổng thanh toán trực tuyến</THHDVu><ThTien>2432000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>2432000</TgTCThue><TSuat>Không chịu thuế</TSuat><TgTThue>0</TgTThue><TgTTTBSo>2432000</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
+<HDon><DLHDon><TTChung><KHHDon>1C26TBE</KHHDon><SHDon>0043115</SHDon><NLap>2026-10-19</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)</Ten><MST>9928120414</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Dịch vụ vệ sinh văn phòng định kỳ</THHDVu><ThTien>1594000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>1594000</TgTCThue><TSuat>10%</TSuat><TgTThue>159400</TgTThue><TgTTTBSo>1753400</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

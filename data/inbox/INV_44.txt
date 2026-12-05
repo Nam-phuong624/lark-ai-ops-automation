@@ -1,12 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0091660 — Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0047255 — Công ty CP Dịch vụ số An Tâm (giả lập)
 
-Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
-Mã số thuế: 9992641117
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TAF   Số 0091660
-Ngày 24 tháng 11 năm 2026
-------------------------------------------------------------
-Tiền thuê cửa hàng trưng bày                      10.962.000
-------------------------------------------------------------
-Cộng tiền hàng                                    10.962.000
-Thuế GTGT 10%                                      1.096.200
-TỔNG CỘNG THANH TOÁN                              12.058.200
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TGG — Số: 0047255 — Ngày 10 tháng 11 năm 2026
+Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập) — MST: 9983952468-004
+1. Gia hạn tên miền và hosting Website — Thành tiền: 487.000
+Cộng tiền hàng: 487.000
+Thuế suất GTGT: 10% — Tiền thuế: 48.700 — Tổng thanh toán: 535.700

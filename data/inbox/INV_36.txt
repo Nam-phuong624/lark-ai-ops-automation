@@ -1,12 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0036244 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0026019 — Công ty TNHH Vật tư Minh Tâm (giả lập)
 
-Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
-Mã số thuế: 9971154024
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26THB   Số 0036244
-Ngày 17 tháng 11 năm 2026
-------------------------------------------------------------
-Dịch vụ vệ sinh văn phòng định kỳ                    457.000
-------------------------------------------------------------
-Cộng tiền hàng                                       457.000
-Thuế GTGT 8%                                          36.560
-TỔNG CỘNG THANH TOÁN                                 493.560
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Vật tư Minh Tâm (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TGN
+- Số hóa đơn: 0026019
+- Ngày lập: 23/11/2026
+- Đơn vị bán: Công ty TNHH Vật tư Minh Tâm (giả lập)
+- MST đơn vị bán: 9905366262
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Găng tay và khẩu trang | ĐVT: gói | SL: 1 | Thành tiền: 3.790.000
+
+Cộng tiền hàng: 3.790.000 đồng
+Thuế suất: 8%
+Tiền thuế GTGT: 303.200 đồng
+Tổng cộng tiền thanh toán: 4.093.200 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Vật tư Minh Tâm (giả lập)

@@ -1,7 +1,11 @@
-Tiêu đề email: Hóa đơn điện tử số 0017102 — Công ty TNHH Giao vận Nhanh Việt (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0093194 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TDA — Số: 0017102 — Ngày 09 tháng 11 năm 2026
-Đơn vị bán: Công ty TNHH Giao vận Nhanh Việt (giả lập) — MST: 9980020043
-1. Phí giao hàng liên tỉnh — Thành tiền: 702.000
-Cộng tiền hàng: 702.000
-Thuế suất GTGT: 8% — Tiền thuế: 56.160 — Tổng thanh toán: 758.160
+Thong bao phat hanh hoa don dien tu
+Nguoi ban: Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+MST nguoi ban: 9916212130
+Ky hieu: 1C26TND | So HD: 0093194 | Ngay: 2026-10-04
+Hang hoa/dich vu: Tinh dầu bưởi nguyên chất | Tien: 18.306.000 VND
+Tien truoc thue: 18.306.000 VND
+Thue suat: 10%
+Tien thue: 1.830.600 VND
+TONG CONG: 20.136.600 VND

@@ -1,7 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0030146 — Công ty CP Dịch vụ số An Tâm (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0013400 — Công ty CP Dịch vụ số An Tâm (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TNA — Số: 0030146 — Ngày 15 tháng 11 năm 2026
-Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập) — MST: 9919154944-004
-1. Gia hạn tên miền và hosting Website — Thành tiền: 3.288.000
-Cộng tiền hàng: 3.288.000
-Thuế suất GTGT: 10% — Tiền thuế: 328.800 — Tổng thanh toán: 3.616.800
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Dịch vụ số An Tâm (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TMK
+- Số hóa đơn: 0013400
+- Ngày lập: 07/10/2026
+- Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập)
+- MST đơn vị bán: 9983952468-004
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Gia hạn tên miền và hosting Website | ĐVT: gói | SL: 1 | Thành tiền: 3.398.000
+
+Cộng tiền hàng: 3.398.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 339.800 đồng
+Tổng cộng tiền thanh toán: 3.737.800 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Dịch vụ số An Tâm (giả lập)

@@ -1,7 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0020021 — Công ty TNHH Giao vận Nhanh Việt (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0072800 — Công ty CP Dịch vụ số An Tâm (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26THC — Số: 0020021 — Ngày 13 tháng 09 năm 2026
-Đơn vị bán: Công ty TNHH Giao vận Nhanh Việt (giả lập) — MST: 9980020043
-1. Phí giao hàng liên tỉnh — Thành tiền: 1.396.000
-Cộng tiền hàng: 1.396.000
-Thuế suất GTGT: 8% — Tiền thuế: 111.680 — Tổng thanh toán: 1.507.680
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TBL — Số: 0072800 — Ngày 30 tháng 10 năm 2026
+Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập) — MST: 9983952468-004
+1. Dịch vụ chatbot trả lời khách hàng — Thành tiền: 797.000
+Cộng tiền hàng: 797.000
+Thuế suất GTGT: 10% — Tiền thuế: 79.700 — Tổng thanh toán: 876.700

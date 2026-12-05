@@ -1,12 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0030870 — Công ty CP Bao bì Hoàng Gia (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0007479 — Công ty TNHH Vật tư Minh Tâm (giả lập)
 
-Công ty CP Bao bì Hoàng Gia (giả lập)
-Mã số thuế: 9930713924
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TLA   Số 0030870
-Ngày 10 tháng 10 năm 2026
-------------------------------------------------------------
-Hộp giấy in logo sản phẩm                          2.441.000
-------------------------------------------------------------
-Cộng tiền hàng                                     2.441.000
-Thuế GTGT 10%                                        244.100
-TỔNG CỘNG THANH TOÁN                               2.685.100
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Vật tư Minh Tâm (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TNL
+- Số hóa đơn: 0007479
+- Ngày lập: 21/10/2026
+- Đơn vị bán: Công ty TNHH Vật tư Minh Tâm (giả lập)
+- MST đơn vị bán: 9905366262
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Băng keo đóng hàng | ĐVT: gói | SL: 1 | Thành tiền: 23.750.000
+
+Cộng tiền hàng: 23.750.000 đồng
+Thuế suất: 8%
+Tiền thuế GTGT: 1.900.000 đồng
+Tổng cộng tiền thanh toán: 25.650.000 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Vật tư Minh Tâm (giả lập)

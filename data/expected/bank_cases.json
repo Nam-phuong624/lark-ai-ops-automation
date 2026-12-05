@@ -1,389 +1,374 @@
 {
   "thu_noi_dung_ban": [
     {
-      "ma_giao_dich": "GD00377",
+      "ma_giao_dich": "GD00221",
       "don": [
-        "MX201302"
+        "MX200788"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00378",
+      "ma_giao_dich": "GD00222",
       "don": [
-        "MX201523"
+        "MX201310"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00379",
+      "ma_giao_dich": "GD00223",
       "don": [
-        "MX202005"
+        "MX200090"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00380",
+      "ma_giao_dich": "GD00224",
       "don": [
-        "MX200754"
+        "MX200503"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00381",
+      "ma_giao_dich": "GD00225",
       "don": [
-        "MX200958"
+        "MX200819"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00382",
+      "ma_giao_dich": "GD00226",
       "don": [
-        "MX200018"
+        "MX201019"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00383",
+      "ma_giao_dich": "GD00227",
       "don": [
-        "MX200886"
+        "MX201232"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00384",
+      "ma_giao_dich": "GD00228",
       "don": [
-        "MX202474"
+        "MX200130"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00385",
+      "ma_giao_dich": "GD00229",
       "don": [
-        "MX201198"
+        "MX200791"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00386",
+      "ma_giao_dich": "GD00230",
       "don": [
-        "MX201610"
+        "MX200038"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00387",
+      "ma_giao_dich": "GD00231",
       "don": [
-        "MX201106"
+        "MX201621"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00388",
+      "ma_giao_dich": "GD00232",
       "don": [
-        "MX202584"
+        "MX201105"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00389",
+      "ma_giao_dich": "GD00233",
       "don": [
-        "MX202219"
+        "MX200150"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00390",
+      "ma_giao_dich": "GD00234",
       "don": [
-        "MX201534"
+        "MX200777"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00391",
+      "ma_giao_dich": "GD00235",
       "don": [
-        "MX202556"
+        "MX200749"
       ],
       "ky_vong": "Khớp"
     }
   ],
   "thu_gop_don": [
     {
-      "ma_giao_dich": "GD00392",
+      "ma_giao_dich": "GD00236",
       "don": [
-        "MX202595",
-        "MX202911",
-        "MX202736"
+        "MX201543",
+        "MX200936",
+        "MX200740"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00393",
+      "ma_giao_dich": "GD00237",
       "don": [
-        "MX201948",
-        "MX200309",
-        "MX200850"
+        "MX201324",
+        "MX201039",
+        "MX200638"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00394",
+      "ma_giao_dich": "GD00238",
       "don": [
-        "MX200639",
-        "MX201498",
-        "MX202628"
+        "MX200847",
+        "MX201024",
+        "MX200767"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00395",
+      "ma_giao_dich": "GD00239",
       "don": [
-        "MX202365",
-        "MX201248"
+        "MX200356",
+        "MX200548"
       ],
       "ky_vong": "Khớp"
     },
     {
-      "ma_giao_dich": "GD00396",
+      "ma_giao_dich": "GD00240",
       "don": [
-        "MX201802",
-        "MX201649"
+        "MX201128",
+        "MX200135"
       ],
       "ky_vong": "Khớp"
     }
   ],
   "thu_lech_tien": [
     {
-      "ma_giao_dich": "GD00397",
+      "ma_giao_dich": "GD00241",
       "don": [
-        "MX202186"
+        "MX200954"
       ],
-      "lech": 36000,
+      "lech": -34000,
       "ky_vong": "Lệch"
     },
     {
-      "ma_giao_dich": "GD00398",
+      "ma_giao_dich": "GD00242",
       "don": [
-        "MX203027"
+        "MX200622"
       ],
-      "lech": -24000,
+      "lech": 3000,
       "ky_vong": "Lệch"
     },
     {
-      "ma_giao_dich": "GD00399",
+      "ma_giao_dich": "GD00243",
       "don": [
-        "MX201400"
+        "MX200520"
       ],
-      "lech": 21000,
+      "lech": -18000,
       "ky_vong": "Lệch"
     },
     {
-      "ma_giao_dich": "GD00400",
+      "ma_giao_dich": "GD00244",
       "don": [
-        "MX200351"
+        "MX201825"
       ],
-      "lech": 12000,
+      "lech": -31000,
       "ky_vong": "Lệch"
     },
     {
-      "ma_giao_dich": "GD00401",
+      "ma_giao_dich": "GD00245",
       "don": [
-        "MX201702"
+        "MX201525"
       ],
-      "lech": -16000,
+      "lech": -20000,
       "ky_vong": "Lệch"
     }
   ],
   "thu_khong_tim_thay": [
     {
-      "ma_giao_dich": "GD00402",
+      "ma_giao_dich": "GD00246",
       "ky_vong": "Không tìm thấy"
     },
     {
-      "ma_giao_dich": "GD00403",
+      "ma_giao_dich": "GD00247",
       "ky_vong": "Không tìm thấy"
     },
     {
-      "ma_giao_dich": "GD00404",
+      "ma_giao_dich": "GD00248",
       "ky_vong": "Không tìm thấy"
     },
     {
-      "ma_giao_dich": "GD00405",
+      "ma_giao_dich": "GD00249",
       "ky_vong": "Không tìm thấy"
     },
     {
-      "ma_giao_dich": "GD00406",
+      "ma_giao_dich": "GD00250",
       "ky_vong": "Không tìm thấy"
     }
   ],
   "chi_tra_dung": [
     {
       "file": "INV_01.txt",
-      "khoa": "9980020043|1C26THC|0020021",
-      "ma_giao_dich": "GD00447"
+      "khoa": "9983952468-004|1C26TBL|0072800",
+      "ma_giao_dich": "GD00276"
+    },
+    {
+      "file": "INV_02.txt",
+      "khoa": "9923518099-004|1C26TMA|0000897",
+      "ma_giao_dich": "GD00277"
     },
     {
       "file": "INV_03.txt",
-      "khoa": "9926075572-006|1C26TNC|0086398",
-      "ma_giao_dich": "GD00448"
+      "khoa": "9905366262|1C26TDE|0052932",
+      "ma_giao_dich": "GD00278"
     },
     {
-      "file": "INV_05.txt",
-      "khoa": "9930524366|1C26TCC|0003914",
-      "ma_giao_dich": "GD00449"
-    },
-    {
-      "file": "INV_07.txt",
-      "khoa": "9908868456|1C26TGN|0034225",
-      "ma_giao_dich": "GD00450"
-    },
-    {
-      "file": "INV_08.txt",
-      "khoa": "9980020043|1C26TDA|0017102",
-      "ma_giao_dich": "GD00451"
+      "file": "INV_06.txt",
+      "khoa": "9923518099-004|1C26TCH|0040561",
+      "ma_giao_dich": "GD00279"
     },
     {
       "file": "INV_09.txt",
-      "khoa": "9980020043|1C26TLN|0019377",
-      "ma_giao_dich": "GD00452"
+      "khoa": "9916212130|1C26TKD|0093347",
+      "ma_giao_dich": "GD00280"
     },
     {
-      "file": "INV_11.txt",
-      "khoa": "9971154024|1C26TDA|0027175",
-      "ma_giao_dich": "GD00453"
-    },
-    {
-      "file": "INV_13.txt",
-      "khoa": "9921924989|1C26TFM|0076670",
-      "ma_giao_dich": "GD00454"
-    },
-    {
-      "file": "INV_15.txt",
-      "khoa": "9930713924|1C26TLF|0042131",
-      "ma_giao_dich": "GD00455"
-    },
-    {
-      "file": "INV_17.txt",
-      "khoa": "9919154944-004|1C26TLK|0012580",
-      "ma_giao_dich": "GD00456"
-    },
-    {
-      "file": "INV_20.txt",
-      "khoa": "9912630220|1C26TAA|0059936",
-      "ma_giao_dich": "GD00457"
+      "file": "INV_18.txt",
+      "khoa": "9975513627|1C26TGL|0004512",
+      "ma_giao_dich": "GD00281"
     },
     {
       "file": "INV_21.txt",
-      "khoa": "9930524366|1C26TME|0054751",
-      "ma_giao_dich": "GD00458"
+      "khoa": "9965372029|1C26TME|0010812",
+      "ma_giao_dich": "GD00282"
     },
     {
       "file": "INV_22.txt",
-      "khoa": "9938285897|1C26TEN|0017294",
-      "ma_giao_dich": "GD00459"
+      "khoa": "9928120414|1C26TAL|0003875",
+      "ma_giao_dich": "GD00283"
     },
     {
-      "file": "INV_25.txt",
-      "khoa": "9992641117|1C26TMG|0056454",
-      "ma_giao_dich": "GD00460"
+      "file": "INV_23.txt",
+      "khoa": "9975513627|1C26TCK|0080637",
+      "ma_giao_dich": "GD00284"
     },
     {
-      "file": "INV_26.txt",
-      "khoa": "9912630220|1C26TBK|0059907",
-      "ma_giao_dich": "GD00461"
+      "file": "INV_27.txt",
+      "khoa": "9965372029|1C26TDG|0020955",
+      "ma_giao_dich": "GD00285"
     },
     {
-      "file": "INV_32.txt",
-      "khoa": "9960303761|1C26TNM|0001012",
-      "ma_giao_dich": "GD00462"
+      "file": "INV_29.txt",
+      "khoa": "9977113944|1C26TLG|0097684",
+      "ma_giao_dich": "GD00286"
     },
     {
-      "file": "INV_34.txt",
-      "khoa": "9980020043|1C26TNE|0064022",
-      "ma_giao_dich": "GD00463"
+      "file": "INV_31.txt",
+      "khoa": "9925833508|1C26THC|0000014",
+      "ma_giao_dich": "GD00287"
     },
     {
-      "file": "INV_38.txt",
-      "khoa": "9921924989|1C26TGA|0098102",
-      "ma_giao_dich": "GD00464"
+      "file": "INV_35.txt",
+      "khoa": "9925833508|1C26TND|0005773",
+      "ma_giao_dich": "GD00288"
     },
     {
       "file": "INV_39.txt",
-      "khoa": "9938285897|1C26TLN|0088601",
-      "ma_giao_dich": "GD00465"
+      "khoa": "9923518099-004|1C26TLA|0029953",
+      "ma_giao_dich": "GD00289"
     },
     {
       "file": "INV_43.txt",
-      "khoa": "9975714415|1C26TCD|0000077",
-      "ma_giao_dich": "GD00466"
+      "khoa": "9979481745|1C26TDM|0057359",
+      "ma_giao_dich": "GD00290"
+    },
+    {
+      "file": "INV_44.txt",
+      "khoa": "9983952468-004|1C26TGG|0047255",
+      "ma_giao_dich": "GD00291"
+    },
+    {
+      "file": "INV_45.txt",
+      "khoa": "9979481745|1C26TDD|0093515",
+      "ma_giao_dich": "GD00292"
     },
     {
       "file": "INV_47.txt",
-      "khoa": "9921924989|1C26TKG|0057190",
-      "ma_giao_dich": "GD00467"
+      "khoa": "9923518099-004|1C26TDL|0057874",
+      "ma_giao_dich": "GD00293"
     },
     {
       "file": "INV_48.txt",
-      "khoa": "9926075572-006|1C26TLA|0091877",
-      "ma_giao_dich": "GD00468"
+      "khoa": "9975513627|1C26TNH|0073334",
+      "ma_giao_dich": "GD00294"
     },
     {
-      "file": "INV_50.txt",
-      "khoa": "9930524366|1C26TDA|0053281",
-      "ma_giao_dich": "GD00469"
-    },
-    {
-      "file": "INV_55.txt",
-      "khoa": "9975714415|1C26TFK|0012060",
-      "ma_giao_dich": "GD00470"
+      "file": "INV_58.txt",
+      "khoa": "9923518099-004|1C26TCM|0091907",
+      "ma_giao_dich": "GD00295"
     },
     {
       "file": "INV_59.txt",
-      "khoa": "9912630220|1C26TKD|0037679",
-      "ma_giao_dich": "GD00471"
+      "khoa": "9977113944|1C26TBE|0003854",
+      "ma_giao_dich": "GD00296"
+    },
+    {
+      "file": "INV_60.txt",
+      "khoa": "9977113944|1C26TMD|0008432",
+      "ma_giao_dich": "GD00297"
     }
   ],
   "chi_tra_hai_lan": [
     {
-      "file": "INV_19.txt",
-      "khoa": "9975714415|1C26TCM|0001815",
+      "file": "INV_20.txt",
+      "khoa": "9928120414|1C26TBE|0043115",
       "giao_dich": [
-        "GD00443",
-        "GD00444"
+        "GD00272",
+        "GD00273"
       ]
     },
     {
-      "file": "INV_29.txt",
-      "khoa": "9958547787|1C26TEK|0022989",
+      "file": "INV_17.txt",
+      "khoa": "9965372029|1C26TGD|0058566",
       "giao_dich": [
-        "GD00445",
-        "GD00446"
+        "GD00274",
+        "GD00275"
       ]
     }
   ],
   "cong_no_qua_han": [
     {
-      "file": "INV_58.txt",
-      "khoa": "9933929929|1C26TGE|0083872",
-      "tong_tien": 3781800,
+      "file": "INV_53.txt",
+      "khoa": "9930011606|1C26TEH|0068154",
+      "tong_tien": 702900,
+      "han_thanh_toan": "2026-10-29"
+    },
+    {
+      "file": "INV_16.txt",
+      "khoa": "9905366262|1C26TGH|0009507",
+      "tong_tien": 3600720,
+      "han_thanh_toan": "2026-10-20"
+    },
+    {
+      "file": "INV_49.txt",
+      "khoa": "9983952468-004|1C26TMK|0013400",
+      "tong_tien": 3737800,
+      "han_thanh_toan": "2026-11-06"
+    },
+    {
+      "file": "INV_40.txt",
+      "khoa": "9923518099-004|1C26TAK|0053086",
+      "tong_tien": 1789700,
       "han_thanh_toan": "2026-10-27"
-    },
-    {
-      "file": "INV_31.txt",
-      "khoa": "9960303761|1C26TNC|0006600",
-      "tong_tien": 2161080,
-      "han_thanh_toan": "2026-10-26"
-    },
-    {
-      "file": "INV_56.txt",
-      "khoa": "9930713924|1C26TLA|0030870",
-      "tong_tien": 2685100,
-      "han_thanh_toan": "2026-11-09"
-    },
-    {
-      "file": "INV_04.txt",
-      "khoa": "9992641117|1C26TKH|0076236",
-      "tong_tien": 2819300,
-      "han_thanh_toan": "2026-11-10"
     }
   ]
 }

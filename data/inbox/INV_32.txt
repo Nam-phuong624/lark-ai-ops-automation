@@ -1,11 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0001012 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0001091 — Công ty CP Cổng thanh toán Tia Chớp (giả lập)
 
-Thong bao phat hanh hoa don dien tu
-Nguoi ban: Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
-MST nguoi ban: 9960303761
-Ky hieu: 1C26TNM | So HD: 0001012 | Ngay: 2026-09-21
-Hang hoa/dich vu: Tinh dầu bưởi nguyên chất | Tien: 4.075.000 VND
-Tien truoc thue: 4.075.000 VND
-Thue suat: 10%
-Tien thue: 407.500 VND
-TONG CONG: 4.482.500 VND
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TND — Số: 0001091 — Ngày 24 tháng 09 năm 2026
+Đơn vị bán: Công ty CP Cổng thanh toán Tia Chớp (giả lập)
+1. Phí giao dịch thẻ — Thành tiền: 2.222.000
+Cộng tiền hàng: 2.222.000
+Thuế suất GTGT: Không chịu thuế — Tiền thuế: 0 — Tổng thanh toán: 2.222.000

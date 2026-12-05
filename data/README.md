@@ -2,7 +2,7 @@
 
 Toàn bộ dữ liệu do `scripts/gen_data.py` sinh ra, **seed = 2026**, chạy lại cho kết quả giống hệt.
 Tên công ty, nhà cung cấp, MST, số tài khoản đều hư cấu; tên nhà cung cấp kết thúc bằng "(giả lập)".
-Khoảng thời gian: 90 ngày, kết thúc vào ngày hôm qua của lần chạy đầu tiên (lưu ngày neo vào `data/seed/_anchor_date.txt`
+Khoảng thời gian: **55 ngày** cho đơn hàng, quảng cáo, ngân hàng (ban đầu 90 ngày — rút lại vì gói Lark của tenant giới hạn 2.000 bản ghi/bảng, xem PROGRESS.md "Thay đổi yêu cầu"); hóa đơn NCC trải 90 ngày. Kết thúc vào ngày hôm qua của lần chạy đầu tiên (lưu ngày neo vào `data/seed/_anchor_date.txt`
 để lần chạy sau vẫn dùng đúng ngày đó).
 
 ## data/seed/
@@ -10,9 +10,9 @@ Khoảng thời gian: 90 ngày, kết thúc vào ngày hôm qua của lần ch�
 |---|---|---|
 | `products.csv` | 30 | SKU `SP001`–`SP030`, 4 nhóm hàng, giá bán 89.000–890.000 đ, giá vốn 35–60% giá bán |
 | `campaigns.csv` | 12 | Mỗi kênh ≥ 2 chiến dịch; mỗi chiến dịch 1–4 SKU; có 2 chiến dịch đã kết thúc |
-| `ad_spend.csv` | ~1.000 | Theo ngày × chiến dịch đang chạy; chi phí 200.000–5.000.000 đ/ngày; có vài ngày chi phí = 0 |
-| `orders.csv` | ~3.000 | Mã `MX` + 6 số. Tỷ trọng kênh ≈ Shopee 40%, TikTok 30%, Lazada 15%, Website 15%. Hủy ≈ 6%, hoàn ≈ 3%. ~55% đơn có mã chiến dịch; có đơn mã không hợp lệ |
-| `bank_transactions.csv` | ~700 | Thu: đơn Website thanh toán chuyển khoản + tiền sàn đối soát định kỳ. Chi: trả NCC theo hóa đơn. Xem "ca cài sẵn" |
+| `ad_spend.csv` | ~600 | Theo ngày × chiến dịch đang chạy; chi phí 200.000–5.000.000 đ/ngày; có vài ngày chi phí = 0 |
+| `orders.csv` | ~1.850 | Mã `MX` + 6 số. Tỷ trọng kênh ≈ Shopee 40%, TikTok 30%, Lazada 15%, Website 15%. Hủy ≈ 6%, hoàn ≈ 3%. ~55% đơn có mã chiến dịch; có đơn mã không hợp lệ |
+| `bank_transactions.csv` | ~300 | Thu: đơn Website thanh toán chuyển khoản + tiền sàn đối soát định kỳ. Chi: trả NCC theo hóa đơn. Xem "ca cài sẵn" |
 | `as_is_survey.csv` | ≥ 20 | ≥ 4 bộ phận; cột theo bảng `khao_sat_as_is` |
 | `automation_backlog.csv` | ≥ 10 | Cột theo bảng `yeu_cau_tu_dong_hoa` (trừ công thức), nguồn "Khảo sát" |
 

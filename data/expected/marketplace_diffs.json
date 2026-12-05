@@ -1,37 +1,37 @@
 [
   {
-    "ngay": "2026-09-11",
+    "ngay": "2026-10-19",
     "kenh": "Shopee",
     "chenh_lech_so_don": 1,
-    "chenh_lech_doanh_thu": 445000,
+    "chenh_lech_doanh_thu": 378000,
     "nguyen_nhan": "Sàn chưa ghi nhận 1 đơn hoàn tất cuối ngày"
   },
   {
-    "ngay": "2026-11-02",
+    "ngay": "2026-10-25",
     "kenh": "Lazada",
     "chenh_lech_so_don": -1,
-    "chenh_lech_doanh_thu": -172000,
+    "chenh_lech_doanh_thu": -144000,
     "nguyen_nhan": "Sàn tính thêm 1 đơn đã hủy"
   },
   {
-    "ngay": "2026-11-19",
-    "kenh": "Shopee",
-    "chenh_lech_so_don": 0,
-    "chenh_lech_doanh_thu": 496000,
-    "nguyen_nhan": "Sàn làm tròn doanh thu theo nghìn"
-  },
-  {
-    "ngay": "2026-11-26",
-    "kenh": "Shopee",
+    "ngay": "2026-11-09",
+    "kenh": "Lazada",
     "chenh_lech_so_don": -1,
-    "chenh_lech_doanh_thu": -445000,
+    "chenh_lech_doanh_thu": -498000,
     "nguyen_nhan": "Sàn ghi nhận trùng 1 đơn"
   },
   {
-    "ngay": "2026-12-03",
+    "ngay": "2026-11-17",
+    "kenh": "Lazada",
+    "chenh_lech_so_don": 0,
+    "chenh_lech_doanh_thu": 371000,
+    "nguyen_nhan": "Sàn làm tròn doanh thu theo nghìn"
+  },
+  {
+    "ngay": "2026-11-19",
     "kenh": "TikTok Shop",
     "chenh_lech_so_don": 0,
-    "chenh_lech_doanh_thu": 206000,
+    "chenh_lech_doanh_thu": 228000,
     "nguyen_nhan": "Sàn trừ phí khuyến mãi vào doanh thu"
   }
 ]

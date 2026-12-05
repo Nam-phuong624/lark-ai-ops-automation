@@ -1,11 +1,12 @@
-Tiêu đề email: Hóa đơn điện tử số 0089238 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0009507 — Công ty TNHH Vật tư Minh Tâm (giả lập)
 
-Thong bao phat hanh hoa don dien tu
-Nguoi ban: Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
-MST nguoi ban: 99711540
-Ky hieu: 1C26TKH | So HD: 0089238 | Ngay: 2026-09-07
-Hang hoa/dich vu: Dịch vụ vệ sinh văn phòng định kỳ | Tien: 1.313.000 VND
-Tien truoc thue: 1.313.000 VND
-Thue suat: 10%
-Tien thue: 131.300 VND
-TONG CONG: 1.444.300 VND
+Công ty TNHH Vật tư Minh Tâm (giả lập)
+Mã số thuế: 9905366262
+HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TGH   Số 0009507
+Ngày 20 tháng 09 năm 2026
+------------------------------------------------------------
+Băng keo đóng hàng                                 3.334.000
+------------------------------------------------------------
+Cộng tiền hàng                                     3.334.000
+Thuế GTGT 8%                                         266.720
+TỔNG CỘNG THANH TOÁN                               3.600.720

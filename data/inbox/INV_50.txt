@@ -1,7 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0053281 — Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0051114 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TDA — Số: 0053281 — Ngày 13 tháng 10 năm 2026
-Đơn vị bán: Công ty TNHH Giải pháp Thanh toán Kim Cương (giả lập) — MST: 9930524366
-1. Phí dịch vụ thu hộ — Thành tiền: 2.026.000
-Cộng tiền hàng: 2.026.000
-Thuế suất GTGT: 10% — Tiền thuế: 202.600 — Tổng thanh toán: 2.228.600
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TNA — Số: 0051114 — Ngày 17 tháng 09 năm 2026
+Đơn vị bán: Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập) — MST: 9928120414
+1. Dịch vụ vệ sinh văn phòng định kỳ — Thành tiền: 23.010.000
+Cộng tiền hàng: 23.010.000
+Thuế suất GTGT: 10% — Tiền thuế: 2.301.000 — Tổng thanh toán: 25.311.000

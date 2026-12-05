@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from aiops.kpi import CHANNELS, attribute_order, compute_kpis, order_revenue  # noqa: E402
 
 SEED = 2026
-N_DAYS = 90
+N_DAYS = 55  # kỳ đơn hàng/QC/ngân hàng: gói Lark của tenant giới hạn 2.000 bản ghi/bảng (xem PROGRESS)
+INVOICE_DAYS = 90  # hóa đơn NCC trải 90 ngày để có công nợ quá hạn
 BUYER = "Công ty TNHH Mẫu Xanh (giả lập)"
 BUYER_MST = "9900000000"
 
@@ -41,12 +42,12 @@ PRODUCTS = {
 CAMPAIGNS = [
     ("CD01", "Shopee", "Shopee Ads", "Chăm da mùa khô", -30, None),
     ("CD02", "Shopee", "Shopee Ads", "Siêu sale 11.11", 20, None),
-    ("CD03", "Shopee", "Shopee Ads", "Xả kho mùa thu", -20, 40),
+    ("CD03", "Shopee", "Shopee Ads", "Xả kho mùa thu", -20, 25),
     ("CD04", "TikTok Shop", "TikTok Ads", "Livestream son mới", -10, None),
     ("CD05", "TikTok Shop", "TikTok Ads", "Video chăm tóc", 5, None),
     ("CD06", "TikTok Shop", "TikTok Ads", "KOC cơ thể thơm", 30, None),
     ("CD07", "Lazada", "Lazada Sponsored", "Từ khóa chống nắng", -15, None),
-    ("CD08", "Lazada", "Lazada Sponsored", "Ưu đãi tháng 9", 0, 55),
+    ("CD08", "Lazada", "Lazada Sponsored", "Ưu đãi tháng 10", 0, 35),
     ("CD09", "Website", "Facebook Ads", "Khách mới Website", -25, None),
     ("CD10", "Website", "Facebook Ads", "Bám đuổi giỏ hàng", 10, None),
     ("CD11", "Website", "Google Ads", "Tìm kiếm thương hiệu", -40, None),
@@ -159,7 +160,7 @@ def gen_campaigns(rng: random.Random, start: date, products: list[dict]) -> list
 
 
 def gen_ad_spend(rng: random.Random, days: list[date], campaigns: list[dict]) -> list[dict]:
-    zero_lazada_days = {days[17], days[44], days[71]}  # cả kênh Lazada không chi → ROAS/CPO để trống (TC-RPT-04)
+    zero_lazada_days = {days[10], days[30], days[50]}  # cả kênh Lazada không chi → ROAS/CPO để trống (TC-RPT-04)
     rows = []
     for day in days:
         for c in campaigns:
@@ -514,7 +515,7 @@ def generate(out: Path, anchor: date | None = None, seed: int = SEED) -> dict:
     campaigns = gen_campaigns(rng, start, products)
     ad_spend = gen_ad_spend(rng, days, campaigns)
     orders = gen_orders(rng, days, anchor, products, campaigns)
-    invoices = gen_invoices(rng, start, anchor)
+    invoices = gen_invoices(rng, anchor - timedelta(days=INVOICE_DAYS - 1), anchor)
     kpis_no_bank = compute_kpis(orders, campaigns, ad_spend, [], days)
     bank, bank_cases = gen_bank(rng, anchor, days, orders, invoices, kpis_no_bank)
     acc_rows, san, acc_diffs, mk_diffs = gen_exports(rng, days, kpis_no_bank)

@@ -16,7 +16,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P1 Tài liệu BA bổ sung | Done |
 | P2 Dữ liệu giả lập | Done |
 | P3 Dựng Lark Base | Done |
-| P4 Nạp dữ liệu | Chưa bắt đầu |
+| P4 Nạp dữ liệu | Done |
 | P5 AI hóa đơn | Chưa bắt đầu |
 | P6 Đối soát & báo cáo | Chưa bắt đầu |
 | P7 Lark Approval | Chưa bắt đầu |
@@ -83,9 +83,24 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   trường liên kết làm trường chính); thêm trường công thức "Điểm đúng" ở Nhật ký AI để dashboard tính "Tỷ lệ AI đúng".
   Múi giờ Base = `Asia/Bangkok` (API từ chối `Asia/Ho_Chi_Minh`; cùng UTC+7, không có giờ mùa hè).
 
+## P4 — Nạp dữ liệu — Done
+- Thời gian: 2026-12-05
+- Đã làm: `scripts/load_data.py` (lô ≤ 200, tuần tự, retry/backoff trong `larkcli.run`, chống trùng theo khóa chính,
+  `--reset` xóa dữ liệu nền cũ trong Base của dự án). Đơn hàng liên kết SKU + chiến dịch đã gán theo docs/04 mục 3.
+- Lệnh kiểm tra: `python scripts/load_data.py --reset` rồi chạy lại `python scripts/load_data.py` (không tạo thêm).
+- Kết quả: san_pham 30/30, chien_dich_qc 12/12, chi_phi_qc 532/532, don_hang 1842/1842, giao_dich_ngan_hang 297/297,
+  khao_sat_as_is 24/24, yeu_cau_tu_dong_hoa 12/12 — tất cả BẰNG. Lần 2 không tạo bản ghi mới.
+- Sự cố: lần nạp đầu (3.030 đơn) bị `800040832 The target table has reached the record limit` ở đúng 2.000 bản ghi →
+  rút kỳ dữ liệu (xem "Thay đổi yêu cầu").
+
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
 - 2026-12-05 — docs/04 mục 4 "Doanh thu: … trạng thái Hoàn tất": diễn giải là đơn **đã hoàn tất** (trạng thái Hoàn tất
   hoặc Hoàn hàng, có `ngay_hoan_tat` = D). Lý do: BR-03 yêu cầu đơn hoàn ghi nhận doanh thu ngày hoàn tất rồi trừ ở
   ngày hoàn; nếu chỉ tính trạng thái hiện tại "Hoàn tất" thì đơn hoàn bị trừ mà chưa từng được cộng. Ghi thành Q4 ở
   docs/02 (nhật ký quyết định), không đổi công thức.
+- 2026-12-05 — data/README.md (đặc tả dữ liệu, không thuộc docs/00–05): kỳ đơn hàng/quảng cáo/ngân hàng 90 → **55 ngày**
+  (~1.850 đơn, ~530 dòng chi phí QC, ~300 giao dịch); hóa đơn NCC vẫn trải 90 ngày. Lý do: gói Lark của tenant giới hạn
+  **2.000 bản ghi/bảng** (API trả `800040832` khi bảng Đơn hàng đạt 2.000). Giữ nguyên quy mô 30–40 đơn/ngày của BRD
+  (docs/01) và đủ 11 bảng; mọi ca kiểm thử cài sẵn giữ nguyên số lượng. Muốn 90 ngày: nâng gói Lark rồi đặt
+  `N_DAYS = 90` trong `scripts/gen_data.py`.

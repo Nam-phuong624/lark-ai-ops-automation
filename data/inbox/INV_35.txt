@@ -1,4 +1,7 @@
-Tiêu đề email: Hóa đơn điện tử số 0009281 — Công ty TNHH Truyền thông Ánh Dương (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0005773 — Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)
 
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TMK</KHHDon><SHDon>0009281</SHDon><NLap>2026-10-05</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Truyền thông Ánh Dương (giả lập)</Ten><MST>9958547787</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Thuê KOC đăng bài giới thiệu sản phẩm</THHDVu><ThTien>26588000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>26588000</TgTCThue><TSuat>10%</TSuat><TgTThue>2658800</TgTThue><TgTTTBSo>29246800</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TND — Số: 0005773 — Ngày 18 tháng 10 năm 2026
+Đơn vị bán: Công ty TNHH Văn phòng phẩm Bút Chì (giả lập) — MST: 9925833508
+1. Giấy in A4 — Thành tiền: 1.623.000
+Cộng tiền hàng: 1.623.000
+Thuế suất GTGT: 10% — Tiền thuế: 162.300 — Tổng thanh toán: 1.785.300

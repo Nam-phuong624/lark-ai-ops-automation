@@ -1,11 +1,11 @@
-Tiêu đề email: Hóa đơn điện tử số 0056454 — Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0028593 — Công ty CP Cổng thanh toán Tia Chớp (giả lập)
 
 Thong bao phat hanh hoa don dien tu
-Nguoi ban: Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
-MST nguoi ban: 9992641117
-Ky hieu: 1C26TMG | So HD: 0056454 | Ngay: 2026-09-08
-Hang hoa/dich vu: Tiền thuê cửa hàng trưng bày | Tien: 2.616.000 VND
-Tien truoc thue: 2.616.000 VND
-Thue suat: 10%
-Tien thue: 261.600 VND
-TONG CONG: 2.877.600 VND
+Nguoi ban: Công ty CP Cổng thanh toán Tia Chớp (giả lập)
+MST nguoi ban: 9972757546
+Ky hieu: 1C26TMN | So HD: 0028593 | Ngay: 2026-10-03
+Hang hoa/dich vu: Phí cổng thanh toán trực tuyến | Tien: 25.606.000 VND
+Tien truoc thue: 25.606.000 VND
+Thue suat: Không chịu thuế
+Tien thue: 0 VND
+TONG CONG: 25.606.000 VND

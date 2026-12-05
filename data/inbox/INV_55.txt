@@ -1,12 +1,12 @@
-Tiêu đề email: Hóa đơn điện tử số 0012060 — Công ty TNHH Phần mềm Mây Trắng (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0032606 — Công ty CP Bao bì Hoàng Gia (giả lập)
 
-Công ty TNHH Phần mềm Mây Trắng (giả lập)
-Mã số thuế: 9975714415
-HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TFK   Số 0012060
-Ngày 08 tháng 10 năm 2026
+Công ty CP Bao bì Hoàng Gia (giả lập)
+Mã số thuế: 9979481745
+HÓA ĐƠN ĐIỆN TỬ (bản thể hiện)   Ký hiệu 1C26TKA   Số 0032606
+Ngày 27 tháng 11 năm 2026
 ------------------------------------------------------------
-Phí thuê bao phần mềm quản lý bán hàng             2.884.000
+Hộp giấy in logo sản phẩm                          3.430.000
 ------------------------------------------------------------
-Cộng tiền hàng                                     2.884.000
-Thuế GTGT 10%                                        288.400
-TỔNG CỘNG THANH TOÁN                               3.172.400
+Cộng tiền hàng                                     3.430.000
+Thuế GTGT 10%                                        343.000
+TỔNG CỘNG THANH TOÁN                               3.773.000

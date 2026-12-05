@@ -1,4 +1,21 @@
-Tiêu đề email: Hóa đơn điện tử số 0082011 — Công ty CP Bao bì Hoàng Gia (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0019758 — Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
 
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TAB</KHHDon><SHDon>0082011</SHDon><NLap>2026-11-28</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Bao bì Hoàng Gia (giả lập)</Ten><MST>9930713924</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Hũ nhựa PET 50g</THHDVu><ThTien>440000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>440000</TgTCThue><TSuat>10%</TSuat><TgTThue>44000</TgTThue><TgTTTBSo>574000</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TFF
+- Số hóa đơn: 0019758
+- Ngày lập: 18/11/2026
+- Đơn vị bán: Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)
+- MST đơn vị bán: 9942279996
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Tiền thuê cửa hàng trưng bày | ĐVT: gói | SL: 1 | Thành tiền: 3.114.000
+
+Cộng tiền hàng: 3.114.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 311.400 đồng
+Tổng cộng tiền thanh toán: 3.515.400 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Đầu tư Mặt bằng Bình Minh (giả lập)

@@ -1,7 +1,11 @@
-Tiêu đề email: Hóa đơn điện tử số 0024300 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+Tiêu đề email: Hóa đơn điện tử số 0053086 — Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
 
-HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Ký hiệu: 1C26TGL — Số: 0024300 — Ngày 31 tháng 10 năm 2026
-Đơn vị bán: Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
-1. Chiết xuất trà xanh dạng lỏng — Thành tiền: 3.873.000
-Cộng tiền hàng: 3.873.000
-Thuế suất GTGT: 8% — Tiền thuế: 309.840 — Tổng thanh toán: 4.182.840
+Thong bao phat hanh hoa don dien tu
+Nguoi ban: Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
+MST nguoi ban: 9923518099-004
+Ky hieu: 1C26TAK | So HD: 0053086 | Ngay: 2026-09-27
+Hang hoa/dich vu: Phí đóng gói và lưu kho theo đơn | Tien: 1.627.000 VND
+Tien truoc thue: 1.627.000 VND
+Thue suat: 10%
+Tien thue: 162.700 VND
+TONG CONG: 1.789.700 VND
