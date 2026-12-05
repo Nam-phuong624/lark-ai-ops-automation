@@ -17,7 +17,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P2 Dữ liệu giả lập | Done |
 | P3 Dựng Lark Base | Done |
 | P4 Nạp dữ liệu | Done |
-| P5 AI hóa đơn | Chưa bắt đầu |
+| P5 AI hóa đơn | Done |
 | P6 Đối soát & báo cáo | Chưa bắt đầu |
 | P7 Lark Approval | Chưa bắt đầu |
 | P8 Bot Lark | Chưa bắt đầu |
@@ -92,6 +92,20 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   khao_sat_as_is 24/24, yeu_cau_tu_dong_hoa 12/12 — tất cả BẰNG. Lần 2 không tạo bản ghi mới.
 - Sự cố: lần nạp đầu (3.030 đơn) bị `800040832 The target table has reached the record limit` ở đúng 2.000 bản ghi →
   rút kỳ dữ liệu (xem "Thay đổi yêu cầu").
+
+## P5 — AI hóa đơn — Done
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/config.py`, `src/aiops/claude_runner.py` (module duy nhất gọi AI: `claude -p` + `--json-schema`,
+  đọc `structured_output`, retry ≤ 2, cache `.ai_cache/`, sổ ghi `calls.jsonl`, phát hiện hết hạn mức, chạy tuần tự),
+  `src/aiops/invoice_ai.py` (pydantic, ẩn SĐT/email theo BR-06, quy tắc kiểm tra: MST, số học, prompt injection, ký tự lạ
+  trong số, chữ mờ, độ tin cậy; BR-01), `src/aiops/ai_log.py` (đồng bộ sổ ghi → bảng Nhật ký AI, 1 dòng/lần gọi),
+  `scripts/eval_ai.py`, `tests/test_invoice_ai.py` (20 test, runner giả — không gọi claude thật).
+- Kiểm chứng cách ly: chạy `claude -p` trong `.ai_sandbox/` vẫn nạp CLAUDE.md dự án (thư mục cha) → thêm
+  `--setting-sources ""`; kiểm lại: ngữ cảnh không còn CLAUDE.md (token ngữ cảnh 5.390 → 1.119).
+- Lệnh kiểm tra: `python scripts/eval_ai.py --limit 10 --no-base` (thử 10 HĐ) rồi `python scripts/eval_ai.py` (60 HĐ).
+- Kết quả: 10 HĐ: 10/10 đúng. 60 HĐ (prompt v1.0, haiku): TC-AI-01 số HĐ 100%, MST 100%, tổng tiền 100%;
+  TC-AI-02 danh mục 100%; TC-AI-03 8/8 HĐ khó được gắn cần kiểm tra; không cần sửa 50/60; 60 lời gọi thật, chi phí
+  quy đổi ≈ 0,064 USD (gói Pro, không bị trừ tiền); bảng Nhật ký AI +60 dòng = 60 lần gọi. Báo cáo: `reports/ai_eval.md`.
 
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
