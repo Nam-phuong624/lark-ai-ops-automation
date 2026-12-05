@@ -64,4 +64,5 @@ Mã TC tương ứng trong docs/05.
 | Q1 | Ngưỡng duyệt chi bao nhiêu? | 5.000.000 đ (giả định, cấu hình được qua `.env`) | |
 | Q2 | Đơn hoàn tính vào ngày nào? | Ngày hoàn (BR-03) | |
 | Q3 | Hạn thanh toán NCC mặc định? | 30 ngày | |
+| Q4 | Đơn hoàn có được tính vào "Doanh thu" ngày hoàn tất không? | Có: "Doanh thu" ngày D gồm mọi đơn có ngày hoàn tất = D (kể cả đơn sau đó hoàn), rồi trừ ở ngày hoàn (BR-03) | 2026-12-05 |
 (Claude Code bổ sung các câu hỏi phát sinh khi triển khai.)

@@ -1,0 +1,31 @@
+sku,ten_san_pham,nhom_hang,gia_ban,gia_von,dang_kinh_doanh
+SP001,Sữa rửa mặt trà xanh 150ml,Chăm sóc da,210000,90000,true
+SP002,Toner hoa cúc 200ml,Chăm sóc da,613000,314000,true
+SP003,Serum vitamin C 30ml,Chăm sóc da,194000,111000,true
+SP004,Kem dưỡng ẩm lô hội 50g,Chăm sóc da,704000,356000,true
+SP005,Kem chống nắng SPF50 50ml,Chăm sóc da,519000,283000,true
+SP006,Mặt nạ đất sét 100g,Chăm sóc da,649000,364000,true
+SP007,Tẩy tế bào chết cà phê 120g,Chăm sóc da,884000,479000,true
+SP008,Dầu tẩy trang hạnh nhân 150ml,Chăm sóc da,858000,466000,true
+SP009,Son kem lì,Trang điểm,540000,221000,true
+SP010,Phấn phủ kiềm dầu,Trang điểm,717000,265000,true
+SP011,Kẻ mắt nước,Trang điểm,383000,212000,true
+SP012,Mascara dày mi,Trang điểm,549000,194000,true
+SP013,Cushion che phủ,Trang điểm,790000,373000,false
+SP014,Má hồng dạng kem,Trang điểm,410000,165000,true
+SP015,Chì kẻ mày,Trang điểm,346000,151000,true
+SP016,Dầu gội bưởi 300ml,Chăm sóc tóc,454000,250000,true
+SP017,Dầu xả bưởi 300ml,Chăm sóc tóc,852000,408000,true
+SP018,Tinh dầu dưỡng tóc 50ml,Chăm sóc tóc,167000,89000,true
+SP019,Ủ tóc keratin 200g,Chăm sóc tóc,180000,88000,true
+SP020,Xịt dưỡng tóc 150ml,Chăm sóc tóc,388000,164000,true
+SP021,Dầu gội khô 200ml,Chăm sóc tóc,233000,133000,true
+SP022,Serum dưỡng chân tóc 30ml,Chăm sóc tóc,809000,428000,true
+SP023,Sữa tắm cà phê 500ml,Cơ thể,405000,144000,true
+SP024,Dưỡng thể hương nhài 250ml,Cơ thể,816000,361000,true
+SP025,Tẩy da chết body 200g,Cơ thể,561000,256000,true
+SP026,Lăn khử mùi 50ml,Cơ thể,497000,285000,true
+SP027,Xịt thơm cơ thể 100ml,Cơ thể,656000,311000,false
+SP028,Kem dưỡng da tay 50g,Cơ thể,208000,95000,true
+SP029,Muối tắm thảo mộc 300g,Cơ thể,857000,486000,true
+SP030,Dầu massage 100ml,Cơ thể,591000,266000,true

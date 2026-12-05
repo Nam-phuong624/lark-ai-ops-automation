@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0048133 — Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TCN
+- Số hóa đơn: 0048133
+- Ngày lập: 04/10/2026
+- Đơn vị bán: Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
+- MST đơn vị bán: 9926075572-006
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Dịch vụ xử lý đơn hoàn | ĐVT: gói | SL: 1 | Thành tiền: 26.685.000
+
+Cộng tiền hàng: 26.685.000 đồng
+Thuế suất: 8%
+Tiền thuế GTGT: 2.134.800 đồng
+Tổng cộng tiền thanh toán: 28.819.800 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)

@@ -1,0 +1,4 @@
+Tiêu đề email: Hóa đơn điện tử số 0027175 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+
+Tệp XML hóa đơn đính kèm email (trích):
+<HDon><DLHDon><TTChung><KHHDon>1C26TDA</KHHDon><SHDon>0027175</SHDon><NLap>2026-10-15</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)</Ten><MST>9971154024</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Dịch vụ vệ sinh văn phòng định kỳ</THHDVu><ThTien>1157000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>1157000</TgTCThue><TSuat>10%</TSuat><TgTThue>115700</TgTThue><TgTTTBSo>1272700</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

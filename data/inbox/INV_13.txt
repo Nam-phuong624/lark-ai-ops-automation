@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0076670 — Công ty TNHH Vật tư Minh Tâm (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Vật tư Minh Tâm (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TFM
+- Số hóa đơn: 0076670
+- Ngày lập: 08/11/2026
+- Đơn vị bán: Công ty TNHH Vật tư Minh Tâm (giả lập)
+- MST đơn vị bán: 9921924989
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Găng tay và khẩu trang | ĐVT: gói | SL: 1 | Thành tiền: 379.000
+
+Cộng tiền hàng: 379.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 37.900 đồng
+Tổng cộng tiền thanh toán: 416.900 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Vật tư Minh Tâm (giả lập)

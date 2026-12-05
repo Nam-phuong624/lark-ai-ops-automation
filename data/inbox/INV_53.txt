@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0008054 — Công ty CP Dịch vụ số An Tâm (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Dịch vụ số An Tâm (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TFD
+- Số hóa đơn: 0008054
+- Ngày lập: 02/12/2026
+- Đơn vị bán: Công ty CP Dịch vụ số An Tâm (giả lập)
+- MST đơn vị bán: 9919154944-004
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Gia hạn tên miền và hosting Website | ĐVT: gói | SL: 1 | Thành tiền: 2.236.000
+
+Cộng tiền hàng: 2.236.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 223.600 đồng
+Tổng cộng tiền thanh toán: 2.459.600 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Dịch vụ số An Tâm (giả lập)

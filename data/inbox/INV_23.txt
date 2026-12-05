@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0026367 — Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TMF
+- Số hóa đơn: 0026367
+- Ngày lập: 22/11/2026
+- Đơn vị bán: Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)
+- MST đơn vị bán: 9971154024
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Dịch vụ vệ sinh văn phòng định kỳ | ĐVT: gói | SL: 1 | Thành tiền: 8.997.000
+
+Cộng tiền hàng: 8.997.000 đồng
+Thuế suất: 8%
+Tiền thuế GTGT: 719.760 đồng
+Tổng cộng tiền thanh toán: 9.716.760 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Vệ sinh Công nghiệp Sạch Sẽ (giả lập)

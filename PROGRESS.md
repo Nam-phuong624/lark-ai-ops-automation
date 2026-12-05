@@ -13,8 +13,8 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | Phase | Trạng thái |
 |---|---|
 | P0 Môi trường | Done |
-| P1 Tài liệu BA bổ sung | Chưa bắt đầu |
-| P2 Dữ liệu giả lập | Chưa bắt đầu |
+| P1 Tài liệu BA bổ sung | Done |
+| P2 Dữ liệu giả lập | Done |
 | P3 Dựng Lark Base | Chưa bắt đầu |
 | P4 Nạp dữ liệu | Chưa bắt đầu |
 | P5 AI hóa đơn | Chưa bắt đầu |
@@ -50,5 +50,29 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   - App `.env` lấy được tenant_access_token, bot đã kích hoạt; chưa có scope `tenant:tenant:readonly` (không cần).
   - Console Windows dùng cp1252: script Python phải `sys.stdout.reconfigure(encoding="utf-8")` hoặc chạy với `PYTHONUTF8=1`.
 
+## P1 — Tài liệu BA bổ sung — Done
+- Thời gian: 2026-12-05
+- Đã làm: đọc docs/00–05; viết `data/seed/as_is_survey.csv` (24 bước, 5 bộ phận, 4 quy trình) và
+  `data/seed/automation_backlog.csv` (12 hạng mục, nguồn "Khảo sát", có số lần/tuần, phút/lần, độ khó).
+- Lệnh kiểm tra: đối chiếu header + giá trị lựa chọn với `schema/base_schema.json` (Python inline).
+- Kết quả: `as_is_survey.csv: 24 dòng (cần ≥ 20) | cột khớp schema: True | bộ phận: 5 | giá trị chọn sai: 0`;
+  `automation_backlog.csv: 12 dòng (cần ≥ 10) | cột khớp schema: True | bộ phận: 5 | giá trị chọn sai: 0`.
+
+## P2 — Dữ liệu giả lập — Done
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/kpi.py` (gán chiến dịch + KPI ngày–kênh, hàm thuần); `scripts/gen_data.py` (seed 2026, ngày neo
+  2026-12-04 lưu ở `data/seed/_anchor_date.txt`); `tests/test_gen_data.py` (7 test).
+- Lệnh kiểm tra: `python scripts/gen_data.py` và `python -m pytest -q tests/test_gen_data.py`
+- Kết quả: 30 SP, 12 chiến dịch (2 đã kết thúc), 917 dòng chi phí QC, 3.030 đơn, 471 giao dịch ngân hàng, 60 hóa đơn
+  (8 khó, 12 ≥ 5 triệu, mỗi danh mục ≥ 5), 6 chênh lệch kế toán, 5 chênh lệch sàn, ca ngân hàng 15/5/5/5 + 25 chi trả
+  đúng + 2 trả 2 lần + 4 công nợ quá hạn. `7 passed` (gồm chạy 2 lần → mọi file giống hệt từng byte).
+- Ghi chú: số giao dịch ngân hàng 471 (README ghi "~700", là ước lượng): tiền vào chỉ gồm đơn Website chuyển khoản
+  + tiền sàn đối soát theo tuần, tiền ra chỉ gồm trả NCC theo hóa đơn — không thêm giao dịch "nhiễu" để giữ ca kiểm
+  thử đối soát rõ ràng. Mã đơn bắt đầu từ MX200001; `MX123456` để dành cho kịch bản E2E (docs/05 mục 3).
+
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
+- 2026-12-05 — docs/04 mục 4 "Doanh thu: … trạng thái Hoàn tất": diễn giải là đơn **đã hoàn tất** (trạng thái Hoàn tất
+  hoặc Hoàn hàng, có `ngay_hoan_tat` = D). Lý do: BR-03 yêu cầu đơn hoàn ghi nhận doanh thu ngày hoàn tất rồi trừ ở
+  ngày hoàn; nếu chỉ tính trạng thái hiện tại "Hoàn tất" thì đơn hoàn bị trừ mà chưa từng được cộng. Ghi thành Q4 ở
+  docs/02 (nhật ký quyết định), không đổi công thức.

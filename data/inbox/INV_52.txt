@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0098256 — Công ty CP Bao bì Hoàng Gia (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Bao bì Hoàng Gia (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TCK
+- Số hóa đơn: 0098256
+- Ngày lập: 28/11/2026
+- Đơn vị bán: Công ty CP Bao bì Hoàng Gia (giả lập)
+- MST đơn vị bán: 9930713924
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Hộp giấy in logo sản phẩm | ĐVT: gói | SL: 1 | Thành tiền: 654.000
+
+Cộng tiền hàng: 654.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 65.400 đồng
+Tổng cộng tiền thanh toán: 719.400 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Bao bì Hoàng Gia (giả lập)

@@ -1,0 +1,38 @@
+[
+  {
+    "ngay": "2026-09-15",
+    "kenh": "Shopee",
+    "chenh_lech": 459000,
+    "nguyen_nhan": "Ghi nhận đơn sang ngày hôm sau"
+  },
+  {
+    "ngay": "2026-09-27",
+    "kenh": "Shopee",
+    "chenh_lech": -271000,
+    "nguyen_nhan": "Nhập sai số tiền khi cộng sổ"
+  },
+  {
+    "ngay": "2026-10-08",
+    "kenh": "Website",
+    "chenh_lech": -306000,
+    "nguyen_nhan": "Gõ thừa một chữ số 0 ở hàng nghìn"
+  },
+  {
+    "ngay": "2026-11-02",
+    "kenh": "Website",
+    "chenh_lech": 177000,
+    "nguyen_nhan": "Bỏ sót doanh thu 1 đơn"
+  },
+  {
+    "ngay": "2026-11-28",
+    "kenh": "Lazada",
+    "chenh_lech": -186000,
+    "nguyen_nhan": "Kế toán ghi trùng 1 đơn"
+  },
+  {
+    "ngay": "2026-12-02",
+    "kenh": "TikTok Shop",
+    "chenh_lech": 105000,
+    "nguyen_nhan": "Kế toán chưa ghi nhận 1 đơn hoàn"
+  }
+]

@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0061858 — Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Văn phòng phẩm Bút Chì (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TFH
+- Số hóa đơn: 0061858
+- Ngày lập: 03/12/2026
+- Đơn vị bán: Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)
+- MST đơn vị bán: 9938285897
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Giấy in A4 | ĐVT: gói | SL: 1 | Thành tiền: 938.000
+
+Cộng tiền hàng: 938.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 93.800 đồng
+Tổng cộng tiền thanh toán: 1.031.800 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Văn phòng phẩm Bút Chì (giả lập)

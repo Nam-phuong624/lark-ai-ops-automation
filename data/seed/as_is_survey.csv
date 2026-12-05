@@ -1,0 +1,25 @@
+Mã bước,Bộ phận,Quy trình,Thứ tự,Mô tả bước,Người thực hiện,Công cụ,Thời gian (phút),Tần suất,Lặp lại thủ công,Điểm nghẽn,Lỗi thường gặp
+AS01,Kế toán,Xử lý hóa đơn đầu vào,1,Mở email kế toán và tải tệp PDF/XML hóa đơn của nhà cung cấp,Kế toán viên,Email; thư mục máy tính,3,Nhiều lần/ngày,true,false,Sót email hóa đơn lẫn trong hộp thư
+AS02,Kế toán,Xử lý hóa đơn đầu vào,2,"Nhập tay số HĐ, ký hiệu, MST, tiền trước thuế, thuế, tổng tiền vào Excel",Kế toán viên,Excel,6,Nhiều lần/ngày,true,true,Gõ sai số tiền hoặc MST
+AS03,Kế toán,Xử lý hóa đơn đầu vào,3,Tự chọn danh mục chi phí cho hóa đơn,Kế toán viên,Excel,2,Nhiều lần/ngày,true,true,Mỗi người phân loại một kiểu
+AS04,Kế toán,Xử lý hóa đơn đầu vào,4,Nhắn tin xin giám đốc duyệt hóa đơn số tiền lớn,Kế toán viên,Chat cá nhân,5,Hằng ngày,true,true,Không có vết duyệt; quên nhắc lại khi chưa trả lời
+AS05,Kế toán,Xử lý hóa đơn đầu vào,5,Lưu tệp hóa đơn vào thư mục theo tháng,Kế toán viên,Thư mục máy tính,2,Nhiều lần/ngày,true,false,Đặt tên tệp không thống nhất
+AS06,Kế toán,Đối soát ngân hàng,1,Tải sao kê tài khoản ngân hàng,Kế toán viên,Internet Banking,5,Hằng ngày,true,false,Tải thiếu ngày
+AS07,Kế toán,Đối soát ngân hàng,2,Dò nội dung chuyển khoản với mã đơn Website,Kế toán viên,Excel,40,Hằng ngày,true,true,Nội dung CK ghi sai mã hoặc gộp nhiều đơn
+AS08,Kế toán,Đối soát ngân hàng,3,Dò khoản chi với hóa đơn nhà cung cấp,Kế toán viên,Excel,20,Hằng tuần,true,true,Không biết hóa đơn nào đã trả
+AS09,Kế toán,Công nợ phải trả,1,Cập nhật sổ công nợ nhà cung cấp và hạn thanh toán,Kế toán trưởng,Excel,30,Hằng tuần,true,true,Hóa đơn quá hạn mà không ai biết
+AS10,Vận hành,Báo cáo bán hàng ngày,1,Tải tệp đơn hàng từ Shopee,Nhân viên vận hành,Trang quản lý người bán Shopee,5,Hằng ngày,true,false,Chọn sai khoảng ngày
+AS11,Vận hành,Báo cáo bán hàng ngày,2,Tải tệp đơn hàng từ TikTok Shop,Nhân viên vận hành,Trang quản lý TikTok Shop,5,Hằng ngày,true,false,Chọn sai khoảng ngày
+AS12,Vận hành,Báo cáo bán hàng ngày,3,Tải tệp đơn hàng từ Lazada,Nhân viên vận hành,Trang quản lý Lazada,5,Hằng ngày,true,false,Chọn sai khoảng ngày
+AS13,Vận hành,Báo cáo bán hàng ngày,4,Xuất đơn hàng Website,Nhân viên vận hành,Trang quản trị Website,3,Hằng ngày,true,false,Quên lọc đơn thử
+AS14,Vận hành,Báo cáo bán hàng ngày,5,Gộp các tệp và chuẩn hóa cột,Nhân viên vận hành,Excel,25,Hằng ngày,true,true,Cột mỗi sàn khác nhau; lệch định dạng ngày
+AS15,Vận hành,Báo cáo bán hàng ngày,6,"Tính doanh thu, số đơn hủy, hoàn theo kênh",Nhân viên vận hành,Excel pivot,15,Hằng ngày,true,false,Tính nhầm đơn hủy vào doanh thu
+AS16,Vận hành,Báo cáo bán hàng ngày,7,Gửi báo cáo vào nhóm chat quản lý,Nhân viên vận hành,Lark,5,Hằng ngày,true,false,Gửi trễ sau 10 giờ
+AS17,Marketing,Báo cáo hiệu quả quảng cáo,1,Tải chi phí quảng cáo từ 5 nền tảng,Nhân viên marketing,Trang quản lý quảng cáo,15,Hằng ngày,true,false,Bỏ sót nền tảng
+AS18,Marketing,Báo cáo hiệu quả quảng cáo,2,"Ghép chi phí với chiến dịch, SKU, kênh",Nhân viên marketing,Excel,20,Hằng ngày,true,true,Ghép SKU – kênh – chiến dịch sai
+AS19,Marketing,Báo cáo hiệu quả quảng cáo,3,Tính ROAS và chi phí mỗi đơn theo chiến dịch,Nhân viên marketing,Excel,10,Hằng ngày,true,false,Lỗi chia cho 0 khi chiến dịch chưa có đơn
+AS20,Marketing,Báo cáo hiệu quả quảng cáo,4,Đối chiếu số đơn nền tảng quảng cáo ghi nhận với đơn thực,Nhân viên marketing,Excel,15,Hằng tuần,true,true,Số liệu nền tảng khác số đơn thực
+AS21,Bán hàng,Đối chiếu số liệu,1,Đối chiếu doanh thu báo cáo với số kế toán ghi nhận,Trưởng phòng bán hàng,Excel,30,Hằng tuần,true,true,Lệch số không rõ nguyên nhân
+AS22,Bán hàng,Đối chiếu số liệu,2,Đối chiếu số đơn và doanh thu với báo cáo của sàn,Trưởng phòng bán hàng,Excel,20,Hằng tuần,true,true,Bỏ sót ngày lệch
+AS23,Chăm sóc khách hàng,Hỗ trợ đơn hàng,1,Tra trạng thái đơn khi khách hỏi,Nhân viên CSKH,Trang quản lý các sàn,3,Nhiều lần/ngày,true,false,Mở nhiều tab; trả lời chậm
+AS24,Chăm sóc khách hàng,Hỗ trợ đơn hàng,2,Ghi nhận yêu cầu hoàn hàng vào Excel,Nhân viên CSKH,Excel,4,Hằng ngày,true,false,Quên cập nhật trạng thái hoàn

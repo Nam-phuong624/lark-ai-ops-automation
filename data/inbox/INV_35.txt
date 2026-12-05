@@ -1,0 +1,4 @@
+Tiêu đề email: Hóa đơn điện tử số 0009281 — Công ty TNHH Truyền thông Ánh Dương (giả lập)
+
+Tệp XML hóa đơn đính kèm email (trích):
+<HDon><DLHDon><TTChung><KHHDon>1C26TMK</KHHDon><SHDon>0009281</SHDon><NLap>2026-10-05</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Truyền thông Ánh Dương (giả lập)</Ten><MST>9958547787</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Thuê KOC đăng bài giới thiệu sản phẩm</THHDVu><ThTien>26588000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>26588000</TgTCThue><TSuat>10%</TSuat><TgTThue>2658800</TgTThue><TgTTTBSo>29246800</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

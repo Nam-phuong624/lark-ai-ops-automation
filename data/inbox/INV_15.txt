@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0042131 — Công ty CP Bao bì Hoàng Gia (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty CP Bao bì Hoàng Gia (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TLF
+- Số hóa đơn: 0042131
+- Ngày lập: 27/09/2026
+- Đơn vị bán: Công ty CP Bao bì Hoàng Gia (giả lập)
+- MST đơn vị bán: 9930713924
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Chai thủy tinh 30ml kèm nắp | ĐVT: gói | SL: 1 | Thành tiền: 3.956.000
+
+Cộng tiền hàng: 3.956.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 395.600 đồng
+Tổng cộng tiền thanh toán: 4.351.600 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty CP Bao bì Hoàng Gia (giả lập)

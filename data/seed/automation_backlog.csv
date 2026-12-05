@@ -1,0 +1,13 @@
+Mã hạng mục,Tên hạng mục,Bộ phận,Mô tả thao tác hiện tại,Số lần mỗi tuần,Phút mỗi lần,Độ khó (1-5),Giải pháp đề xuất,Trạng thái,Nguồn,Ngày tạo
+HM001,Tự đọc và ghi hóa đơn email vào sổ,Kế toán,"Mở email, nhập tay số HĐ, MST, tiền và chọn danh mục cho từng hóa đơn (AS01–AS03)",30,11,3,AI,Đang làm,Khảo sát,2026-12-05
+HM002,Phân luồng duyệt chi qua Lark Approval,Kế toán,Nhắn tin xin giám đốc duyệt hóa đơn lớn; không có vết duyệt (AS04),8,5,2,Lark Approval,Đang làm,Khảo sát,2026-12-05
+HM003,Tự ghép tiền vào với đơn Website,Kế toán,Dò sao kê với mã đơn trong nội dung chuyển khoản (AS06–AS07),7,45,3,Kết hợp,Đang làm,Khảo sát,2026-12-05
+HM004,Tự ghép tiền ra với hóa đơn và cập nhật công nợ,Kế toán,Dò khoản chi với hóa đơn và cập nhật sổ công nợ (AS08–AS09),1,50,3,Luồng Base,Đang làm,Khảo sát,2026-12-05
+HM005,Tự tổng hợp báo cáo bán hàng ngày theo kênh,Vận hành,"Tải tệp 4 kênh, gộp, chuẩn hóa và tính KPI (AS10–AS15)",7,58,3,Bot,Đang làm,Khảo sát,2026-12-05
+HM006,Gửi thẻ báo cáo 08:00 vào nhóm chat,Vận hành,Gửi báo cáo vào nhóm chat thủ công và hay trễ (AS16),7,5,1,Bot,Đang làm,Khảo sát,2026-12-05
+HM007,Tự ghép chi phí quảng cáo theo chiến dịch – SKU – kênh,Marketing,"Tải chi phí 5 nền tảng, ghép chiến dịch, tính ROAS (AS17–AS19)",7,45,3,Kết hợp,Đang làm,Khảo sát,2026-12-05
+HM008,Tự đối chiếu báo cáo với số liệu kế toán và sàn,Bán hàng,Đối chiếu doanh thu và số đơn với kế toán và sàn mỗi tuần (AS21–AS22),1,50,2,Bot,Đang làm,Khảo sát,2026-12-05
+HM009,Tra trạng thái đơn hàng qua bot,Chăm sóc khách hàng,Mở nhiều trang sàn để tra trạng thái đơn khi khách hỏi (AS23),60,3,3,Bot,Đề xuất,Khảo sát,2026-12-05
+HM010,Theo dõi yêu cầu hoàn hàng trên Base,Chăm sóc khách hàng,Ghi yêu cầu hoàn hàng vào Excel và quên cập nhật (AS24),7,4,2,Luồng Base,Đề xuất,Khảo sát,2026-12-05
+HM011,Nhắc công nợ nhà cung cấp quá hạn,Kế toán,Kế toán trưởng tự rà sổ công nợ để biết hóa đơn quá hạn (AS09),1,30,1,Bot,Đề xuất,Khảo sát,2026-12-05
+HM012,Đối chiếu đơn nền tảng quảng cáo với đơn thực,Marketing,So số đơn nền tảng quảng cáo ghi nhận với đơn thực mỗi tuần (AS20),1,15,2,Luồng Base,Tạm hoãn,Khảo sát,2026-12-05

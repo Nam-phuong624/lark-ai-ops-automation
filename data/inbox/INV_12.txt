@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0004121 — Công ty TNHH Truyền thông Ánh Dương (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Truyền thông Ánh Dương (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26TMA
+- Số hóa đơn: 0004121
+- Ngày lập: 07/09/2026
+- Đơn vị bán: Công ty TNHH Truyền thông Ánh Dương (giả lập)
+- MST đơn vị bán: 9958547787
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Thuê KOC đăng bài giới thiệu sản phẩm | ĐVT: gói | SL: 1 | Thành tiền: 14.614.000
+
+Cộng tiền hàng: 14.614.000 đồng
+Thuế suất: 10%
+Tiền thuế GTGT: 1.461.400 đồng
+Tổng cộng tiền thanh toán: 16.075.400 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Truyền thông Ánh Dương (giả lập)

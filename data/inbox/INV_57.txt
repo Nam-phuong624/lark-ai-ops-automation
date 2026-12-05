@@ -1,0 +1,21 @@
+Tiêu đề email: Hóa đơn điện tử số 0030815 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+
+Kính gửi Phòng Kế toán Công ty TNHH Mẫu Xanh (giả lập),
+
+Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập) xin gửi hóa đơn điện tử với thông tin như sau:
+- Ký hiệu hóa đơn: 1C26THM
+- Số hóa đơn: 0030815
+- Ngày lập: 11/10/2026
+- Đơn vị bán: Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
+- MST đơn vị bán: 9960303761
+- Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST đơn vị mua: 9900000000
+
+  STT 1 | Bơ hạt mỡ tinh luyện | ĐVT: gói | SL: 1 | Thành tiền: 12.132.000
+
+Cộng tiền hàng: 12.132.000 đồng
+Thuế suất: 8%
+Tiền thuế GTGT: 970.560 đồng
+Tổng cộng tiền thanh toán: 13.102.560 đồng
+
+Trân trọng,
+Phòng Kế toán Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
