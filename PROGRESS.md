@@ -12,7 +12,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 
 | Phase | Trạng thái |
 |---|---|
-| P0 Môi trường | Bị chặn (B1) |
+| P0 Môi trường | Done |
 | P1 Tài liệu BA bổ sung | Chưa bắt đầu |
 | P2 Dữ liệu giả lập | Chưa bắt đầu |
 | P3 Dựng Lark Base | Chưa bắt đầu |
@@ -24,7 +24,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P9 Lịch chạy & E2E | Chưa bắt đầu |
 | P10 Hoàn thiện & bàn giao | Chưa bắt đầu |
 
-## P0 — Môi trường — Bị chặn
+## P0 — Môi trường — Done
 - Thời gian: 2026-12-05
 - Đã làm: kiểm tra công cụ, skill, `.env` (chỉ SET/MISSING), auth lark-cli, `claude -p` (thường + `--json-schema`);
   tạo `.venv` (Python 3.14.10), cài `requirements.txt`; `git init`; thêm `scripts/check_env.py` (chạy lại toàn bộ
@@ -41,6 +41,9 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
     Lần chạy lại (`check_env.py --skip-claude`): `LARK_OWNER_EMAIL` đã SET; còn thiếu 3 biến `CLAUDE_CLI_*`.
   - B2 (cách gọi AI): người dùng chọn A — `claude -p`. Tài liệu trên đĩa vốn đã thống nhất theo A; B2 là báo nhầm,
     không cần sửa tài liệu. `.env` còn 2 biến thừa `AIOPS_ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (khuyến nghị xóa).
+- Chốt P0 (2026-12-05, sau khi người dùng xử lý B1): `.venv\Scripts\python.exe scripts/check_env.py` →
+  tất cả mục [OK], gồm `.env` đủ 14 biến, `claude -p` exit 0, `--json-schema` → `structured_output={'ok': True}`;
+  dòng cuối `KẾT QUẢ P0: TẤT CẢ OK`, exit 0.
 - Ghi chú cho các phase sau:
   - lark-cli đăng nhập bằng app riêng của CLI, **khác** app "Mẫu Xanh AI Ops" trong `.env` (cùng tenant). Base tạo bằng
     lark-cli (user) sẽ thuộc user; bot Python (app `.env`) cần được cấp quyền vào Base/nhóm chat ở P3–P8.

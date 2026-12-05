@@ -12,7 +12,7 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
 - Cách kiểm tra đã xong: chạy `...`, kỳ vọng thấy ...
 ```
 
-## B1 — Điền 3 biến `CLAUDE_CLI_*` còn thiếu trong `.env` — Mở
+## B1 — Điền 3 biến `CLAUDE_CLI_*` còn thiếu trong `.env` — Đã xử lý
 - Phase: P0
 - Vì sao cần bạn: `.env` chứa thông tin riêng, Claude Code không được đọc hay sửa file này (quy tắc bí mật + `deny` trong
   `claude-settings.json`). Lần kiểm tra mới nhất: `LARK_OWNER_EMAIL` đã SET; còn thiếu `CLAUDE_CLI_PATH`,
