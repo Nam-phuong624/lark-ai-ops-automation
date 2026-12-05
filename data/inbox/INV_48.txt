@@ -1,4 +1,0 @@
-Tiêu đề email: Hóa đơn điện tử số 0073334 — Công ty CP Bảo hiểm Bình An Xanh (giả lập)
-
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TNH</KHHDon><SHDon>0073334</SHDon><NLap>2026-10-01</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Bảo hiểm Bình An Xanh (giả lập)</Ten><MST>9975513627</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Phí bảo hiểm tài sản văn phòng</THHDVu><ThTien>2853000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>2853000</TgTCThue><TSuat>Không chịu thuế</TSuat><TgTThue>0</TgTThue><TgTTTBSo>2853000</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

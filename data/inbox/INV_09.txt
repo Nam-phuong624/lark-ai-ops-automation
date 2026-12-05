@@ -1,4 +1,0 @@
-Tiêu đề email: Hóa đơn điện tử số 0093347 — Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)
-
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TKD</KHHDon><SHDon>0093347</SHDon><NLap>2026-11-05</NLap></TTChung><NDHDon><NBan><Ten>Công ty TNHH Nguyên liệu Mỹ phẩm Sao Mai (giả lập)</Ten><MST>9916212130</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Tinh dầu bưởi nguyên chất</THHDVu><ThTien>2046000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>2046000</TgTCThue><TSuat>10%</TSuat><TgTThue>204600</TgTThue><TgTTTBSo>2250600</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

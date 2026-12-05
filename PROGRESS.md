@@ -18,7 +18,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P3 Dựng Lark Base | Done |
 | P4 Nạp dữ liệu | Done |
 | P5 AI hóa đơn | Done |
-| P6 Đối soát & báo cáo | Chưa bắt đầu |
+| P6 Đối soát & báo cáo | Done |
 | P7 Lark Approval | Chưa bắt đầu |
 | P8 Bot Lark | Chưa bắt đầu |
 | P9 Lịch chạy & E2E | Chưa bắt đầu |
@@ -106,6 +106,20 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Kết quả: 10 HĐ: 10/10 đúng. 60 HĐ (prompt v1.0, haiku): TC-AI-01 số HĐ 100%, MST 100%, tổng tiền 100%;
   TC-AI-02 danh mục 100%; TC-AI-03 8/8 HĐ khó được gắn cần kiểm tra; không cần sửa 50/60; 60 lời gọi thật, chi phí
   quy đổi ≈ 0,064 USD (gói Pro, không bị trừ tiền); bảng Nhật ký AI +60 dòng = 60 lần gọi. Báo cáo: `reports/ai_eval.md`.
+
+## P6 — Đối soát & báo cáo — Done
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/inbox.py` (TR-01: inbox → AI → hoa_don, chống trùng theo khóa, chuyển `processed/`; nạp 60 HĐ:
+  41 "Không cần duyệt", 19 "Chờ duyệt", 10 cần kiểm tra), `src/aiops/reconcile.py` (Thu: mã đơn bẩn/gộp/lệch/không thấy +
+  tiền sàn đối soát theo kỳ; Chi: MST/NCC + số HĐ + số tiền, trả nhiều lần; HĐ chưa duyệt → "Cần kiểm tra" (BR-02);
+  công nợ phải trả + số ngày quá hạn), `src/aiops/reports.py` (KPI từ Base, đối chiếu kế toán/sàn BR-05, ghi
+  bao_cao_ngay chỉ phần thay đổi), `src/aiops/kpi_pandas.py` (tính lại độc lập bằng pandas), `src/aiops/checks_p6.py`,
+  `tests/test_reconcile_reports.py` (7 test).
+- Lệnh kiểm tra: chạy `run_reconcile` + `run_reports` 2 lần trên Base, rồi `check_reconcile` + `check_reports`
+  (gọi API Lark thật); `python -m pytest -q`.
+- Kết quả: lần 2 cập nhật 0. PASS TC-REC-01 tự khớp 240/240 = 100%, khớp sai 0; PASS TC-REC-02 5/5 gộp đơn;
+  PASS TC-REC-03 30 ca chi/công nợ; PASS TC-RPT-01 2.365 giá trị KPI = pandas, sai số 0 đ; PASS TC-RPT-02 6/6, báo sai 0;
+  PASS TC-RPT-03 5/5, báo sai 0; PASS TC-RPT-04. pytest: 34 passed.
 
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)

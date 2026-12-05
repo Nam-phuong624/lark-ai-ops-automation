@@ -1,4 +1,0 @@
-Tiêu đề email: Hóa đơn điện tử số 0029953 — Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
-
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TLA</KHHDon><SHDon>0029953</SHDon><NLap>2026-11-07</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)</Ten><MST>9923518099-004</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Dịch vụ xử lý đơn hoàn</THHDVu><ThTien>1497000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>1497000</TgTCThue><TSuat>10%</TSuat><TgTThue>149700</TgTThue><TgTTTBSo>1646700</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>

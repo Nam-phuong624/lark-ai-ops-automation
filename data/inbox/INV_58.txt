@@ -1,4 +1,0 @@
-Tiêu đề email: Hóa đơn điện tử số 0091907 — Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)
-
-Tệp XML hóa đơn đính kèm email (trích):
-<HDon><DLHDon><TTChung><KHHDon>1C26TCM</KHHDon><SHDon>0091907</SHDon><NLap>2026-10-12</NLap></TTChung><NDHDon><NBan><Ten>Công ty CP Hoàn tất đơn hàng Phương Nam (giả lập)</Ten><MST>9923518099-004</MST></NBan><NMua><Ten>Công ty TNHH Mẫu Xanh (giả lập)</Ten><MST>9900000000</MST></NMua><DSHHDVu><HHDVu><THHDVu>Dịch vụ xử lý đơn hoàn</THHDVu><ThTien>3274000</ThTien></HHDVu></DSHHDVu><TToan><TgTCThue>3274000</TgTCThue><TSuat>10%</TSuat><TgTThue>327400</TgTThue><TgTTTBSo>3601400</TgTTTBSo></TToan></NDHDon></DLHDon></HDon>
