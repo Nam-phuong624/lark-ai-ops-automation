@@ -12,7 +12,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 
 | Phase | Trạng thái |
 |---|---|
-| P0 Môi trường | Bị chặn (B1, B2) |
+| P0 Môi trường | Bị chặn (B1) |
 | P1 Tài liệu BA bổ sung | Chưa bắt đầu |
 | P2 Dữ liệu giả lập | Chưa bắt đầu |
 | P3 Dựng Lark Base | Chưa bắt đầu |
@@ -37,8 +37,10 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
     `claude -p "ok" --model haiku` exit 0 không có `ANTHROPIC_API_KEY`; `--json-schema` trả `structured_output`;
     `.venv` import đủ lark-oapi 1.9.0, python-dotenv, pandas 3.1.2, apscheduler 3.11.3, pydantic 2.14.4, pytest 9.2.0;
     git đã init.
-  - THIẾU: `.env` thiếu `LARK_OWNER_EMAIL`, `CLAUDE_CLI_PATH`, `CLAUDE_CLI_MODEL`, `CLAUDE_CLI_TIMEOUT_SEC` → B1.
-  - Cần quyết định: CLAUDE.md (Anthropic API) mâu thuẫn với PLAN/.env.example/GOAL.md (`claude -p`) → B2.
+  - THIẾU (lần chạy đầu): `LARK_OWNER_EMAIL`, `CLAUDE_CLI_PATH`, `CLAUDE_CLI_MODEL`, `CLAUDE_CLI_TIMEOUT_SEC` → B1.
+    Lần chạy lại (`check_env.py --skip-claude`): `LARK_OWNER_EMAIL` đã SET; còn thiếu 3 biến `CLAUDE_CLI_*`.
+  - B2 (cách gọi AI): người dùng chọn A — `claude -p`. Tài liệu trên đĩa vốn đã thống nhất theo A; B2 là báo nhầm,
+    không cần sửa tài liệu. `.env` còn 2 biến thừa `AIOPS_ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (khuyến nghị xóa).
 - Ghi chú cho các phase sau:
   - lark-cli đăng nhập bằng app riêng của CLI, **khác** app "Mẫu Xanh AI Ops" trong `.env` (cùng tenant). Base tạo bằng
     lark-cli (user) sẽ thuộc user; bot Python (app `.env`) cần được cấp quyền vào Base/nhóm chat ở P3–P8.
