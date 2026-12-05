@@ -15,7 +15,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P0 Môi trường | Done |
 | P1 Tài liệu BA bổ sung | Done |
 | P2 Dữ liệu giả lập | Done |
-| P3 Dựng Lark Base | Chưa bắt đầu |
+| P3 Dựng Lark Base | Done |
 | P4 Nạp dữ liệu | Chưa bắt đầu |
 | P5 AI hóa đơn | Chưa bắt đầu |
 | P6 Đối soát & báo cáo | Chưa bắt đầu |
@@ -69,6 +69,19 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Ghi chú: số giao dịch ngân hàng 471 (README ghi "~700", là ước lượng): tiền vào chỉ gồm đơn Website chuyển khoản
   + tiền sàn đối soát theo tuần, tiền ra chỉ gồm trả NCC theo hóa đơn — không thêm giao dịch "nhiễu" để giữ ca kiểm
   thử đối soát rõ ràng. Mã đơn bắt đầu từ MX200001; `MX123456` để dành cho kịch bản E2E (docs/05 mục 3).
+
+## P3 — Dựng Lark Base — Done
+- Thời gian: 2026-12-05
+- Đã làm: `src/aiops/larkcli.py` (gọi lark-cli qua node, đọc hợp đồng JSON, retry), `src/aiops/base_schema.py`
+  (ánh xạ kiểu logic → trường Lark), `src/aiops/base_repo.py`, `scripts/setup_base.py` (Base, 11 bảng, trường thường
+  → liên kết → công thức, 15 view có lọc/sắp xếp/nhóm, dashboard "Tổng quan vận hành" 7 khối), `src/aiops/checks_base.py`
+  + `scripts/check_base.py` (TC-BASE-01..03). Id lưu ở `config/base_ids.json` (gitignore).
+- Lệnh kiểm tra: `python scripts/setup_base.py` (lần 2) và `python scripts/check_base.py`
+- Kết quả: lần 2 `Số thay đổi lần chạy này: 0`; `PASS TC-BASE-01 Base 'Mẫu Xanh – AI Ops', 11 bảng`;
+  `PASS TC-BASE-02 128 trường đối chiếu; sai/thiếu: 0`; `PASS TC-BASE-03 15 view + 1 dashboard / 7 khối; thiếu: 0`.
+- Điều chỉnh schema (không phải docs/00–05): thêm trường chính "Mã công nợ" cho bảng Công nợ phải trả (Lark không cho
+  trường liên kết làm trường chính); thêm trường công thức "Điểm đúng" ở Nhật ký AI để dashboard tính "Tỷ lệ AI đúng".
+  Múi giờ Base = `Asia/Bangkok` (API từ chối `Asia/Ho_Chi_Minh`; cùng UTC+7, không có giờ mùa hè).
 
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)

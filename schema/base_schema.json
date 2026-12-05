@@ -2,221 +2,839 @@
   "_note": "Kiểu trường là kiểu logic. Ở P3, Claude Code ánh xạ sang kiểu trường Lark Base thật theo skill lark-base / tài liệu API, không đoán. Trường đầu tiên của mỗi bảng là trường chính (primary).",
   "base_name": "Mẫu Xanh – AI Ops",
   "enums": {
-    "kenh": ["Shopee", "TikTok Shop", "Lazada", "Website"],
-    "nen_tang_qc": ["Shopee Ads", "TikTok Ads", "Lazada Sponsored", "Facebook Ads", "Google Ads"],
-    "trang_thai_don": ["Mới", "Hoàn tất", "Hủy", "Hoàn hàng"],
-    "danh_muc_chi_phi": ["Hàng hóa – nguyên vật liệu", "Vận chuyển – kho vận", "Quảng cáo – marketing", "Phần mềm – dịch vụ số", "Thuê mặt bằng", "Văn phòng phẩm – vật tư", "Phí sàn – phí thanh toán", "Khác"],
-    "trang_thai_doi_soat": ["Chưa đối soát", "Khớp", "Lệch", "Không tìm thấy", "Cần kiểm tra"],
-    "trang_thai_duyet": ["Không cần duyệt", "Chờ duyệt", "Đã duyệt", "Từ chối"],
-    "trang_thai_hang_muc": ["Đề xuất", "Đang làm", "Đã triển khai", "Tạm hoãn"],
-    "bo_phan": ["Kế toán", "Vận hành", "Bán hàng", "Marketing", "Chăm sóc khách hàng"]
+    "kenh": [
+      "Shopee",
+      "TikTok Shop",
+      "Lazada",
+      "Website"
+    ],
+    "nen_tang_qc": [
+      "Shopee Ads",
+      "TikTok Ads",
+      "Lazada Sponsored",
+      "Facebook Ads",
+      "Google Ads"
+    ],
+    "trang_thai_don": [
+      "Mới",
+      "Hoàn tất",
+      "Hủy",
+      "Hoàn hàng"
+    ],
+    "danh_muc_chi_phi": [
+      "Hàng hóa – nguyên vật liệu",
+      "Vận chuyển – kho vận",
+      "Quảng cáo – marketing",
+      "Phần mềm – dịch vụ số",
+      "Thuê mặt bằng",
+      "Văn phòng phẩm – vật tư",
+      "Phí sàn – phí thanh toán",
+      "Khác"
+    ],
+    "trang_thai_doi_soat": [
+      "Chưa đối soát",
+      "Khớp",
+      "Lệch",
+      "Không tìm thấy",
+      "Cần kiểm tra"
+    ],
+    "trang_thai_duyet": [
+      "Không cần duyệt",
+      "Chờ duyệt",
+      "Đã duyệt",
+      "Từ chối"
+    ],
+    "trang_thai_hang_muc": [
+      "Đề xuất",
+      "Đang làm",
+      "Đã triển khai",
+      "Tạm hoãn"
+    ],
+    "bo_phan": [
+      "Kế toán",
+      "Vận hành",
+      "Bán hàng",
+      "Marketing",
+      "Chăm sóc khách hàng"
+    ]
   },
   "tables": [
     {
-      "key": "san_pham", "name": "Sản phẩm",
+      "key": "san_pham",
+      "name": "Sản phẩm",
       "fields": [
-        {"name": "SKU", "type": "text"},
-        {"name": "Tên sản phẩm", "type": "text"},
-        {"name": "Nhóm hàng", "type": "single_select", "options": ["Chăm sóc da", "Trang điểm", "Chăm sóc tóc", "Cơ thể"]},
-        {"name": "Giá bán", "type": "currency_vnd"},
-        {"name": "Giá vốn", "type": "currency_vnd"},
-        {"name": "Đang kinh doanh", "type": "checkbox"}
-      ],
-      "views": [{"name": "Tất cả", "type": "grid"}]
-    },
-    {
-      "key": "chien_dich_qc", "name": "Chiến dịch quảng cáo",
-      "fields": [
-        {"name": "Mã chiến dịch", "type": "text"},
-        {"name": "Tên chiến dịch", "type": "text"},
-        {"name": "Kênh", "type": "single_select", "enum": "kenh"},
-        {"name": "Nền tảng QC", "type": "single_select", "enum": "nen_tang_qc"},
-        {"name": "SKU", "type": "link", "target": "san_pham", "multiple": true},
-        {"name": "Ngày bắt đầu", "type": "date"},
-        {"name": "Ngày kết thúc", "type": "date"}
-      ],
-      "views": [{"name": "Đang chạy", "type": "grid", "filter": "Ngày kết thúc >= hôm nay"}]
-    },
-    {
-      "key": "chi_phi_qc", "name": "Chi phí quảng cáo ngày",
-      "fields": [
-        {"name": "Mã dòng", "type": "text"},
-        {"name": "Ngày", "type": "date"},
-        {"name": "Chiến dịch", "type": "link", "target": "chien_dich_qc", "multiple": false},
-        {"name": "Chi phí", "type": "currency_vnd"},
-        {"name": "Lượt click", "type": "number"},
-        {"name": "Đơn nền tảng ghi nhận", "type": "number"}
-      ],
-      "views": [{"name": "Theo ngày", "type": "grid", "sort": "Ngày desc"}]
-    },
-    {
-      "key": "don_hang", "name": "Đơn hàng",
-      "fields": [
-        {"name": "Mã đơn", "type": "text", "pattern": "MX\\d{6}"},
-        {"name": "Ngày đặt", "type": "date"},
-        {"name": "Kênh", "type": "single_select", "enum": "kenh"},
-        {"name": "SKU", "type": "link", "target": "san_pham", "multiple": false},
-        {"name": "Số lượng", "type": "number"},
-        {"name": "Đơn giá", "type": "currency_vnd"},
-        {"name": "Doanh thu", "type": "formula", "expr": "Số lượng * Đơn giá"},
-        {"name": "Mã chiến dịch", "type": "link", "target": "chien_dich_qc", "multiple": false},
-        {"name": "Cách gán chiến dịch", "type": "single_select", "options": ["Theo mã", "Suy luận", "Tự nhiên"]},
-        {"name": "Trạng thái", "type": "single_select", "enum": "trang_thai_don"},
-        {"name": "Ngày hoàn tất", "type": "date"},
-        {"name": "Ngày hủy", "type": "date"},
-        {"name": "Ngày hoàn", "type": "date"},
-        {"name": "Đã thu tiền", "type": "checkbox"},
-        {"name": "Là dữ liệu thử", "type": "checkbox"}
+        {
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "name": "Tên sản phẩm",
+          "type": "text"
+        },
+        {
+          "name": "Nhóm hàng",
+          "type": "single_select",
+          "options": [
+            "Chăm sóc da",
+            "Trang điểm",
+            "Chăm sóc tóc",
+            "Cơ thể"
+          ]
+        },
+        {
+          "name": "Giá bán",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Giá vốn",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Đang kinh doanh",
+          "type": "checkbox"
+        }
       ],
       "views": [
-        {"name": "Hôm nay", "type": "grid", "filter": "Ngày đặt = hôm nay"},
-        {"name": "Theo trạng thái", "type": "kanban", "group_by": "Trạng thái"}
+        {
+          "name": "Tất cả",
+          "type": "grid"
+        }
       ]
     },
     {
-      "key": "giao_dich_ngan_hang", "name": "Giao dịch ngân hàng",
+      "key": "chien_dich_qc",
+      "name": "Chiến dịch quảng cáo",
       "fields": [
-        {"name": "Mã giao dịch", "type": "text"},
-        {"name": "Ngày", "type": "date"},
-        {"name": "Loại", "type": "single_select", "options": ["Thu", "Chi"]},
-        {"name": "Số tiền", "type": "currency_vnd"},
-        {"name": "Nội dung chuyển khoản", "type": "text"},
-        {"name": "Đối tác", "type": "text"},
-        {"name": "Trạng thái đối soát", "type": "single_select", "enum": "trang_thai_doi_soat"},
-        {"name": "Đơn khớp", "type": "link", "target": "don_hang", "multiple": true},
-        {"name": "Hóa đơn khớp", "type": "link", "target": "hoa_don", "multiple": true},
-        {"name": "Ghi chú đối soát", "type": "text"},
-        {"name": "Là dữ liệu thử", "type": "checkbox"}
+        {
+          "name": "Mã chiến dịch",
+          "type": "text"
+        },
+        {
+          "name": "Tên chiến dịch",
+          "type": "text"
+        },
+        {
+          "name": "Kênh",
+          "type": "single_select",
+          "enum": "kenh"
+        },
+        {
+          "name": "Nền tảng QC",
+          "type": "single_select",
+          "enum": "nen_tang_qc"
+        },
+        {
+          "name": "SKU",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": true
+        },
+        {
+          "name": "Ngày bắt đầu",
+          "type": "date"
+        },
+        {
+          "name": "Ngày kết thúc",
+          "type": "date"
+        }
       ],
       "views": [
-        {"name": "Cần xử lý", "type": "grid", "filter": "Trạng thái đối soát in [Lệch, Không tìm thấy, Cần kiểm tra]"}
+        {
+          "name": "Đang chạy",
+          "type": "grid",
+          "filter": "Ngày kết thúc >= hôm nay"
+        }
       ]
     },
     {
-      "key": "hoa_don", "name": "Hóa đơn đầu vào",
+      "key": "chi_phi_qc",
+      "name": "Chi phí quảng cáo ngày",
       "fields": [
-        {"name": "Khóa hóa đơn", "type": "text", "note": "MST|Ký hiệu|Số HĐ — dùng chống trùng"},
-        {"name": "Số hóa đơn", "type": "text"},
-        {"name": "Ký hiệu", "type": "text"},
-        {"name": "Ngày hóa đơn", "type": "date"},
-        {"name": "Nhà cung cấp", "type": "text"},
-        {"name": "MST người bán", "type": "text"},
-        {"name": "Tiền trước thuế", "type": "currency_vnd"},
-        {"name": "Thuế suất", "type": "single_select", "options": ["0%", "5%", "8%", "10%", "Không chịu thuế"]},
-        {"name": "Tiền thuế", "type": "currency_vnd"},
-        {"name": "Tổng tiền", "type": "currency_vnd"},
-        {"name": "Danh mục chi phí", "type": "single_select", "enum": "danh_muc_chi_phi"},
-        {"name": "Độ tin cậy AI", "type": "number", "precision": 2},
-        {"name": "Cần người kiểm tra", "type": "checkbox"},
-        {"name": "Lý do kiểm tra", "type": "text"},
-        {"name": "Nguồn", "type": "single_select", "options": ["Email", "Bot", "Thủ công"]},
-        {"name": "Trạng thái duyệt", "type": "single_select", "enum": "trang_thai_duyet"},
-        {"name": "Mã phiếu duyệt", "type": "text"},
-        {"name": "Tệp gốc", "type": "attachment"},
-        {"name": "Là dữ liệu thử", "type": "checkbox"}
+        {
+          "name": "Mã dòng",
+          "type": "text"
+        },
+        {
+          "name": "Ngày",
+          "type": "date"
+        },
+        {
+          "name": "Chiến dịch",
+          "type": "link",
+          "target": "chien_dich_qc",
+          "multiple": false
+        },
+        {
+          "name": "Chi phí",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Lượt click",
+          "type": "number"
+        },
+        {
+          "name": "Đơn nền tảng ghi nhận",
+          "type": "number"
+        }
       ],
       "views": [
-        {"name": "Chờ duyệt", "type": "grid", "filter": "Trạng thái duyệt = Chờ duyệt"},
-        {"name": "Cần kiểm tra", "type": "grid", "filter": "Cần người kiểm tra = true"}
+        {
+          "name": "Theo ngày",
+          "type": "grid",
+          "sort": "Ngày desc"
+        }
       ]
     },
     {
-      "key": "cong_no_phai_tra", "name": "Công nợ phải trả",
+      "key": "don_hang",
+      "name": "Đơn hàng",
       "fields": [
-        {"name": "Hóa đơn", "type": "link", "target": "hoa_don", "multiple": false},
-        {"name": "Nhà cung cấp", "type": "text"},
-        {"name": "Tổng tiền", "type": "currency_vnd"},
-        {"name": "Đã trả", "type": "currency_vnd"},
-        {"name": "Còn nợ", "type": "formula", "expr": "Tổng tiền - Đã trả"},
-        {"name": "Hạn thanh toán", "type": "date"},
-        {"name": "Số ngày quá hạn", "type": "number"}
-      ],
-      "views": [{"name": "Quá hạn", "type": "grid", "filter": "Số ngày quá hạn > 0", "sort": "Số ngày quá hạn desc"}]
-    },
-    {
-      "key": "bao_cao_ngay", "name": "Báo cáo ngày",
-      "fields": [
-        {"name": "Khóa", "type": "text", "note": "yyyy-mm-dd|Kênh (Kênh = 'Tất cả' cho dòng tiền)"},
-        {"name": "Ngày", "type": "date"},
-        {"name": "Kênh", "type": "single_select", "options": ["Shopee", "TikTok Shop", "Lazada", "Website", "Tất cả"]},
-        {"name": "Doanh thu", "type": "currency_vnd"},
-        {"name": "Doanh thu hoàn", "type": "currency_vnd"},
-        {"name": "Doanh thu thuần", "type": "currency_vnd"},
-        {"name": "Số đơn", "type": "number"},
-        {"name": "Số đơn hủy", "type": "number"},
-        {"name": "Số đơn hoàn", "type": "number"},
-        {"name": "Tỷ lệ hủy hoàn", "type": "percent"},
-        {"name": "Chi phí QC", "type": "currency_vnd"},
-        {"name": "ROAS", "type": "number", "precision": 2},
-        {"name": "Chi phí mỗi đơn", "type": "currency_vnd"},
-        {"name": "Tiền vào", "type": "currency_vnd"},
-        {"name": "Tiền ra", "type": "currency_vnd"},
-        {"name": "Dòng tiền ròng", "type": "currency_vnd"},
-        {"name": "Chênh lệch kế toán", "type": "currency_vnd"},
-        {"name": "Chênh lệch sàn", "type": "text"},
-        {"name": "Kết quả đối chiếu", "type": "single_select", "options": ["Khớp", "Lệch"]}
+        {
+          "name": "Mã đơn",
+          "type": "text",
+          "pattern": "MX\\d{6}"
+        },
+        {
+          "name": "Ngày đặt",
+          "type": "date"
+        },
+        {
+          "name": "Kênh",
+          "type": "single_select",
+          "enum": "kenh"
+        },
+        {
+          "name": "SKU",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": false
+        },
+        {
+          "name": "Số lượng",
+          "type": "number"
+        },
+        {
+          "name": "Đơn giá",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Doanh thu",
+          "type": "formula",
+          "expr": "Số lượng * Đơn giá"
+        },
+        {
+          "name": "Mã chiến dịch",
+          "type": "link",
+          "target": "chien_dich_qc",
+          "multiple": false
+        },
+        {
+          "name": "Cách gán chiến dịch",
+          "type": "single_select",
+          "options": [
+            "Theo mã",
+            "Suy luận",
+            "Tự nhiên"
+          ]
+        },
+        {
+          "name": "Trạng thái",
+          "type": "single_select",
+          "enum": "trang_thai_don"
+        },
+        {
+          "name": "Ngày hoàn tất",
+          "type": "date"
+        },
+        {
+          "name": "Ngày hủy",
+          "type": "date"
+        },
+        {
+          "name": "Ngày hoàn",
+          "type": "date"
+        },
+        {
+          "name": "Đã thu tiền",
+          "type": "checkbox"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
       ],
       "views": [
-        {"name": "7 ngày gần nhất", "type": "grid", "sort": "Ngày desc"},
-        {"name": "Lệch số liệu", "type": "grid", "filter": "Kết quả đối chiếu = Lệch"}
+        {
+          "name": "Hôm nay",
+          "type": "grid",
+          "filter": "Ngày đặt = hôm nay"
+        },
+        {
+          "name": "Theo trạng thái",
+          "type": "kanban",
+          "group_by": "Trạng thái"
+        }
       ]
     },
     {
-      "key": "nhat_ky_ai", "name": "Nhật ký AI",
+      "key": "giao_dich_ngan_hang",
+      "name": "Giao dịch ngân hàng",
       "fields": [
-        {"name": "Mã lần gọi", "type": "text"},
-        {"name": "Thời gian", "type": "datetime"},
-        {"name": "Tác vụ", "type": "single_select", "options": ["Đọc hóa đơn", "Gợi ý đối soát", "Chuẩn hóa góp ý"]},
-        {"name": "Tóm tắt đầu vào", "type": "text"},
-        {"name": "Kết quả JSON", "type": "text"},
-        {"name": "Độ tin cậy", "type": "number", "precision": 2},
-        {"name": "Model", "type": "text"},
-        {"name": "Phiên bản prompt", "type": "text"},
-        {"name": "Thời gian xử lý (ms)", "type": "number"},
-        {"name": "Kết quả đúng", "type": "single_select", "options": ["Chưa kiểm", "Đúng", "Sai"]},
-        {"name": "Lỗi", "type": "text"}
-      ],
-      "views": [{"name": "Lỗi / Sai", "type": "grid", "filter": "Lỗi không trống hoặc Kết quả đúng = Sai"}]
-    },
-    {
-      "key": "yeu_cau_tu_dong_hoa", "name": "Hạng mục tự động hóa",
-      "fields": [
-        {"name": "Mã hạng mục", "type": "text"},
-        {"name": "Tên hạng mục", "type": "text"},
-        {"name": "Bộ phận", "type": "single_select", "enum": "bo_phan"},
-        {"name": "Mô tả thao tác hiện tại", "type": "text"},
-        {"name": "Số lần mỗi tuần", "type": "number"},
-        {"name": "Phút mỗi lần", "type": "number"},
-        {"name": "Giờ tiết kiệm mỗi tháng", "type": "formula", "expr": "Số lần mỗi tuần * Phút mỗi lần * 4.33 / 60"},
-        {"name": "Độ khó (1-5)", "type": "number"},
-        {"name": "Điểm ưu tiên", "type": "formula", "expr": "Giờ tiết kiệm mỗi tháng / Độ khó (1-5)"},
-        {"name": "Giải pháp đề xuất", "type": "single_select", "options": ["AI", "Bot", "Luồng Base", "Lark Approval", "Kết hợp"]},
-        {"name": "Trạng thái", "type": "single_select", "enum": "trang_thai_hang_muc"},
-        {"name": "Nguồn", "type": "single_select", "options": ["Khảo sát", "Góp ý bot"]},
-        {"name": "Ngày tạo", "type": "date"}
+        {
+          "name": "Mã giao dịch",
+          "type": "text"
+        },
+        {
+          "name": "Ngày",
+          "type": "date"
+        },
+        {
+          "name": "Loại",
+          "type": "single_select",
+          "options": [
+            "Thu",
+            "Chi"
+          ]
+        },
+        {
+          "name": "Số tiền",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Nội dung chuyển khoản",
+          "type": "text"
+        },
+        {
+          "name": "Đối tác",
+          "type": "text"
+        },
+        {
+          "name": "Trạng thái đối soát",
+          "type": "single_select",
+          "enum": "trang_thai_doi_soat"
+        },
+        {
+          "name": "Đơn khớp",
+          "type": "link",
+          "target": "don_hang",
+          "multiple": true
+        },
+        {
+          "name": "Hóa đơn khớp",
+          "type": "link",
+          "target": "hoa_don",
+          "multiple": true
+        },
+        {
+          "name": "Ghi chú đối soát",
+          "type": "text"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
       ],
       "views": [
-        {"name": "Ưu tiên", "type": "grid", "sort": "Điểm ưu tiên desc"},
-        {"name": "Tiến độ", "type": "kanban", "group_by": "Trạng thái"}
+        {
+          "name": "Cần xử lý",
+          "type": "grid",
+          "filter": "Trạng thái đối soát in [Lệch, Không tìm thấy, Cần kiểm tra]"
+        }
       ]
     },
     {
-      "key": "khao_sat_as_is", "name": "Khảo sát quy trình as-is",
+      "key": "hoa_don",
+      "name": "Hóa đơn đầu vào",
       "fields": [
-        {"name": "Mã bước", "type": "text"},
-        {"name": "Bộ phận", "type": "single_select", "enum": "bo_phan"},
-        {"name": "Quy trình", "type": "text"},
-        {"name": "Thứ tự", "type": "number"},
-        {"name": "Mô tả bước", "type": "text"},
-        {"name": "Người thực hiện", "type": "text"},
-        {"name": "Công cụ", "type": "text"},
-        {"name": "Thời gian (phút)", "type": "number"},
-        {"name": "Tần suất", "type": "single_select", "options": ["Nhiều lần/ngày", "Hằng ngày", "Hằng tuần", "Hằng tháng"]},
-        {"name": "Lặp lại thủ công", "type": "checkbox"},
-        {"name": "Điểm nghẽn", "type": "checkbox"},
-        {"name": "Lỗi thường gặp", "type": "text"}
+        {
+          "name": "Khóa hóa đơn",
+          "type": "text",
+          "note": "MST|Ký hiệu|Số HĐ — dùng chống trùng"
+        },
+        {
+          "name": "Số hóa đơn",
+          "type": "text"
+        },
+        {
+          "name": "Ký hiệu",
+          "type": "text"
+        },
+        {
+          "name": "Ngày hóa đơn",
+          "type": "date"
+        },
+        {
+          "name": "Nhà cung cấp",
+          "type": "text"
+        },
+        {
+          "name": "MST người bán",
+          "type": "text"
+        },
+        {
+          "name": "Tiền trước thuế",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Thuế suất",
+          "type": "single_select",
+          "options": [
+            "0%",
+            "5%",
+            "8%",
+            "10%",
+            "Không chịu thuế"
+          ]
+        },
+        {
+          "name": "Tiền thuế",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Tổng tiền",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Danh mục chi phí",
+          "type": "single_select",
+          "enum": "danh_muc_chi_phi"
+        },
+        {
+          "name": "Độ tin cậy AI",
+          "type": "number",
+          "precision": 2
+        },
+        {
+          "name": "Cần người kiểm tra",
+          "type": "checkbox"
+        },
+        {
+          "name": "Lý do kiểm tra",
+          "type": "text"
+        },
+        {
+          "name": "Nguồn",
+          "type": "single_select",
+          "options": [
+            "Email",
+            "Bot",
+            "Thủ công"
+          ]
+        },
+        {
+          "name": "Trạng thái duyệt",
+          "type": "single_select",
+          "enum": "trang_thai_duyet"
+        },
+        {
+          "name": "Mã phiếu duyệt",
+          "type": "text"
+        },
+        {
+          "name": "Tệp gốc",
+          "type": "attachment"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
       ],
-      "views": [{"name": "Điểm nghẽn", "type": "grid", "filter": "Điểm nghẽn = true"}]
+      "views": [
+        {
+          "name": "Chờ duyệt",
+          "type": "grid",
+          "filter": "Trạng thái duyệt = Chờ duyệt"
+        },
+        {
+          "name": "Cần kiểm tra",
+          "type": "grid",
+          "filter": "Cần người kiểm tra = true"
+        }
+      ]
+    },
+    {
+      "key": "cong_no_phai_tra",
+      "name": "Công nợ phải trả",
+      "fields": [
+        {
+          "name": "Mã công nợ",
+          "type": "text",
+          "note": "Trường chính (Lark không cho trường liên kết làm trường chính) — = Khóa hóa đơn"
+        },
+        {
+          "name": "Hóa đơn",
+          "type": "link",
+          "target": "hoa_don",
+          "multiple": false
+        },
+        {
+          "name": "Nhà cung cấp",
+          "type": "text"
+        },
+        {
+          "name": "Tổng tiền",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Đã trả",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Còn nợ",
+          "type": "formula",
+          "expr": "Tổng tiền - Đã trả"
+        },
+        {
+          "name": "Hạn thanh toán",
+          "type": "date"
+        },
+        {
+          "name": "Số ngày quá hạn",
+          "type": "number"
+        }
+      ],
+      "views": [
+        {
+          "name": "Quá hạn",
+          "type": "grid",
+          "filter": "Số ngày quá hạn > 0",
+          "sort": "Số ngày quá hạn desc"
+        }
+      ]
+    },
+    {
+      "key": "bao_cao_ngay",
+      "name": "Báo cáo ngày",
+      "fields": [
+        {
+          "name": "Khóa",
+          "type": "text",
+          "note": "yyyy-mm-dd|Kênh (Kênh = 'Tất cả' cho dòng tiền)"
+        },
+        {
+          "name": "Ngày",
+          "type": "date"
+        },
+        {
+          "name": "Kênh",
+          "type": "single_select",
+          "options": [
+            "Shopee",
+            "TikTok Shop",
+            "Lazada",
+            "Website",
+            "Tất cả"
+          ]
+        },
+        {
+          "name": "Doanh thu",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Doanh thu hoàn",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Doanh thu thuần",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Số đơn",
+          "type": "number"
+        },
+        {
+          "name": "Số đơn hủy",
+          "type": "number"
+        },
+        {
+          "name": "Số đơn hoàn",
+          "type": "number"
+        },
+        {
+          "name": "Tỷ lệ hủy hoàn",
+          "type": "percent"
+        },
+        {
+          "name": "Chi phí QC",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "ROAS",
+          "type": "number",
+          "precision": 2
+        },
+        {
+          "name": "Chi phí mỗi đơn",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Tiền vào",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Tiền ra",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Dòng tiền ròng",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Chênh lệch kế toán",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Chênh lệch sàn",
+          "type": "text"
+        },
+        {
+          "name": "Kết quả đối chiếu",
+          "type": "single_select",
+          "options": [
+            "Khớp",
+            "Lệch"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "7 ngày gần nhất",
+          "type": "grid",
+          "sort": "Ngày desc"
+        },
+        {
+          "name": "Lệch số liệu",
+          "type": "grid",
+          "filter": "Kết quả đối chiếu = Lệch"
+        }
+      ]
+    },
+    {
+      "key": "nhat_ky_ai",
+      "name": "Nhật ký AI",
+      "fields": [
+        {
+          "name": "Mã lần gọi",
+          "type": "text"
+        },
+        {
+          "name": "Thời gian",
+          "type": "datetime"
+        },
+        {
+          "name": "Tác vụ",
+          "type": "single_select",
+          "options": [
+            "Đọc hóa đơn",
+            "Gợi ý đối soát",
+            "Chuẩn hóa góp ý"
+          ]
+        },
+        {
+          "name": "Tóm tắt đầu vào",
+          "type": "text"
+        },
+        {
+          "name": "Kết quả JSON",
+          "type": "text"
+        },
+        {
+          "name": "Độ tin cậy",
+          "type": "number",
+          "precision": 2
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Phiên bản prompt",
+          "type": "text"
+        },
+        {
+          "name": "Thời gian xử lý (ms)",
+          "type": "number"
+        },
+        {
+          "name": "Kết quả đúng",
+          "type": "single_select",
+          "options": [
+            "Chưa kiểm",
+            "Đúng",
+            "Sai"
+          ]
+        },
+        {
+          "name": "Lỗi",
+          "type": "text"
+        },
+        {
+          "name": "Điểm đúng",
+          "type": "formula",
+          "expr": "IF(Kết quả đúng = Đúng, 1, 0)",
+          "note": "Trường phụ cho chỉ số 'Tỷ lệ AI đúng' trên dashboard (trung bình trên các lần đã kiểm)"
+        }
+      ],
+      "views": [
+        {
+          "name": "Lỗi / Sai",
+          "type": "grid",
+          "filter": "Lỗi không trống hoặc Kết quả đúng = Sai"
+        }
+      ]
+    },
+    {
+      "key": "yeu_cau_tu_dong_hoa",
+      "name": "Hạng mục tự động hóa",
+      "fields": [
+        {
+          "name": "Mã hạng mục",
+          "type": "text"
+        },
+        {
+          "name": "Tên hạng mục",
+          "type": "text"
+        },
+        {
+          "name": "Bộ phận",
+          "type": "single_select",
+          "enum": "bo_phan"
+        },
+        {
+          "name": "Mô tả thao tác hiện tại",
+          "type": "text"
+        },
+        {
+          "name": "Số lần mỗi tuần",
+          "type": "number"
+        },
+        {
+          "name": "Phút mỗi lần",
+          "type": "number"
+        },
+        {
+          "name": "Giờ tiết kiệm mỗi tháng",
+          "type": "formula",
+          "expr": "Số lần mỗi tuần * Phút mỗi lần * 4.33 / 60"
+        },
+        {
+          "name": "Độ khó (1-5)",
+          "type": "number"
+        },
+        {
+          "name": "Điểm ưu tiên",
+          "type": "formula",
+          "expr": "Giờ tiết kiệm mỗi tháng / Độ khó (1-5)"
+        },
+        {
+          "name": "Giải pháp đề xuất",
+          "type": "single_select",
+          "options": [
+            "AI",
+            "Bot",
+            "Luồng Base",
+            "Lark Approval",
+            "Kết hợp"
+          ]
+        },
+        {
+          "name": "Trạng thái",
+          "type": "single_select",
+          "enum": "trang_thai_hang_muc"
+        },
+        {
+          "name": "Nguồn",
+          "type": "single_select",
+          "options": [
+            "Khảo sát",
+            "Góp ý bot"
+          ]
+        },
+        {
+          "name": "Ngày tạo",
+          "type": "date"
+        }
+      ],
+      "views": [
+        {
+          "name": "Ưu tiên",
+          "type": "grid",
+          "sort": "Điểm ưu tiên desc"
+        },
+        {
+          "name": "Tiến độ",
+          "type": "kanban",
+          "group_by": "Trạng thái"
+        }
+      ]
+    },
+    {
+      "key": "khao_sat_as_is",
+      "name": "Khảo sát quy trình as-is",
+      "fields": [
+        {
+          "name": "Mã bước",
+          "type": "text"
+        },
+        {
+          "name": "Bộ phận",
+          "type": "single_select",
+          "enum": "bo_phan"
+        },
+        {
+          "name": "Quy trình",
+          "type": "text"
+        },
+        {
+          "name": "Thứ tự",
+          "type": "number"
+        },
+        {
+          "name": "Mô tả bước",
+          "type": "text"
+        },
+        {
+          "name": "Người thực hiện",
+          "type": "text"
+        },
+        {
+          "name": "Công cụ",
+          "type": "text"
+        },
+        {
+          "name": "Thời gian (phút)",
+          "type": "number"
+        },
+        {
+          "name": "Tần suất",
+          "type": "single_select",
+          "options": [
+            "Nhiều lần/ngày",
+            "Hằng ngày",
+            "Hằng tuần",
+            "Hằng tháng"
+          ]
+        },
+        {
+          "name": "Lặp lại thủ công",
+          "type": "checkbox"
+        },
+        {
+          "name": "Điểm nghẽn",
+          "type": "checkbox"
+        },
+        {
+          "name": "Lỗi thường gặp",
+          "type": "text"
+        }
+      ],
+      "views": [
+        {
+          "name": "Điểm nghẽn",
+          "type": "grid",
+          "filter": "Điểm nghẽn = true"
+        }
+      ]
     }
   ],
   "dashboards": [
