@@ -55,7 +55,7 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
   `PASS TC-APV-03 phản ánh đúng trên Base: Đã duyệt 1, Từ chối 1, lệch 0`. Khi scheduler (P9) chạy, việc đồng bộ
   này tự động mỗi phút.
 
-## B4 — Đăng nhập lại lark-cli với ĐỦ quyền + `im:message.send_as_user` — Mở
+## B4 — Đăng nhập lại lark-cli với ĐỦ quyền + `im:message.send_as_user` — Đã xử lý (2026-12-06 07:16)
 - Phase: P8, P9, P10 (TC-BOT-01..05, TC-BKL-01, TC-E2E-01 — và lúc này **mọi** thao tác Base)
 - Vì sao cần bạn: hướng dẫn lần trước của Claude Code bị sai: lệnh `lark-cli auth login --scope "im:message.send_as_user"`
   **thay** toàn bộ quyền cũ bằng đúng 1 quyền đó (kiểm tra 2026-12-06: token chỉ còn `im:message.send_as_user`,
@@ -70,3 +70,24 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
 - Cách kiểm tra đã xong:
   1. `lark-cli auth status` → trong `scope` có cả `base:record:read`, `im:message` và `im:message.send_as_user`.
   2. `.venv\Scripts\python.exe scripts\check_bot.py` → 6 dòng PASS từ `TC-BOT-01` đến `TC-BKL-01`.
+
+## B5 — Bật sự kiện nhận tin nhắn (long connection) cho app "Mẫu Xanh AI Ops" và publish phiên bản — Mở
+- Phase: P8, P9 (TC-BOT-01..05, TC-BKL-01, bước 5–6 của TC-E2E-01)
+- Vì sao cần bạn: kiểm tra 2026-12-06 07:26 — bot kết nối long connection **thành công**, người dùng gửi tin vào nhóm
+  "Mẫu Xanh – AI Ops" **thành công** (`ok: true`), nhưng trong 25 giây bot **không nhận được sự kiện nào**. App đã có
+  quyền đọc tin trong nhóm (`im:message.group_msg`), nên nguyên nhân gần như chắc chắn là app chưa đăng ký sự kiện
+  `im.message.receive_v1` ở chế độ long connection, hoặc thay đổi đó chưa được publish. Cấu hình này chỉ làm được trên
+  Developer Console (không có API).
+- Cách làm:
+  1. Mở https://open.larksuite.com/app → chọn app **Mẫu Xanh AI Ops**.
+  2. **Events & Callbacks** (Sự kiện & Callback) → tab **Event Configuration** → **Subscription mode / Phương thức đăng
+     ký**: chọn **Receive events through persistent connection / Long connection** → Save.
+     (Nếu console báo cần có kết nối đang chạy: mở PowerShell tại thư mục dự án, chạy
+     `.venv\Scripts\python.exe scripts\run_bot.py`, để nguyên cửa sổ đó, rồi bấm Save lại.)
+  3. Cùng trang → **Add Events / Thêm sự kiện** → tìm `im.message.receive_v1` (**Message received / Nhận tin nhắn**,
+     phiên bản v2.0) → Add. Nếu hỏi quyền, chọn quyền đọc tin nhắn nhóm/tin nhắn riêng gửi cho bot.
+  4. **Version Management & Release** → **Create a version** → điền số phiên bản (ví dụ 1.0.1) → **Save** → **Publish**.
+     Nếu cần duyệt: vào Admin Console của tổ chức thử nghiệm và duyệt.
+  5. Nếu có cửa sổ `run_bot.py` đang chạy từ bước 2, đóng nó (Ctrl+C).
+- Cách kiểm tra đã xong: chạy `.venv\Scripts\python.exe scripts\check_bot.py` → 6 dòng PASS từ `TC-BOT-01` đến
+  `TC-BKL-01` (trong nhóm sẽ thấy các lệnh thử và thẻ trả lời của bot).

@@ -19,8 +19,8 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P4 Nạp dữ liệu | Done |
 | P5 AI hóa đơn | Done |
 | P6 Đối soát & báo cáo | Done |
-| P7 Lark Approval | Bị chặn — chờ B3 (bấm duyệt/từ chối 1 phiếu); TC-APV-01, 02 PASS |
-| P8 Bot Lark | Bị chặn — chờ B4 (quyền gửi tin thử dưới danh nghĩa người dùng); mã bot xong |
+| P7 Lark Approval | Done |
+| P8 Bot Lark | Bị chặn — chờ B5 (đăng ký sự kiện nhận tin nhắn trong console); B4 đã xong |
 | P9 Lịch chạy & E2E | Bị chặn — TC-SCH-01 PASS; E2E 2/6, bước 3–6 chờ B3 + B4 |
 | P10 Hoàn thiện & bàn giao | Đang làm — verify_all 21/29 PASS, 8 mục chờ B3/B4 |
 
@@ -121,7 +121,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   PASS TC-REC-03 30 ca chi/công nợ; PASS TC-RPT-01 2.365 giá trị KPI = pandas, sai số 0 đ; PASS TC-RPT-02 6/6, báo sai 0;
   PASS TC-RPT-03 5/5, báo sai 0; PASS TC-RPT-04. pytest: 34 passed.
 
-## P7 — Lark Approval — Bị chặn (chờ B3)
+## P7 — Lark Approval — Done
 - Thời gian: 2026-12-05
 - Đã làm: `src/aiops/lark_client.py` (Open API bằng app .env, tenant token), `src/aiops/chat.py` (nhóm
   "Mẫu Xanh – AI Ops" tạo bằng danh tính người dùng + mời bot; lấy open_id người dùng **theo app .env** qua thông tin
@@ -134,10 +134,10 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Lệnh kiểm tra: `python scripts/run_approval.py`.
 - Kết quả: định nghĩa `0EAFFEBA…` ACTIVE; tạo 19 phiếu thật (1 thử + 18), gọi lại → cùng mã (không trùng).
   PASS TC-APV-01; PASS TC-APV-02 (19/19 HĐ thỏa BR-01 có phiếu, 41 HĐ không thỏa không có phiếu);
-  FAIL TC-APV-03 (Đã duyệt 0, Từ chối 0) — cần người duyệt bấm (BLOCKERS B3), sau đó chạy
-  `python scripts/run_approval.py --check`.
+  Sau khi người dùng duyệt/từ chối (B3), 2026-12-06 chạy `python scripts/run_approval.py --check`: đồng bộ 3 phiếu
+  (Đã duyệt 2, Từ chối 1) → PASS TC-APV-01, PASS TC-APV-02, PASS TC-APV-03 "Đã duyệt 2, Từ chối 1, lệch 0".
 
-## P8 — Bot Lark — Bị chặn (chờ B4)
+## P8 — Bot Lark — Bị chặn (chờ B5)
 - Thời gian: 2026-12-05
 - Đã làm: `src/aiops/bot.py` (long connection lark-oapi, hàng đợi xử lý tuần tự, chống xử lý trùng theo message_id,
   trả lời bằng thẻ tương tác + nút "Mở Base", đọc file .txt đính kèm, heartbeat `logs/bot.heartbeat`),
@@ -148,7 +148,9 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Lệnh kiểm tra đã chạy: probe long connection (kết nối OK); chạy 5 bộ xử lý lệnh trên Base thật và gửi thẻ vào nhóm
   (`/trogiup` 0 s, `/baocao 2026-11-20` 1,5 s, `/doisoat` 4 s, `/hoadon` 12,7 s có gọi AI, `/gopy` 13,7 s có gọi AI →
   tạo HM013) — mọi thẻ gửi thành công (code 0); `python scripts/check_bot.py` → FAIL vì lark-cli thiếu quyền
-  `im:message.send_as_user` (BLOCKERS B4).
+  `im:message.send_as_user` (BLOCKERS B4). 2026-12-06 sau B4: gửi tin dưới danh nghĩa người dùng OK nhưng bot
+  (long connection đã kết nối) không nhận sự kiện `im.message.receive_v1` → 6 mục FAIL "không có trả lời";
+  cần cấu hình sự kiện trong Developer Console (BLOCKERS B5). Sửa thêm: đọc `create_time` dạng chuỗi của lark-cli.
 
 ## P9 — Lịch chạy & E2E — Bị chặn (chờ B3, B4)
 - Thời gian: 2026-12-05

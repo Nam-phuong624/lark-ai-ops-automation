@@ -71,7 +71,7 @@ def send_and_wait(chat_id: str, text: str, timeout_s: int) -> tuple[float | None
     r = larkcli.run("im", "+messages-send", "--chat-id", chat_id, "--text", text, as_="user")
     d = r.get("data") or {}
     mid = d.get("message_id")
-    sent_ms = int(d.get("create_time") or time.time() * 1000)
+    sent_ms = _ms(d.get("create_time"))
     if not mid:
         raise RuntimeError(f"Gửi tin không trả message_id: {str(r)[:200]}")
     since = sent_ms // 1000 - 5
@@ -86,6 +86,17 @@ def send_and_wait(chat_id: str, text: str, timeout_s: int) -> tuple[float | None
         if replies and all(m.get("msg_type") == "text" for m in replies) and not text.startswith(("/hoadon", "/gopy")):
             return (int(replies[0]["create_time"]) - sent_ms) / 1000, replies[0], replies
     return None, None, replies
+
+
+def _ms(v) -> int:
+    """create_time của lark-cli có thể là ms hoặc chuỗi 'yyyy-mm-dd HH:MM:SS' (giờ máy)."""
+    if v is None or v == "":
+        return int(time.time() * 1000)
+    s = str(v)
+    if s.isdigit():
+        return int(s)
+    from datetime import datetime
+    return int(datetime.strptime(s[:19], "%Y-%m-%d %H:%M:%S").timestamp() * 1000)
 
 
 def _ensure_bot():
