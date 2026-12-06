@@ -14,7 +14,7 @@ from . import larkcli
 from .backlog import REQUIRED_FIELDS
 from .base_repo import BaseRepo
 from .base_schema import load_ids
-from .bot import LOG_DIR, bot_alive
+from .bot import HEARTBEAT, LOG_DIR, bot_alive
 from .config import ROOT
 from .lark_client import request
 from .reports import money
@@ -111,8 +111,19 @@ def _ensure_bot():
         if bot_alive():
             time.sleep(4)  # chờ long connection sẵn sàng
             return p
-    p.terminate()
+    stop_bot(p)
     raise RuntimeError("Không khởi động được bot (xem logs/bot_check.out)")
+
+
+def stop_bot(p) -> None:
+    """Tắt bot do script kiểm tra bật, xóa heartbeat để lần kiểm tra sau không tưởng bot còn chạy."""
+    if p:
+        p.terminate()
+        try:
+            p.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+        HEARTBEAT.unlink(missing_ok=True)
 
 
 def check_bot(repo: BaseRepo) -> list[tuple[str, bool, str]]:
@@ -191,6 +202,5 @@ def check_bot(repo: BaseRepo) -> list[tuple[str, bool, str]]:
             if dup:
                 repo.delete("yeu_cau_tu_dong_hoa", dup)
     finally:
-        if proc:
-            proc.terminate()
+        stop_bot(proc)
     return res

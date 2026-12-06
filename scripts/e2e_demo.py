@@ -29,7 +29,7 @@ from aiops import approval, scheduler  # noqa: E402
 from aiops.base_repo import BaseRepo  # noqa: E402
 from aiops.base_schema import load_ids  # noqa: E402
 from aiops.bot_commands import today_local  # noqa: E402
-from aiops.checks_bot import _ensure_bot, card_text, send_and_wait  # noqa: E402
+from aiops.checks_bot import _ensure_bot, card_text, send_and_wait, stop_bot  # noqa: E402
 from aiops.inbox import INBOX, PROCESSED  # noqa: E402
 from aiops.reports import money  # noqa: E402
 
@@ -280,8 +280,7 @@ def main() -> int:
             except Exception as ex:  # noqa: BLE001 — ghi FAIL và chạy tiếp các bước sau
                 e.step(name, False, f"lỗi: {str(ex)[:300]}")
     finally:
-        if proc:
-            proc.terminate()
+        stop_bot(proc)
         if not a.keep:
             e.cleanup()
     ok = all(s[1] for s in e.steps) and len(e.steps) == 6

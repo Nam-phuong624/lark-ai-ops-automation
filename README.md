@@ -56,11 +56,30 @@ claude-settings.json Quyền cho Claude Code (chặn đọc .env) — chuyển t
 - Chỉ dùng tenant Lark thử nghiệm của bạn, không dùng tenant công ty.
 - Không bao giờ commit `.env`. `.claude/settings.json` đã chặn Claude Code đọc file này.
 
+## Kết quả (đo thật trên tenant Lark thử nghiệm, dữ liệu giả lập — 2026-12-06)
+
+`python scripts/verify_all.py` → **29/29 mục PASS, `ALL CHECKS PASSED`** (đúng danh sách docs/05 mục 1, gọi API Lark thật).
+
+| Hạng mục | Kết quả |
+|---|---|
+| Lark Base "Mẫu Xanh – AI Ops" | 11 bảng, 128 trường, 15 view, dashboard 7 khối; nạp 1.842 đơn, 532 dòng chi phí QC, 297 giao dịch, 60 hóa đơn (khớp 100% file nguồn) |
+| AI đọc hóa đơn (`claude -p`, Haiku, gói Pro) | 60 hóa đơn: số HĐ / MST / tổng tiền **100%**, danh mục **100%**, 8/8 hóa đơn khó được gắn "cần kiểm tra"; 50/60 không cần sửa; mỗi lần gọi AI có 1 dòng Nhật ký AI |
+| Lark Approval | Định nghĩa "Mẫu Xanh – Duyệt chi hóa đơn" tạo qua API; 19/19 hóa đơn thỏa BR-01 có phiếu, 0 phiếu thừa; kết quả duyệt/từ chối về Base trong ≤ 1 phút |
+| Đối soát ngân hàng | Tự khớp 240/240 giao dịch thu (100%), 0 khớp sai; 5/5 giao dịch gộp đơn; 30/30 ca chi/công nợ |
+| Báo cáo ngày | 2.365 giá trị KPI khớp tính lại độc lập bằng pandas (sai số 0 đ); bắt 6/6 chênh lệch kế toán và 5/5 chênh lệch sàn, 0 báo sai |
+| Bot Lark (long connection) | `/trogiup`, `/baocao`, `/doisoat` trả lời 2–5 giây; `/hoadon`, `/gopy` (có AI) 6–13 giây; `/gopy` tạo hạng mục backlog đủ trường |
+| Lịch chạy | TR-01 (5 phút), TR-03/TR-04/TR-05 (1 phút), SC-01 08:00, SC-02 08:05 |
+| E2E | 6/6 bước PASS (`reports/e2e_20261206.md`), dữ liệu thử tự dọn sau khi chạy |
+| Bảo mật | `check_secrets.py` PASS; không dùng API key/thư viện anthropic (quét mã 0 vi phạm) |
+
+Chạy hệ thống: `python scripts/run_bot.py` (bot) và `python scripts/run_scheduler.py` (lịch) — mỗi lệnh một cửa sổ.
+Hướng dẫn người dùng: `docs/06_huong_dan_su_dung.md`. Bằng chứng: `reports/ai_eval.md`, `reports/e2e_*.md`, `PROGRESS.md`.
+
 ## Sau khi xong: đưa vào CV
 
 Gợi ý (chỉ ghi khi đã chạy được thật, và luôn ghi rõ "dữ liệu giả lập"):
 
 - Khảo sát quy trình as-is của 4 bộ phận (giả lập), lượng hóa thời gian thao tác thủ công để xếp ưu tiên 10+ hạng mục tự động hóa.
 - Thiết kế và triển khai Lark Base 11 bảng, bot Lark và luồng Lark Approval cho quy trình duyệt hóa đơn đầu vào.
-- Viết prompt có cấu trúc cho Claude trích xuất và phân loại hóa đơn điện tử, đạt độ chính xác X% trên 60 hóa đơn kiểm thử.
+- Viết prompt có cấu trúc cho Claude trích xuất và phân loại hóa đơn điện tử, đạt độ chính xác 100% (số HĐ, MST, tổng tiền, danh mục) trên 60 hóa đơn kiểm thử.
 - Tự động hóa báo cáo ngày (doanh thu, hủy/hoàn, ROAS, dòng tiền) và đối soát ngân hàng, phát hiện 100% chênh lệch cài sẵn so với số liệu kế toán và sàn.

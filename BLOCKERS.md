@@ -71,7 +71,7 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
   1. `lark-cli auth status` → trong `scope` có cả `base:record:read`, `im:message` và `im:message.send_as_user`.
   2. `.venv\Scripts\python.exe scripts\check_bot.py` → 6 dòng PASS từ `TC-BOT-01` đến `TC-BKL-01`.
 
-## B5 — Bật sự kiện nhận tin nhắn (long connection) cho app "Mẫu Xanh AI Ops" và publish phiên bản — Mở
+## B5 — Bật sự kiện nhận tin nhắn (long connection) cho app "Mẫu Xanh AI Ops" và publish phiên bản — Đã xử lý (2026-12-06)
 - Phase: P8, P9 (TC-BOT-01..05, TC-BKL-01, bước 5–6 của TC-E2E-01)
 - Vì sao cần bạn: kiểm tra 2026-12-06 07:26 — bot kết nối long connection **thành công**, người dùng gửi tin vào nhóm
   "Mẫu Xanh – AI Ops" **thành công** (`ok: true`), nhưng trong 25 giây bot **không nhận được sự kiện nào**. App đã có

@@ -153,15 +153,32 @@ def on_approval(data) -> None:
 
 
 def _heartbeat() -> None:
+    import os
     while True:
-        HEARTBEAT.write_text(datetime.now().isoformat(timespec="seconds"), encoding="utf-8")
-        time.sleep(15)
+        HEARTBEAT.write_text(f"{datetime.now().isoformat(timespec='seconds')} {os.getpid()}", encoding="utf-8")
+        time.sleep(10)
 
 
-def bot_alive(max_age_s: int = 60) -> bool:
+def _pid_running(pid: int) -> bool:
+    import os
+    import subprocess
+    if os.name == "nt":  # không dùng os.kill(pid, 0) trên Windows (sẽ kết thúc tiến trình)
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True,
+                             errors="replace").stdout
+        return str(pid) in out
     try:
-        t = datetime.fromisoformat(HEARTBEAT.read_text(encoding="utf-8").strip())
-        return (datetime.now() - t).total_seconds() < max_age_s
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def bot_alive(max_age_s: int = 30) -> bool:
+    """Bot đang chạy: heartbeat mới (≤ 30 s) và tiến trình ghi heartbeat vẫn còn."""
+    try:
+        ts, pid = HEARTBEAT.read_text(encoding="utf-8").split()
+        fresh = (datetime.now() - datetime.fromisoformat(ts)).total_seconds() < max_age_s
+        return fresh and _pid_running(int(pid))
     except (OSError, ValueError):
         return False
 

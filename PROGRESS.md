@@ -20,9 +20,9 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P5 AI hóa đơn | Done |
 | P6 Đối soát & báo cáo | Done |
 | P7 Lark Approval | Done |
-| P8 Bot Lark | Bị chặn — chờ B5 (đăng ký sự kiện nhận tin nhắn trong console); B4 đã xong |
-| P9 Lịch chạy & E2E | Bị chặn — TC-SCH-01 PASS; E2E 2/6, bước 3–6 chờ B3 + B4 |
-| P10 Hoàn thiện & bàn giao | Đang làm — verify_all 21/29 PASS, 8 mục chờ B3/B4 |
+| P8 Bot Lark | Done |
+| P9 Lịch chạy & E2E | Done |
+| P10 Hoàn thiện & bàn giao | Done |
 
 ## P0 — Môi trường — Done
 - Thời gian: 2026-12-05
@@ -137,7 +137,7 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   Sau khi người dùng duyệt/từ chối (B3), 2026-12-06 chạy `python scripts/run_approval.py --check`: đồng bộ 3 phiếu
   (Đã duyệt 2, Từ chối 1) → PASS TC-APV-01, PASS TC-APV-02, PASS TC-APV-03 "Đã duyệt 2, Từ chối 1, lệch 0".
 
-## P8 — Bot Lark — Bị chặn (chờ B5)
+## P8 — Bot Lark — Done
 - Thời gian: 2026-12-05
 - Đã làm: `src/aiops/bot.py` (long connection lark-oapi, hàng đợi xử lý tuần tự, chống xử lý trùng theo message_id,
   trả lời bằng thẻ tương tác + nút "Mở Base", đọc file .txt đính kèm, heartbeat `logs/bot.heartbeat`),
@@ -151,8 +151,12 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   `im:message.send_as_user` (BLOCKERS B4). 2026-12-06 sau B4: gửi tin dưới danh nghĩa người dùng OK nhưng bot
   (long connection đã kết nối) không nhận sự kiện `im.message.receive_v1` → 6 mục FAIL "không có trả lời";
   cần cấu hình sự kiện trong Developer Console (BLOCKERS B5). Sửa thêm: đọc `create_time` dạng chuỗi của lark-cli.
+- Kết quả sau B5 (2026-12-06), `python scripts/check_bot.py`: PASS TC-BOT-01 `/trogiup` 2,2 s; PASS TC-BOT-02
+  `/baocao 2026-11-20` 2,4 s khớp bao_cao_ngay; PASS TC-BOT-03 `/doisoat` 5,1 s (Khớp 287, Lệch 5, Không tìm thấy 5);
+  PASS TC-BOT-04 `/hoadon` 6,1 s, có tin "Đang đọc hóa đơn…", HĐ 0099001 vào Base nguồn Bot; PASS TC-BOT-05 `/gopy`
+  6,2 s; PASS TC-BKL-01 (HM014: nguồn Góp ý bot, Đề xuất, đủ trường).
 
-## P9 — Lịch chạy & E2E — Bị chặn (chờ B3, B4)
+## P9 — Lịch chạy & E2E — Done
 - Thời gian: 2026-12-05
 - Đã làm: `src/aiops/scheduler.py` + `scripts/run_scheduler.py` (APScheduler: TR-01 5 phút, TR-03/TR-04/TR-05 1 phút,
   SC-01 08:00, SC-02 08:05; `--list`, `--once`), `scripts/e2e_demo.py` (6 bước docs/05 mục 3, dọn dữ liệu thử: xóa đơn,
@@ -162,8 +166,14 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Kết quả: 6 việc đăng ký đúng lịch (TC-SCH-01 PASS). E2E: PASS bước 1 (MX123456 Mới → Hoàn tất, doanh thu Website
   +420.000 đ đúng), PASS bước 2 (Thu "thanh toan mx 123456" → Khớp, đơn Đã thu tiền); bước 3 AI đọc đúng 7.500.000 đ,
   tạo phiếu PENDING nhưng chưa có phiếu đã duyệt (B3); bước 4 phụ thuộc bước 3; bước 5–6 cần B4.
+- Sửa: `bot_alive` kiểm heartbeat + PID tiến trình, script kiểm tra xóa heartbeat khi tắt bot (trước đó E2E tưởng bot
+  còn chạy nên bước 5–6 không có trả lời).
+- Kết quả cuối (2026-12-06, chạy trong verify_all): **TC-E2E-01 PASS 6/6** — đơn MX123456 +420.000 đ doanh thu Website;
+  Thu "thanh toan mx 123456" Khớp; HĐ 7.500.000 đ AI đọc đúng, phiếu PENDING, dùng phiếu đã duyệt sẵn (HĐ 0060009);
+  Chi 1.036.800 đ → hết công nợ; `/baocao 2026-12-06` 2,8 s phản ánh đủ; `/gopy` 13,3 s tạo HM016; dữ liệu thử đã dọn,
+  phiếu thử rút (CANCELED). Báo cáo: `reports/e2e_20261206.md`.
 
-## P10 — Hoàn thiện & bàn giao — Đang làm
+## P10 — Hoàn thiện & bàn giao — Done
 - Thời gian: 2026-12-05
 - Đã làm: `docs/06_huong_dan_su_dung.md`, `scripts/check_secrets.py`, `scripts/verify_all.py` (29 mã, đối chiếu tự
   động với bảng docs/05 mục 1), `src/aiops/checks_misc.py`; `claude_runner.smoke_test()` để `check_env.py` cũng gọi
@@ -171,7 +181,8 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Lệnh kiểm tra: `python scripts/verify_all.py`; `python scripts/check_secrets.py`; `python -m pytest -q`.
 - Kết quả: verify_all **21/29 PASS** (ENV, BASE×3, DATA, AI×5, REC×3, RPT×4, APV-01/02, SCH, SEC);
   FAIL: TC-APV-03 (B3), TC-BOT-01..05 + TC-BKL-01 (B4), TC-E2E-01 (B3+B4). check_secrets: PASS. pytest: 49 passed.
-  README mục "Kết quả" sẽ cập nhật khi verify_all đạt ALL CHECKS PASSED.
+- Kết quả cuối (2026-12-06, sau B3–B5): `python scripts/verify_all.py` → **29/29 PASS, `ALL CHECKS PASSED`, exit 0**
+  (583 s); `python scripts/check_secrets.py` → PASS; `python -m pytest -q` → 49 passed. README mục "Kết quả" đã cập nhật.
 
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
