@@ -4,10 +4,11 @@ Dự án cá nhân mô phỏng đúng công việc trong JD "Business Analyst �
 khảo sát quy trình → thiết kế giải pháp AI/bot → dữ liệu & báo cáo → kiểm thử, nghiệm thu → hướng dẫn người dùng.
 Toàn bộ chạy trên **dữ liệu giả lập** của một công ty TMĐT hư cấu ("Mẫu Xanh"), trên tenant Lark của chính bạn.
 
-Thư mục này được viết để **Claude Code tự triển khai từ đầu đến cuối bằng `/goal`**. Bạn chỉ làm các bước
-bắt buộc phải có con người (tạo app Lark, đăng nhập, cấp quyền) — liệt kê trong `docs/07_setup_thu_cong.md`.
+Toàn bộ hệ thống được **Claude Code xây dựng từ đầu đến cuối bằng `/goal`** theo bộ tài liệu BA trong `docs/`;
+người làm dự án chỉ xử lý các bước bắt buộc có con người (tạo app Lark, đăng nhập, cấp quyền, bấm duyệt). Quá trình
+xây dựng — kế hoạch, tiến độ, bằng chứng kiểm thử, các lần bị chặn — lưu ở `docs/nhat_ky_xay_dung/`.
 
-## Hệ thống sẽ có gì
+## Hệ thống có gì
 
 | Thành phần | Mô tả | Nhóm việc trong JD |
 |---|---|---|
@@ -21,30 +22,47 @@ bắt buộc phải có con người (tạo app Lark, đăng nhập, cấp quy�
 
 ## Cách chạy
 
-1. Làm xong **`docs/07_setup_thu_cong.md`** (khoảng 30–45 phút, làm một lần), gồm cả bước chuyển
-   `claude-settings.json` thành `.claude/settings.json`.
-2. Mở terminal tại thư mục này, chạy `claude` (Claude Code **v2.1.139 trở lên**).
-3. Bật auto mode (`Shift+Tab` tới khi thấy *auto*) để các lượt chạy không phải chờ bạn bấm duyệt.
-4. Mở `GOAL.md`, copy nguyên dòng lệnh `/goal ...` và dán vào Claude Code.
-5. Theo dõi tiến độ trong `PROGRESS.md`. Nếu Claude Code dừng vì cần bạn, đọc `BLOCKERS.md`, xử lý, rồi dán lại lệnh `/goal`.
+**Chuẩn bị (một lần):** làm theo `docs/07_setup_thu_cong.md` — Python 3.10+, Node.js, `lark-cli`, tenant Lark thử
+nghiệm, custom app "Mẫu Xanh AI Ops" (bot + long connection + sự kiện `im.message.receive_v1`), Claude Code đăng nhập
+gói Pro, copy `.env.example` thành `.env` và điền.
 
-Kiểm tra trạng thái goal bất cứ lúc nào: `/goal`. Dừng: `/goal clear`.
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python scripts\check_env.py         # P0: kiểm tra môi trường
+.venv\Scripts\python scripts\gen_data.py          # sinh dữ liệu giả lập (seed 2026) — repo đã kèm sẵn kết quả
+.venv\Scripts\python scripts\setup_base.py        # tạo Base, bảng, view, dashboard (chạy lại không tạo trùng)
+.venv\Scripts\python scripts\load_data.py         # nạp dữ liệu nền
+.venv\Scripts\python scripts\eval_ai.py           # AI đọc 60 hóa đơn, xuất reports/ai_eval.md
+.venv\Scripts\python scripts\run_approval.py      # định nghĩa + phiếu Lark Approval
+.venv\Scripts\python scripts\run_bot.py           # bot (cửa sổ 1, chạy thường trực)
+.venv\Scripts\python scripts\run_scheduler.py     # lịch tự động (cửa sổ 2, chạy thường trực)
+.venv\Scripts\python scripts\verify_all.py        # 29 kiểm tra của docs/05 → ALL CHECKS PASSED
+.venv\Scripts\python -m pytest -q
+```
+
+**Hoặc để Claude Code tự dựng lại:** mở `claude` tại thư mục này, dán lệnh trong `docs/nhat_ky_xay_dung/GOAL.md`.
 
 ## Cấu trúc thư mục
 
 ```
-CLAUDE.md            Quy tắc làm việc cho Claude Code (đọc trước mọi thứ)
-GOAL.md              Lệnh /goal để dán vào Claude Code
-PLAN.md              11 giai đoạn P0–P10, mỗi giai đoạn có tiêu chí xong
-PROGRESS.md          Claude Code ghi tiến độ + bằng chứng
-BLOCKERS.md          Việc cần bạn làm (nếu có)
-docs/                Tài liệu BA (00–07)
-schema/              Cấu trúc Base (bảng, trường, view)
-prompts/             Câu lệnh cho AI (phân loại hóa đơn, gom góp ý)
-data/                Đặc tả dữ liệu giả lập (dữ liệu do Claude Code sinh ra)
-claude-settings.json Quyền cho Claude Code (chặn đọc .env) — chuyển thành .claude/settings.json
-.env.example         Mẫu biến môi trường — copy thành .env và điền
+README.md, CLAUDE.md      Giới thiệu; quy tắc làm việc cho Claude Code
+.env.example              Mẫu biến môi trường (copy thành .env — không commit .env)
+.claude/settings.json     Quyền cho Claude Code (chặn đọc .env, chặn git push)
+requirements.txt          Thư viện Python
+docs/                     Tài liệu BA: 00 đánh giá JD → 05 test plan, 06 hướng dẫn sử dụng, 07 cài đặt thủ công
+docs/nhat_ky_xay_dung/    PLAN (P0–P10), PROGRESS (tiến độ + bằng chứng), BLOCKERS, GOAL (lệnh /goal)
+schema/                   Cấu trúc Lark Base (11 bảng, trường, view, dashboard)
+prompts/                  System prompt cho AI (đọc hóa đơn, chuẩn hóa góp ý)
+src/aiops/                Mã nguồn: claude_runner, invoice_ai, reconcile, reports, approval, bot, scheduler…
+scripts/                  Lệnh chạy: setup, nạp dữ liệu, eval AI, bot, scheduler, e2e, verify_all, check_secrets
+tests/                    pytest cho logic thuần (không gọi AI/Lark thật)
+data/                     Dữ liệu giả lập: seed/, exports/ (file kế toán, sàn), labels/, expected/
+reports/                  Bằng chứng: ai_eval.md, e2e_<ngày>.md
 ```
+
+Không đưa lên repo (đã có trong `.gitignore`): `.env`, `.venv/`, `config/` (ID Base/nhóm/phê duyệt của tenant),
+`.ai_cache/` (kết quả AI lưu đệm), `logs/`, `data/inbox/` (hóa đơn đã xử lý), `.tmp_lark/`, `.ai_sandbox/`.
 
 ## Chi phí và an toàn
 
@@ -54,7 +72,7 @@ claude-settings.json Quyền cho Claude Code (chặn đọc .env) — chuyển t
 - Khi phỏng vấn: nói rõ bản demo chạy AI qua Claude Code CLI cho tiện thử nghiệm cá nhân; triển khai thật cho doanh nghiệp
   sẽ dùng Claude API (chỉ cần thay `claude_runner.py`).
 - Chỉ dùng tenant Lark thử nghiệm của bạn, không dùng tenant công ty.
-- Không bao giờ commit `.env`. `.claude/settings.json` đã chặn Claude Code đọc file này.
+- Không bao giờ commit `.env`. `.claude/settings.json` đã chặn Claude Code đọc file này; `scripts/check_secrets.py` quét repo trước khi đẩy lên.
 
 ## Kết quả (đo thật trên tenant Lark thử nghiệm, dữ liệu giả lập — 2026-12-06)
 
@@ -73,7 +91,7 @@ claude-settings.json Quyền cho Claude Code (chặn đọc .env) — chuyển t
 | Bảo mật | `check_secrets.py` PASS; không dùng API key/thư viện anthropic (quét mã 0 vi phạm) |
 
 Chạy hệ thống: `python scripts/run_bot.py` (bot) và `python scripts/run_scheduler.py` (lịch) — mỗi lệnh một cửa sổ.
-Hướng dẫn người dùng: `docs/06_huong_dan_su_dung.md`. Bằng chứng: `reports/ai_eval.md`, `reports/e2e_*.md`, `PROGRESS.md`.
+Hướng dẫn người dùng: `docs/06_huong_dan_su_dung.md`. Bằng chứng: `reports/ai_eval.md`, `reports/e2e_*.md`, `docs/nhat_ky_xay_dung/PROGRESS.md`.
 
 ## Sau khi xong: đưa vào CV
 

@@ -2,7 +2,7 @@
 
 Toàn bộ dữ liệu do `scripts/gen_data.py` sinh ra, **seed = 2026**, chạy lại cho kết quả giống hệt.
 Tên công ty, nhà cung cấp, MST, số tài khoản đều hư cấu; tên nhà cung cấp kết thúc bằng "(giả lập)".
-Khoảng thời gian: **55 ngày** cho đơn hàng, quảng cáo, ngân hàng (ban đầu 90 ngày — rút lại vì gói Lark của tenant giới hạn 2.000 bản ghi/bảng, xem PROGRESS.md "Thay đổi yêu cầu"); hóa đơn NCC trải 90 ngày. Kết thúc vào ngày hôm qua của lần chạy đầu tiên (lưu ngày neo vào `data/seed/_anchor_date.txt`
+Khoảng thời gian: **55 ngày** cho đơn hàng, quảng cáo, ngân hàng (ban đầu 90 ngày — rút lại vì gói Lark của tenant giới hạn 2.000 bản ghi/bảng, xem docs/nhat_ky_xay_dung/PROGRESS.md "Thay đổi yêu cầu"); hóa đơn NCC trải 90 ngày. Kết thúc vào ngày hôm qua của lần chạy đầu tiên (lưu ngày neo vào `data/seed/_anchor_date.txt`
 để lần chạy sau vẫn dùng đúng ngày đó).
 
 ## data/seed/

@@ -1,13 +1,13 @@
 # CLAUDE.md — Quy tắc làm việc cho Claude Code
 
 Bạn đang triển khai một dự án portfolio cho ứng viên Business Analyst: hệ thống tự động hóa bằng AI + bot trên **Lark**
-(Base, Approval, Bot) cho công ty TMĐT hư cấu "Mẫu Xanh". Làm theo `PLAN.md` theo đúng thứ tự P0 → P10.
+(Base, Approval, Bot) cho công ty TMĐT hư cấu "Mẫu Xanh". Làm theo `docs/nhat_ky_xay_dung/PLAN.md` theo đúng thứ tự P0 → P10.
 
 ## Đọc trước khi làm
-1. `PLAN.md` — các giai đoạn và tiêu chí xong.
+1. `docs/nhat_ky_xay_dung/PLAN.md` — các giai đoạn và tiêu chí xong.
 2. `docs/00_danh_gia_JD.md` → `docs/05_test_plan.md` — yêu cầu nghiệp vụ là nguồn sự thật.
 3. `schema/base_schema.json` — cấu trúc Base. `prompts/` — câu lệnh AI. `data/README.md` — đặc tả dữ liệu giả lập.
-4. `PROGRESS.md` và `BLOCKERS.md` — để biết đã làm tới đâu (phiên có thể được tiếp tục sau khi gián đoạn).
+4. `docs/nhat_ky_xay_dung/PROGRESS.md` và `docs/nhat_ky_xay_dung/BLOCKERS.md` — để biết đã làm tới đâu (phiên có thể được tiếp tục sau khi gián đoạn).
 
 ## Công cụ và kiến trúc
 - **Lark CLI chính thức** (`lark-cli`, npm `@larksuite/cli`) và các skill của nó (`lark-base`, `lark-approval`, `lark-im`,
@@ -65,14 +65,14 @@ reports/        ai_eval.md, reconcile_*.md, e2e_*.md (bằng chứng)
    mục "Kiểm tra tự động". **Không được hạ ngưỡng** (độ chính xác AI, số bảng, số chênh lệch phải bắt được…)
    để cho qua; nếu không đạt, sửa hệ thống hoặc prompt.
 6. **Tài liệu nghiệp vụ** `docs/00`–`docs/05`: không sửa yêu cầu cho khớp với code. Nếu yêu cầu thật sự sai hoặc
-   bất khả thi trên Lark, sửa và ghi lý do vào `PROGRESS.md` mục "Thay đổi yêu cầu".
+   bất khả thi trên Lark, sửa và ghi lý do vào `docs/nhat_ky_xay_dung/PROGRESS.md` mục "Thay đổi yêu cầu".
 7. **Việc cần con người** (đăng nhập OAuth trên trình duyệt, tạo/publish app, cấp quyền, admin phê duyệt, thêm bot vào
-   nhóm, điều chỉnh mà API không hỗ trợ): ghi vào `BLOCKERS.md` theo mẫu (việc gì, vì sao, cách làm từng bước, cách
+   nhóm, điều chỉnh mà API không hỗ trợ): ghi vào `docs/nhat_ky_xay_dung/BLOCKERS.md` theo mẫu (việc gì, vì sao, cách làm từng bước, cách
    kiểm tra đã xong), **in nội dung đó ra**, rồi dừng. Không tìm cách vượt quyền.
 8. Không cài phần mềm toàn cục ngoài `@larksuite/cli` và skill của nó; dùng virtualenv `.venv` cho Python.
 9. Hệ điều hành của người dùng là **Windows**: dùng lệnh đa nền tảng (`python -m ...`, đường dẫn bằng `pathlib`),
    ghi file UTF-8, không giả định bash-only.
-10. Sau mỗi phase: cập nhật `PROGRESS.md` (Done/đang làm, lệnh kiểm tra đã chạy, kết quả rút gọn), rồi `git commit`
+10. Sau mỗi phase: cập nhật `docs/nhat_ky_xay_dung/PROGRESS.md` (Done/đang làm, lệnh kiểm tra đã chạy, kết quả rút gọn), rồi `git commit`
     nếu repo đã `git init`.
 
 ## Ngôn ngữ

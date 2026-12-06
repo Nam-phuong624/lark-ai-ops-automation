@@ -26,7 +26,7 @@ Giao diện Lark thay đổi theo thời gian; nếu tên nút khác, tìm mục
 3. **Add features → Bot**: bật bot.
 4. **Permissions & Scopes**: thêm quyền cho Base (bitable), Approval, IM (gửi/nhận tin nhắn với tư cách bot, đọc tin nhắn trong
    nhóm có @bot), Drive (nếu cần đọc file đính kèm). Khi chạy P0, Claude Code sẽ đối chiếu danh sách quyền thật cần dùng và ghi
-   phần thiếu vào `BLOCKERS.md` — bạn bổ sung sau cũng được.
+   phần thiếu vào `docs/nhat_ky_xay_dung/BLOCKERS.md` — bạn bổ sung sau cũng được.
 5. **Events & Callbacks → Subscription method**: chọn **long connection** (không cần URL công khai). Thêm sự kiện
    `im.message.receive_v1` và các sự kiện phê duyệt mà Claude Code yêu cầu. Lưu ý: tùy giao diện, có thể phải chạy bot
    (`python scripts/run_bot.py`) một lần thì mới lưu được chế độ long connection — Claude Code sẽ báo khi tới bước đó.
@@ -52,17 +52,12 @@ Dự án gọi AI bằng chính Claude Code (`claude -p`), nên mọi lời gọ
 ## 6. Tạo file .env
 Copy `.env.example` thành `.env` và điền giá trị (Lark App ID/Secret, email; phần AI giữ mặc định). **Không** dán nội dung `.env` vào chat với Claude Code.
 
-## 7. Bật cấu hình quyền cho Claude Code
-Trong thư mục dự án, tạo thư mục `.claude` và chuyển file `claude-settings.json` vào đó với tên `settings.json`
-(PowerShell):
-```
-New-Item -ItemType Directory -Force .claude
-Move-Item claude-settings.json .claude\settings.json
-```
-File này cho phép Claude Code chạy python/lark-cli/git mà không hỏi, và **chặn** Claude Code đọc `.env`, `git push`.
+## 7. Cấu hình quyền cho Claude Code
+Repo đã kèm sẵn `.claude/settings.json`: cho phép Claude Code chạy python/lark-cli/git mà không hỏi, và **chặn**
+Claude Code đọc `.env` và chạy `git push`. Không cần làm gì thêm; chỉ kiểm tra file này tồn tại.
 
 ## 8. Kiểm tra nhanh trước khi chạy /goal
 - `lark-cli --version` chạy được.
 - `.env` đã điền đủ.
 - Trong thư mục dự án: `claude` → `/goal` (không tham số) báo "No goal set" là được.
-Sau đó làm theo `GOAL.md`.
+Sau đó làm theo `docs/nhat_ky_xay_dung/GOAL.md`.
