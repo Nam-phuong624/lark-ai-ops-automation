@@ -226,7 +226,9 @@ def dashboard_blocks(anchor: date) -> list[tuple[str, str, dict]]:
             "group_by": [{"field_name": "Ngày", "mode": "integrated", "sort": {"type": "group", "order": "asc"}},
                          {"field_name": "Kênh", "mode": "integrated"}],
             "filter": {"conjunction": "and", "conditions": [
-                {"field_name": "Ngày", "operator": "isGreater", "value": ["ExactDate", _ms(week_ago)]}, not_all]}}),
+                {"field_name": "Ngày", "operator": "isGreater", "value": ["ExactDate", _ms(week_ago)]},
+                {"field_name": "Ngày", "operator": "isLess", "value": ["ExactDate", _ms(anchor + timedelta(days=1))]},
+                not_all]}}),
         ("ROAS theo kênh", "column", {
             "table_name": "Báo cáo ngày", "series": [{"field_name": "ROAS", "rollup": "AVERAGE"}],
             "group_by": [{"field_name": "Kênh", "mode": "integrated"}],
@@ -255,6 +257,27 @@ def dashboard_blocks(anchor: date) -> list[tuple[str, str, dict]]:
                 {"field_name": "Kết quả đúng", "operator": "isNot", "value": "Chưa kiểm"}]},
             "number_format": {"formatName": "percentage_rounded", "precision": 1}}),
     ]
+
+
+# Bố cục lưới 12 cột (x, y, w, h): hàng chỉ số, rồi biểu đồ rộng (trái) + biểu đồ theo kênh (phải).
+# +dashboard-arrange tự xếp làm biểu đồ 7 ngày quá cao và dòng tiền quá hẹp nên đặt vị trí cố định.
+DASHBOARD_LAYOUT = {
+    "Số giao dịch cần xử lý": (0, 0, 4, 2), "Tổng công nợ quá hạn": (4, 0, 4, 2), "Tỷ lệ AI đúng": (8, 0, 4, 2),
+    "Doanh thu thuần 7 ngày theo kênh": (0, 2, 8, 5), "Tỷ lệ hủy hoàn theo kênh": (8, 2, 4, 5),
+    "Dòng tiền ròng theo ngày": (0, 7, 8, 5), "ROAS theo kênh": (8, 7, 4, 5),
+}
+
+
+def apply_layout(tok: str, did: str) -> None:
+    for b in items(larkcli.run("base", "+dashboard-block-list", "--base-token", tok, "--dashboard-id", did)):
+        want = DASHBOARD_LAYOUT.get(iname(b))
+        if not want:
+            continue
+        pos = dict(zip(("x", "y", "w", "h"), want))
+        if b.get("position") != pos:
+            larkcli.run("base", "+dashboard-block-update", "--base-token", tok, "--dashboard-id", did,
+                        "--block-id", iid(b, "block_id"), "--position", json.dumps(pos))
+            log(f"  ~ vị trí khối {iname(b)} → {want}")
 
 
 def ensure_dashboard(tok: str, schema: dict, anchor: date) -> dict:
@@ -288,8 +311,7 @@ def ensure_dashboard(tok: str, schema: dict, anchor: date) -> dict:
                     raise
             created = True
             log(f"  + khối dashboard {name} ({typ})")
-        if created:
-            larkcli.run("base", "+dashboard-arrange", "--base-token", tok, "--dashboard-id", did)
+        apply_layout(tok, did)
         out[dsh["name"]] = did
     return out
 
