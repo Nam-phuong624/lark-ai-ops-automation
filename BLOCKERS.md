@@ -38,7 +38,9 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
   lần trước là báo nhầm (Claude Code đối chiếu với bản CLAUDE.md cũ trong ngữ cảnh, không phải file trên đĩa).
   Không cần sửa tài liệu. Chỉ còn 2 biến thừa trong `.env` (xem B1 bước 3).
 
-## B3 — Bấm Duyệt 1 phiếu và Từ chối 1 phiếu "Mẫu Xanh – Duyệt chi hóa đơn" — Mở
+## B3 — Bấm Duyệt 1 phiếu và Từ chối 1 phiếu "Mẫu Xanh – Duyệt chi hóa đơn" — Đã xử lý (trên Lark)
+- Kiểm tra 2026-12-06 qua API (app .env): phiếu Đã duyệt 2, Từ chối 1, Chờ 16, Rút (phiếu thử E2E) 2. Việc ghi
+  kết quả về Base sẽ chạy ngay khi lark-cli có lại quyền Base (xem B4).
 - Phase: P7 (TC-APV-03, UAT-02)
 - Vì sao cần bạn: Claude Code đã tạo định nghĩa phê duyệt và 19 phiếu thật (mỗi hóa đơn thỏa BR-01 một phiếu), người
   duyệt là bạn. Bấm duyệt/từ chối là quyết định của người duyệt, Claude Code không làm thay (lệnh
@@ -53,17 +55,18 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
   `PASS TC-APV-03 phản ánh đúng trên Base: Đã duyệt 1, Từ chối 1, lệch 0`. Khi scheduler (P9) chạy, việc đồng bộ
   này tự động mỗi phút.
 
-## B4 — Cấp thêm quyền `im:message.send_as_user` cho lark-cli (đăng nhập trình duyệt) — Mở
-- Phase: P8, P9 (TC-BOT-01..05, TC-BKL-01, bước 5–6 của TC-E2E-01)
-- Vì sao cần bạn: docs/05 yêu cầu kiểm thử bot bằng cách **gửi tin thử dưới danh nghĩa bạn** qua lark-cli rồi đọc
-  phản hồi của bot. Phiên đăng nhập lark-cli hiện tại chưa có quyền gửi tin thay người dùng
-  (`missing required scope(s): im:message.send_as_user`). Cấp quyền phải đăng nhập OAuth trên trình duyệt.
-  (Bot đã chạy được: nhóm "Mẫu Xanh – AI Ops" đã tạo, bot đã vào nhóm, long connection kết nối được, 5 lệnh đã chạy
-  thử và gửi thẻ vào nhóm thành công.)
+## B4 — Đăng nhập lại lark-cli với ĐỦ quyền + `im:message.send_as_user` — Mở
+- Phase: P8, P9, P10 (TC-BOT-01..05, TC-BKL-01, TC-E2E-01 — và lúc này **mọi** thao tác Base)
+- Vì sao cần bạn: hướng dẫn lần trước của Claude Code bị sai: lệnh `lark-cli auth login --scope "im:message.send_as_user"`
+  **thay** toàn bộ quyền cũ bằng đúng 1 quyền đó (kiểm tra 2026-12-06: token chỉ còn `im:message.send_as_user`,
+  `auth:user.id:read`, `offline_access`). Vì vậy lark-cli báo thiếu `im:message` và hiện cũng mất quyền Base/Approval.
+  Cần đăng nhập lại một lần với bộ quyền khuyến nghị **cộng thêm** quyền gửi tin thay người dùng. Đăng nhập OAuth phải
+  làm trên trình duyệt.
 - Cách làm:
-  1. Mở PowerShell tại thư mục dự án và chạy:
-     `lark-cli auth login --scope "im:message.send_as_user"`
-  2. Mở đường link (hoặc quét mã QR) lệnh in ra, đăng nhập đúng tổ chức thử nghiệm, bấm **Authorize / Cho phép**.
+  1. Mở PowerShell tại thư mục dự án và chạy (một dòng):
+     `lark-cli auth login --recommend --scope "im:message.send_as_user"`
+  2. Mở đường link (hoặc quét mã QR) lệnh in ra, chọn đúng tổ chức thử nghiệm, bấm **Authorize / Cho phép**.
   3. Chờ lệnh báo đăng nhập thành công.
-- Cách kiểm tra đã xong: chạy `.venv\Scripts\python.exe scripts\check_bot.py` (tự bật bot nếu chưa chạy), kỳ vọng
-  6 dòng `PASS TC-BOT-01` … `PASS TC-BOT-05`, `PASS TC-BKL-01`. Bạn cũng sẽ thấy các lệnh thử và thẻ trả lời trong nhóm.
+- Cách kiểm tra đã xong:
+  1. `lark-cli auth status` → trong `scope` có cả `base:record:read`, `im:message` và `im:message.send_as_user`.
+  2. `.venv\Scripts\python.exe scripts\check_bot.py` → 6 dòng PASS từ `TC-BOT-01` đến `TC-BKL-01`.
