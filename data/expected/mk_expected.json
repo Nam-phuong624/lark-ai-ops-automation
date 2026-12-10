@@ -1,0 +1,94 @@
+{
+  "cutover_date": "2026-12-04",
+  "opening_excel": {
+    "total_raw_rows": 38,
+    "valid_rows": 30,
+    "rejected_rows": 8,
+    "clean_total_qty": 932,
+    "raw_numeric_total_qty": 970,
+    "expected_reject_reasons": {
+      "duplicate": 2,
+      "unknown_sku": 2,
+      "negative_qty": 2,
+      "invalid_or_empty_qty": 2
+    }
+  },
+  "receipts_pre_cutover": 67,
+  "receipts_post_cutover": 1,
+  "expected_post_cutover_stock": {
+    "SP001": 13,
+    "SP002": 6,
+    "SP003": 3,
+    "SP004": 9,
+    "SP005": 5,
+    "SP006": 0,
+    "SP007": 6,
+    "SP008": 45,
+    "SP009": 29,
+    "SP010": 23,
+    "SP011": 42,
+    "SP012": 37,
+    "SP013": 27,
+    "SP014": 40,
+    "SP015": 40,
+    "SP016": 44,
+    "SP017": 43,
+    "SP018": 31,
+    "SP019": 22,
+    "SP020": 54,
+    "SP021": 21,
+    "SP022": 53,
+    "SP023": 52,
+    "SP024": 52,
+    "SP025": 43,
+    "SP026": 23,
+    "SP027": 25,
+    "SP028": 53,
+    "SP029": 46,
+    "SP030": 63
+  },
+  "low_stock_skus": [
+    "SP001",
+    "SP002",
+    "SP003",
+    "SP004",
+    "SP005",
+    "SP006",
+    "SP007"
+  ],
+  "incoming_qty_by_sku": {
+    "SP009": 10,
+    "SP014": 20,
+    "SP015": 10,
+    "SP016": 15,
+    "SP001": 90,
+    "SP002": 85,
+    "SP003": 5,
+    "SP012": 25,
+    "SP020": 20,
+    "SP021": 30
+  },
+  "overdue_pos": [
+    "PO-202611-027",
+    "PO-202611-031",
+    "PO-202611-032"
+  ],
+  "approval_required_pos": [
+    "PO-202612-036",
+    "PO-202612-037",
+    "PO-202612-038"
+  ],
+  "three_way_cases": {
+    "INVPO_01.txt": "Khớp",
+    "INVPO_02.txt": "Khớp",
+    "INVPO_03.txt": "Khớp",
+    "INVPO_04.txt": "Khớp",
+    "INVPO_05.txt": "Lệch số lượng",
+    "INVPO_06.txt": "Lệch số lượng",
+    "INVPO_07.txt": "Lệch giá",
+    "INVPO_08.txt": "Lệch giá",
+    "INVPO_09.txt": "Không có PO",
+    "INVPO_10.txt": "Trùng"
+  },
+  "oversell_order": "MX900002"
+}

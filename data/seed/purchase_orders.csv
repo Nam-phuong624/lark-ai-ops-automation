@@ -1,0 +1,41 @@
+so_po,ma_ncc,ngay_dat,ngay_giao_du_kien,trang_thai,tong_tien,ma_phieu_duyet,trang_thai_duyet,qua_han_giao,ghi_chu
+PO-202610-001,NCC001,2026-10-21,2026-10-25,Đóng,15888000,,Không cần duyệt,false,
+PO-202610-002,NCC002,2026-10-22,2026-10-27,Đóng,14033000,,Không cần duyệt,false,
+PO-202610-003,NCC003,2026-10-23,2026-10-26,Đóng,4879000,,Không cần duyệt,false,
+PO-202610-004,NCC004,2026-10-24,2026-10-30,Đóng,24818000,APV-PO-004,Đã duyệt,false,
+PO-202610-005,NCC005,2026-10-25,2026-10-29,Đã nhận đủ,25112000,APV-PO-005,Đã duyệt,false,
+PO-202610-006,NCC006,2026-10-26,2026-11-02,Đã nhận đủ,17295000,,Không cần duyệt,false,
+PO-202610-007,NCC007,2026-10-27,2026-11-01,Đã nhận đủ,21866000,APV-PO-007,Đã duyệt,false,
+PO-202610-008,NCC008,2026-10-28,2026-10-31,Đã nhận đủ,23889000,APV-PO-008,Đã duyệt,false,
+PO-202610-009,NCC001,2026-10-29,2026-11-02,Đã nhận đủ,18448000,,Không cần duyệt,false,
+PO-202610-010,NCC002,2026-10-30,2026-11-04,Đã nhận đủ,12787000,,Không cần duyệt,false,
+PO-202610-011,NCC003,2026-10-31,2026-11-03,Đã nhận đủ,9680000,,Không cần duyệt,false,
+PO-202611-012,NCC004,2026-11-01,2026-11-07,Đã nhận đủ,12198000,,Không cần duyệt,false,
+PO-202611-013,NCC005,2026-11-02,2026-11-06,Đã nhận đủ,20704000,APV-PO-013,Đã duyệt,false,
+PO-202611-014,NCC006,2026-11-03,2026-11-10,Đã nhận đủ,15754000,,Không cần duyệt,false,
+PO-202611-015,NCC007,2026-11-04,2026-11-09,Đã nhận đủ,18482000,,Không cần duyệt,false,
+PO-202611-016,NCC008,2026-11-05,2026-11-08,Đã nhận đủ,17552000,,Không cần duyệt,false,
+PO-202611-017,NCC001,2026-11-06,2026-11-10,Đã nhận đủ,6560000,,Không cần duyệt,false,
+PO-202611-018,NCC002,2026-11-07,2026-11-12,Đã nhận đủ,15228000,,Không cần duyệt,false,
+PO-202611-019,NCC003,2026-11-08,2026-11-11,Đã nhận đủ,9768000,,Không cần duyệt,false,
+PO-202611-020,NCC004,2026-11-09,2026-11-15,Đã nhận đủ,11632000,,Không cần duyệt,false,
+PO-202611-021,NCC005,2026-11-10,2026-11-14,Đã nhận đủ,14636000,,Không cần duyệt,false,
+PO-202611-022,NCC006,2026-11-11,2026-11-18,Đã nhận đủ,9253000,,Không cần duyệt,false,
+PO-202611-023,NCC007,2026-11-12,2026-11-17,Đã nhận đủ,20920000,APV-PO-023,Đã duyệt,false,
+PO-202611-024,NCC008,2026-11-13,2026-11-16,Đã nhận đủ,26044000,APV-PO-024,Đã duyệt,false,
+PO-202611-025,NCC001,2026-11-14,2026-11-18,Đã nhận đủ,15113000,,Không cần duyệt,false,Giao dư ở phiếu nhập
+PO-202611-026,NCC002,2026-11-15,2026-11-20,Đã nhận đủ,15368000,,Không cần duyệt,false,Nhận nhiều đợt
+PO-202611-027,NCC001,2026-11-25,2026-12-01,Nhận một phần,6630000,,Không cần duyệt,true,PO giao thiếu & quá hạn (đã nhận 20/30)
+PO-202611-028,NCC006,2026-11-29,2026-12-06,Nhận một phần,6600000,,Không cần duyệt,false,PO nhận đợt 1 (20/40)
+PO-202611-029,NCC007,2026-11-30,2026-12-07,Nhận một phần,3775000,,Không cần duyệt,false,"PO có hàng lỗi đợt 1 (nhận 15 đạt, 2 lỗi)"
+PO-202612-030,NCC008,2026-12-01,2026-12-08,Nhận một phần,8750000,,Không cần duyệt,false,PO nhận đợt 1 (20/35)
+PO-202611-031,NCC001,2026-11-26,2026-12-02,Đã duyệt,8100000,,Không cần duyệt,true,PO quá hạn giao #1 + đủ bù SP001
+PO-202611-032,NCC002,2026-11-27,2026-12-03,Đã duyệt,26690000,APV-PO-032,Đã duyệt,true,PO quá hạn giao #2 + đủ bù SP002
+PO-202612-033,NCC003,2026-12-02,2026-12-07,Đã duyệt,555000,,Không cần duyệt,false,PO đang về ít — vẫn cần đặt thêm SP003
+PO-202612-034,NCC004,2026-12-03,2026-12-08,Đã duyệt,8130000,,Không cần duyệt,false,PO chờ nhận bình thường
+PO-202612-035,NCC005,2026-12-04,2026-12-09,Đã duyệt,3990000,,Không cần duyệt,false,PO mới duyệt tại ngày cutover
+PO-202612-036,NCC002,2026-12-03,2026-12-09,Chờ duyệt,26540000,APV-PO-036,Chờ duyệt,false,PO >= 20tr chờ duyệt #1
+PO-202612-037,NCC004,2026-12-04,2026-12-10,Chờ duyệt,36790000,APV-PO-037,Chờ duyệt,false,PO >= 20tr chờ duyệt #2
+PO-202612-038,NCC006,2026-12-04,2026-12-11,Chờ duyệt,36400000,APV-PO-038,Chờ duyệt,false,PO >= 20tr chờ duyệt #3
+PO-202612-039,NCC003,2026-12-04,2026-12-09,Nháp,3180000,,Không cần duyệt,false,PO nháp < 20tr
+PO-202611-040,NCC005,2026-11-22,2026-11-29,Hủy,3730000,,Không cần duyệt,false,PO đã hủy

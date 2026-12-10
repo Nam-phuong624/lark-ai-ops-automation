@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_mk0" targetNamespace="http://mauxanh.aiops/bpmn">
+  <bpmn:collaboration id="Collaboration_1"><bpmn:participant id="Participant_1" name="Quy trình As-Is — Mua hàng &amp; Kho Mẫu Xanh" processRef="Process_mk0" /></bpmn:collaboration>
+  <bpmn:process id="Process_mk0" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="lane_mh" name="Mua hàng / Vận hành">
+        <bpmn:flowNodeRef>a_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_excel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_gw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_zalo</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_mgr" name="Quản lý duyệt">
+        <bpmn:flowNodeRef>a_mgr</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_tk" name="Thủ kho">
+        <bpmn:flowNodeRef>a_recv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_upd_ex</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_kt" name="Kế toán">
+        <bpmn:flowNodeRef>a_inv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_tool" name="Excel / Zalo / Email rời">
+
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="a_start" name="Phát sinh đơn bán hoặc nghi hết hàng">
+      <bpmn:messageEventDefinition id="a_start_msg" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="a_excel" name="Mở file Excel xem tồn thủ công (cập nhật trễ)" />
+    <bpmn:dataObjectReference id="a_ds_ex" name="File Excel Tồn kho (rời rạc)" />
+    <bpmn:exclusiveGateway id="a_gw" name="Hết hàng mới biết?" />
+    <bpmn:userTask id="a_zalo" name="Nhắn Zalo / Email đặt NCC (không có PO)" />
+    <bpmn:userTask id="a_mgr" name="Duyệt miệng / tin nhắn (không có vết duyệt)" />
+    <bpmn:userTask id="a_recv" name="Nhận hàng theo giấy rời không đối chiếu PO" />
+    <bpmn:userTask id="a_upd_ex" name="Ghi sổ tay / nhập lại vào Excel cuối ngày" />
+    <bpmn:userTask id="a_inv" name="Nhận hóa đơn NCC, không biết hàng về đủ chưa" />
+    <bpmn:userTask id="a_pay" name="Đối chiếu tay → rủi ro trả sai giá / thiếu hàng" />
+    <bpmn:endEvent id="a_end" name="Kết thúc (sai lệch &amp; trễ)" />
+    <bpmn:sequenceFlow id="flow_0" name="" sourceRef="a_start" targetRef="a_excel" />
+    <bpmn:sequenceFlow id="flow_1" name="" sourceRef="a_excel" targetRef="a_gw" />
+    <bpmn:sequenceFlow id="flow_2" name="Đặt gấp" sourceRef="a_gw" targetRef="a_zalo" />
+    <bpmn:sequenceFlow id="flow_3" name="Xin duyệt Zalo" sourceRef="a_zalo" targetRef="a_mgr" />
+    <bpmn:sequenceFlow id="flow_4" name="Hàng về" sourceRef="a_mgr" targetRef="a_recv" />
+    <bpmn:sequenceFlow id="flow_5" name="" sourceRef="a_recv" targetRef="a_upd_ex" />
+    <bpmn:sequenceFlow id="flow_6" name="" sourceRef="a_upd_ex" targetRef="a_inv" />
+    <bpmn:sequenceFlow id="flow_7" name="" sourceRef="a_inv" targetRef="a_pay" />
+    <bpmn:sequenceFlow id="flow_8" name="" sourceRef="a_pay" targetRef="a_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_shape" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="10" y="40" width="1560" height="630" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_mh_di" bpmnElement="lane_mh" isHorizontal="true"><dc:Bounds x="40" y="40" width="1530" height="145" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_mgr_di" bpmnElement="lane_mgr" isHorizontal="true"><dc:Bounds x="40" y="185" width="1530" height="115" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_tk_di" bpmnElement="lane_tk" isHorizontal="true"><dc:Bounds x="40" y="300" width="1530" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_kt_di" bpmnElement="lane_kt" isHorizontal="true"><dc:Bounds x="40" y="430" width="1530" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_tool_di" bpmnElement="lane_tool" isHorizontal="true"><dc:Bounds x="40" y="560" width="1530" height="110" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_start_di" bpmnElement="a_start"><dc:Bounds x="90" y="90" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_excel_di" bpmnElement="a_excel"><dc:Bounds x="212" y="76" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_ds_ex_di" bpmnElement="a_ds_ex"><dc:Bounds x="228" y="586" width="124" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_gw_di" bpmnElement="a_gw"><dc:Bounds x="446" y="86" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_zalo_di" bpmnElement="a_zalo"><dc:Bounds x="582" y="76" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_mgr_di" bpmnElement="a_mgr"><dc:Bounds x="582" y="208" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_recv_di" bpmnElement="a_recv"><dc:Bounds x="822" y="331" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_upd_ex_di" bpmnElement="a_upd_ex"><dc:Bounds x="1042" y="331" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_inv_di" bpmnElement="a_inv"><dc:Bounds x="1042" y="461" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_pay_di" bpmnElement="a_pay"><dc:Bounds x="1257" y="461" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_end_di" bpmnElement="a_end"><dc:Bounds x="1480" y="475" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_0_di" bpmnElement="flow_0">
+        <di:waypoint x="130" y="110" />
+        <di:waypoint x="212" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_1_di" bpmnElement="flow_1">
+        <di:waypoint x="368" y="110" />
+        <di:waypoint x="446" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_2_di" bpmnElement="flow_2">
+        <di:waypoint x="494" y="110" />
+        <di:waypoint x="582" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_3_di" bpmnElement="flow_3">
+        <di:waypoint x="660" y="144" />
+        <di:waypoint x="660" y="208" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_4_di" bpmnElement="flow_4">
+        <di:waypoint x="738" y="242" />
+        <di:waypoint x="900" y="242" />
+        <di:waypoint x="900" y="331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_5_di" bpmnElement="flow_5">
+        <di:waypoint x="978" y="365" />
+        <di:waypoint x="1042" y="365" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_6_di" bpmnElement="flow_6">
+        <di:waypoint x="1120" y="399" />
+        <di:waypoint x="1120" y="461" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_7_di" bpmnElement="flow_7">
+        <di:waypoint x="1198" y="495" />
+        <di:waypoint x="1257" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_8_di" bpmnElement="flow_8">
+        <di:waypoint x="1413" y="495" />
+        <di:waypoint x="1480" y="495" />
+      </bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

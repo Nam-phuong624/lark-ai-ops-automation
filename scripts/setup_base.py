@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from aiops import larkcli  # noqa: E402
-from aiops.base_schema import block_name, lark_field, load_ids, load_schema, save_ids  # noqa: E402
+from aiops.base_schema import block_name, lark_field, load_ids, load_schema, options_of, save_ids  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -128,12 +128,25 @@ def ensure_fields(tok: str, schema: dict, tids: dict[str, str]) -> None:
                 kind = f["type"] if f["type"] in ("link", "formula") else "plain"
                 if kind == phase and f["name"] not in have:
                     todo.append(lark_field(f, schema, names, [x["name"] for x in t["fields"]]))
-            if not todo:
-                continue
-            extra = ["--i-have-read-guide"] if phase == "formula" else []
-            larkcli.run("base", "+field-create", "--base-token", tok, "--table-id", tids[t["key"]],
-                        "--json", larkcli.json_arg(todo, f"newfields_{t['key']}"), *extra)
-            log(f"  + {t['name']}: {len(todo)} trường ({phase}) — {', '.join(x['name'] for x in todo)}")
+            if todo:
+                extra = ["--i-have-read-guide"] if phase == "formula" else []
+                larkcli.run("base", "+field-create", "--base-token", tok, "--table-id", tids[t["key"]],
+                            "--json", larkcli.json_arg(todo, f"newfields_{t['key']}"), *extra)
+                log(f"  + {t['name']}: {len(todo)} trường ({phase}) — {', '.join(x['name'] for x in todo)}")
+            if phase == "plain":
+                for f in t["fields"]:
+                    if f["type"] == "single_select" and f["name"] in have:
+                        cur_opts = have[f["name"]].get("options") or []
+                        cur_names = {o.get("name") for o in cur_opts}
+                        add_names = [o for o in options_of(f, schema) if o not in cur_names]
+                        if add_names:
+                            merged = cur_opts + [{"name": o} for o in add_names]
+                            larkcli.run("base", "+field-update", "--base-token", tok, "--table-id", tids[t["key"]],
+                                        "--field-id", iid(have[f["name"]], "field_id"),
+                                        "--json", json.dumps({"name": f["name"], "type": "select",
+                                                              "multiple": False, "options": merged}, ensure_ascii=False),
+                                        "--yes")
+                            log(f"  ~ {t['name']}.{f['name']}: thêm lựa chọn {', '.join(add_names)}")
         # trường thừa do bảng mặc định sinh ra (vd. trường chính mặc định) — chỉ xóa khi tên không có trong schema
     for t in schema["tables"]:
         have = list_fields(tok, tids[t["key"]])
@@ -178,6 +191,15 @@ VIEW_CONFIG = {
     ("yeu_cau_tu_dong_hoa", "Ưu tiên"): {"sort": [{"field": "Điểm ưu tiên", "desc": True}]},
     ("yeu_cau_tu_dong_hoa", "Tiến độ"): {"group": [{"field": "Trạng thái", "desc": False}]},
     ("khao_sat_as_is", "Điểm nghẽn"): {"filter": {"logic": "and", "conditions": [["Điểm nghẽn", "==", True]]}},
+    ("don_hang", "Chờ xuất bù"): {"filter": {"logic": "and", "conditions": [["Trạng thái kho", "intersects", ["Chờ xuất bù"]]]}},
+    ("hoa_don", "Mua hàng (PO)"): {"filter": {"logic": "and", "conditions": [["Loại hóa đơn", "intersects", ["Mua hàng (PO)"]]]}},
+    ("nha_cung_cap", "Đang hợp tác"): {"filter": {"logic": "and", "conditions": [["Đang hợp tác", "==", True]]}},
+    ("don_mua_hang", "Theo trạng thái"): {"group": [{"field": "Trạng thái", "desc": False}]},
+    ("don_mua_hang", "Chờ nhận hàng"): {"filter": {"logic": "and", "conditions": [
+        ["Trạng thái", "intersects", ["Đã duyệt", "Nhận một phần"]]]}},
+    ("chi_tiet_po", "Còn chờ nhận"): {"filter": {"logic": "and", "conditions": [["Số lượng còn chờ", ">", 0]]}},
+    ("phieu_nhap_kho", "Có hàng lỗi"): {"filter": {"logic": "and", "conditions": [["Số lượng lỗi", ">", 0]]}},
+    ("the_kho", "Tồn kho theo SKU"): {"group": [{"field": "SKU", "desc": False}]},
 }
 
 
@@ -256,6 +278,22 @@ def dashboard_blocks(anchor: date) -> list[tuple[str, str, dict]]:
             "filter": {"conjunction": "and", "conditions": [
                 {"field_name": "Kết quả đúng", "operator": "isNot", "value": "Chưa kiểm"}]},
             "number_format": {"formatName": "percentage_rounded", "precision": 1}}),
+        ("Giá trị tồn kho", "statistics", {
+            "table_name": "Thẻ kho", "series": [{"field_name": "Giá trị", "rollup": "SUM"}],
+            "number_format": {"formatName": "digital", "precision": 0}}),
+        ("SKU dưới điểm đặt hàng", "statistics", {
+            "table_name": "Sản phẩm", "count_all": True,
+            "filter": {"conjunction": "and", "conditions": [
+                {"field_name": "Cần đặt hàng", "operator": "is", "value": True}]}}),
+        ("PO quá hạn giao", "statistics", {
+            "table_name": "Đơn mua hàng (PO)", "count_all": True,
+            "filter": {"conjunction": "and", "conditions": [
+                {"field_name": "Quá hạn giao", "operator": "is", "value": True}]}}),
+        ("Tỷ lệ khớp 3 bên", "statistics", {
+            "table_name": "Hóa đơn đầu vào", "series": [{"field_name": "Điểm khớp 3 bên", "rollup": "AVERAGE"}],
+            "filter": {"conjunction": "and", "conditions": [
+                {"field_name": "Loại hóa đơn", "operator": "is", "value": "Mua hàng (PO)"}]},
+            "number_format": {"formatName": "percentage_rounded", "precision": 1}}),
     ]
 
 
@@ -265,6 +303,8 @@ DASHBOARD_LAYOUT = {
     "Số giao dịch cần xử lý": (0, 0, 4, 2), "Tổng công nợ quá hạn": (4, 0, 4, 2), "Tỷ lệ AI đúng": (8, 0, 4, 2),
     "Doanh thu thuần 7 ngày theo kênh": (0, 2, 8, 5), "Tỷ lệ hủy hoàn theo kênh": (8, 2, 4, 5),
     "Dòng tiền ròng theo ngày": (0, 7, 8, 5), "ROAS theo kênh": (8, 7, 4, 5),
+    "Giá trị tồn kho": (0, 12, 3, 2), "SKU dưới điểm đặt hàng": (3, 12, 3, 2),
+    "PO quá hạn giao": (6, 12, 3, 2), "Tỷ lệ khớp 3 bên": (9, 12, 3, 2),
 }
 
 

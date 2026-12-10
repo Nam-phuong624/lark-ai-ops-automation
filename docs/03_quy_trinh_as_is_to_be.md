@@ -79,3 +79,9 @@ flowchart LR
 | `/hoadon` + văn bản/file | Mọi người | Thẻ kết quả đọc hóa đơn + trạng thái duyệt |
 | `/gopy <mô tả>` | Mọi người | Mã hạng mục mới trong backlog |
 | `/trogiup` | Mọi người | Hướng dẫn ngắn |
+
+---
+
+## 6. [Phân hệ Mua hàng – Kho] Sơ đồ BPMN As-Is & To-Be
+- Tài liệu phân tích đầy đủ (BRD, User Story, `BR-MK-01..10`, Data Dictionary, Ma trận truy vết, Câu hỏi mở): [docs/08_phan_he_mua_hang_kho.md](./08_phan_he_mua_hang_kho.md).
+- Trình xem BPMN 2.0 (5 swimlane: Hệ thống/Bot, Mua hàng, Quản lý duyệt, Thủ kho, Kế toán; đánh dấu Điểm số hóa / Tự động / Tích hợp bảng cũ): [docs/bpmn/mua_hang_kho_bpmn.html](./bpmn/mua_hang_kho_bpmn.html).

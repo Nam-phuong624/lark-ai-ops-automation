@@ -1,9 +1,9 @@
 # Đánh giá AI đọc & phân loại hóa đơn
 
-- Thời điểm: 2026-12-06 07:44
+- Thời điểm: 2026-12-10 17:36
 - Prompt: `invoice_extract_classify` v1.0
 - Model: `haiku` qua `claude -p` (gói Pro), cache `.ai_cache/`
-- Số hóa đơn: 60 (khó: 8); lời gọi mới lần chạy này: 0; tổng lời gọi trong sổ ghi: 63
+- Số hóa đơn: 60 (khó: 8); lời gọi mới lần chạy này: 0; tổng lời gọi trong sổ ghi: 74
 - Chi phí quy đổi lần chạy này (ước tính, không phải tiền thật bị trừ): 0.0000 USD; thời gian TB/lời gọi: 0.0 s
 
 ## Kết quả theo ngưỡng docs/05
@@ -49,4 +49,4 @@
 
 Không có.
 
-Nhật ký AI trên Base: tạo mới 0 dòng, đã đặt 'Kết quả đúng' cho 60 lần gọi.
+Nhật ký AI trên Base: tạo mới 4 dòng, đã đặt 'Kết quả đúng' cho 60 lần gọi.

@@ -1,0 +1,14 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080007
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-202610-005
+Đơn vị bán: Công ty TNHH Chăm sóc Tóc Xanh (giả lập)
+Mã số thuế: 9900001005
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP005] Kem chống nắng SPF50 50ml | SL: 40 | Đơn giá: 297.150 đ | Thành tiền: 11.886.000 đ
+  2. [SP021] Dầu gội khô 200ml | SL: 16 | Đơn giá: 133.000 đ | Thành tiền: 2.128.000 đ
+  3. [SP029] Muối tắm thảo mộc 300g | SL: 24 | Đơn giá: 486.000 đ | Thành tiền: 11.664.000 đ
+Cộng tiền hàng (trước thuế): 25.678.000 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 2.567.800 đ
+Tổng cộng tiền thanh toán: 28.245.800 đ

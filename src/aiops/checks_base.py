@@ -29,7 +29,7 @@ def check_base(verbose: bool = True) -> list[tuple[str, bool, str]]:
     bname = base.get("name") or base.get("base", {}).get("name")
     tables = {_name(t): (t.get("table_id") or t.get("id")) for t in _items(larkcli.run("base", "+table-list", "--base-token", tok))}
     want = [t["name"] for t in schema["tables"]]
-    ok1 = bname == schema["base_name"] and sorted(tables) == sorted(want) and len(tables) == 11
+    ok1 = bname == schema["base_name"] and sorted(tables) == sorted(want) and len(tables) == len(want)
     res.append(("TC-BASE-01", ok1, f"Base '{bname}', {len(tables)} bảng; thiếu={sorted(set(want) - set(tables))}, "
                                     f"thừa={sorted(set(tables) - set(want))}"))
     bad, total, lines = [], 0, []

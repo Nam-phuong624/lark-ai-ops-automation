@@ -18,7 +18,8 @@ def check_approval(repo: BaseRepo) -> list[tuple[str, bool, str]]:
     res.append(("TC-APV-01", ok1, f"định nghĩa '{d.get('approval_name')}' trạng thái {d.get('status')} "
                                   f"(code {str(code)[:8]}…)"))
 
-    recs = repo.list_records("hoa_don", fields=INVOICE_FIELDS)
+    recs = [r for r in repo.list_records("hoa_don", fields=[*INVOICE_FIELDS, "Loại hóa đơn"])
+            if _sel(r.get("Loại hóa đơn")) != "Mua hàng (PO)"]
     need = [r for r in recs if approval_reasons(r)]
     no_need = [r for r in recs if not approval_reasons(r)]
     missing = [r.get("Số hóa đơn") for r in need if not r.get("Mã phiếu duyệt")]

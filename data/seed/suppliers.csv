@@ -1,0 +1,9 @@
+ma_ncc,ten_ncc,mst,dieu_khoan_thanh_toan,lead_time,sku_cung_cap,dang_hop_tac
+NCC001,Công ty TNHH Mỹ phẩm Sao Mai (giả lập),9900001001,30,4,SP001;SP009;SP017;SP025,true
+NCC002,Công ty CP Dược mỹ phẩm Hoa Sen (giả lập),9900001002,30,5,SP002;SP010;SP018;SP026,true
+NCC003,Công ty TNHH Tinh dầu Thiên Nhiên (giả lập),9900001003,15,3,SP003;SP011;SP019;SP027,true
+NCC004,Công ty CP Sắc Đẹp Phương Đông (giả lập),9900001004,30,6,SP004;SP012;SP020;SP028,true
+NCC005,Công ty TNHH Chăm sóc Tóc Xanh (giả lập),9900001005,30,4,SP005;SP013;SP021;SP029,true
+NCC006,Công ty CP Thảo Mộc Việt (giả lập),9900001006,45,7,SP006;SP014;SP022;SP030,true
+NCC007,Công ty TNHH Hóa mỹ phẩm Á Châu (giả lập),9900001007,30,5,SP007;SP015;SP023,true
+NCC008,Công ty CP Phân phối Sức Khỏe & Đẹp (giả lập),9900001008,15,3,SP008;SP016;SP024,true

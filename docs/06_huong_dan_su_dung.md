@@ -13,6 +13,9 @@ thẻ có nút **Mở Base Mẫu Xanh** để xem chi tiết. Mỗi sáng 08:00 
 | `/doisoat` | Xem tiền vào/ra chưa khớp và công nợ quá hạn | `/doisoat` | ≤ 30 giây |
 | `/hoadon <nội dung>` | Ghi một hóa đơn vào sổ ngay | `/hoadon HÓA ĐƠN GIÁ TRỊ GIA TĂNG — Số: …` | ≤ 90 giây |
 | `/gopy <mô tả>` | Đề xuất tự động hóa một việc bạn làm lặp lại | `/gopy Mỗi sáng em copy số đơn từ 3 sàn sang Excel mất 20 phút` | ≤ 90 giây |
+| `/tonkho [SKU]` | Xem tồn hiện tại, điểm đặt hàng, SL đang về | `/tonkho SP003` | ≤ 30 giây |
+| `/muahang` | Danh sách SKU dưới điểm đặt hàng & SL gợi ý đặt | `/muahang` | ≤ 30 giây |
+| `/nhapkho <số PO>` | Tóm tắt PO & số lượng từng SKU còn chờ nhận | `/nhapkho PO-202611-031` | ≤ 30 giây |
 
 ## 2. Gửi hóa đơn cho hệ thống
 **Cách A — qua email (mô phỏng):** hóa đơn email được lưu thành file `.txt` trong thư mục `data/inbox/`.
@@ -71,3 +74,19 @@ Nhóm BA xếp ưu tiên theo cột **Điểm ưu tiên** (giờ tiết kiệm m
 2. Chờ 1–2 phút với `/hoadon`, `/gopy` (AI đang xử lý tuần tự; có thể đang hết hạn mức AI — bot sẽ báo).
 3. Báo bộ phận vận hành hệ thống (người quản trị nhóm "Mẫu Xanh – AI Ops") để kiểm tra bot đang chạy
    (`python scripts/run_bot.py`) và lịch chạy (`python scripts/run_scheduler.py`), xem nhật ký trong thư mục `logs/`.
+
+---
+
+## 9. [Phân hệ Mua hàng – Kho] Hướng dẫn cho Mua hàng & Thủ kho
+
+### 9.1 Dành cho Bộ phận Mua hàng
+1. **Nhận đề xuất mua hàng tự động:** Lúc `08:10` hằng ngày, nếu có SKU dưới điểm đặt hàng và cần đặt thêm (`SL gợi ý > 0`), bot gửi thẻ đề xuất vào nhóm. Bất kỳ lúc nào có thể gõ `/muahang` để xem toàn bộ danh sách (kể cả SKU `"đã có PO đang về"`).
+2. **Tạo PO chuẩn trên Base:** Mở bảng **Đơn mua hàng (PO)** & **Chi tiết PO**, tạo PO mới từ NCC chính.
+   - PO **< 20.000.000 đ**: tự chuyển sang `Đã duyệt`.
+   - PO **≥ 20.000.000 đ**: gửi duyệt qua định nghĩa **"Mẫu Xanh – Duyệt mua hàng & chênh lệch"**; kết quả duyệt tự đồng bộ trong ≤ 1 phút.
+3. **Theo dõi giao hàng & công nợ lệch:** Kiểm tra view **Chờ nhận hàng** hoặc gõ `/nhapkho <Số PO>`. Nếu hóa đơn NCC bị gắn `Lệch số lượng` / `Lệch giá` / `Không có PO`, phối hợp với Kế toán đọc mục **Giải thích lệch 3 bên** để làm việc với NCC.
+
+### 9.2 Dành cho Thủ kho
+1. **Nhận hàng theo PO:** Trước khi dỡ hàng, gõ `/nhapkho <Số PO>` để biết chính xác từng SKU đặt bao nhiêu và còn chờ nhận bao nhiêu.
+2. **Lập Phiếu nhập kho:** Mở bảng **Phiếu nhập kho** trên Base, nhập `Số phiếu`, chọn `PO`, `SKU`, tách rõ **Số lượng thực nhận** (hàng đạt) và **Số lượng lỗi**. Hệ thống tự cộng hàng đạt vào **Thẻ kho** (`Nhập mua`) và cập nhật PO sang `Nhận một phần` hoặc `Đã nhận đủ` (và tự xuất bù cho đơn `Chờ xuất bù` nếu có).
+3. **Kiểm tra tồn kho & Kiểm kê:** Gõ `/tonkho` hoặc `/tonkho <SKU>` (hoặc xem view **Tồn kho theo SKU** trên bảng `Thẻ kho`). Khi kiểm kê thực tế có chênh lệch, thêm dòng loại **Điều chỉnh kiểm kê** trên `Thẻ kho` (không điều chỉnh làm tồn bị âm).

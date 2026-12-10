@@ -74,3 +74,24 @@ Mỗi phase chỉ Done khi **lệnh kiểm tra** đã chạy, kết quả in ra 
   từng mục, dòng cuối `ALL CHECKS PASSED` và exit 0 khi tất cả đạt.
 - Cập nhật `README.md` mục "Kết quả" với số liệu thật (độ chính xác AI, số chênh lệch bắt được…).
 - **Xong khi**: `python scripts/verify_all.py` → `ALL CHECKS PASSED`, `python -m pytest -q` pass.
+
+---
+
+# Mở rộng — Phân hệ Mua hàng – Kho (3 giai đoạn: M1 → M3)
+
+## M1 — Phân tích (CHỈ viết tài liệu, chưa code)
+- Viết BRD, 6–8 User Story (Given/When/Then + MoSCoW), quy tắc nghiệp vụ `BR-MK-xx`, Data Dictionary, Ma trận truy vết, Câu hỏi mở & mâu thuẫn tiềm ẩn vào `docs/08_phan_he_mua_hang_kho.md`.
+- Vẽ BPMN As-Is & To-Be (5 swimlane, đánh dấu điểm số hóa / tự động hóa / tích hợp bảng cũ) trong `docs/bpmn/mua_hang_kho_bpmn.html` + 4 file `.bpmn`.
+- Lưu đặc tả schema mở rộng ở `schema/mua_hang_kho_schema.json` (chưa đụng `base_schema.json` để giữ 29 kiểm tra cũ pass).
+- **Xong khi**: Tài liệu, BPMN XML, schema JSON hợp lệ; `pytest` cũ và `check_secrets.py` pass; người dùng duyệt M1 và chốt câu hỏi mở.
+
+## M2 — Xây dựng (chỉ chạy sau khi duyệt M1)
+- Mở rộng `scripts/gen_data.py` (seed 2026: 8 NCC, ~40 PO, phiếu nhập, tồn đầu kỳ, file Excel tồn đầu kỳ cố ý bẩn, tình huống lỗi + `data/expected/`).
+- Hợp nhất `schema/mua_hang_kho_schema.json` vào `schema/base_schema.json` và chạy `setup_base.py` (5 bảng mới, trường mở rộng, view, 4 khối dashboard).
+- Viết code thuần trong `src/aiops/` (`inventory.py`, `purchasing.py`, `three_way_match.py`, script làm sạch tồn đầu kỳ), prompt giải thích lệch mới trong `prompts/`, mở rộng `bot_commands.py` (`/tonkho`, `/muahang`, `/nhapkho`), `scheduler.py`, `approval.py`.
+- **Xong khi**: Demo được luồng chính và báo cáo các điểm khác biệt (nếu có) so với M1.
+
+## M3 — Kiểm thử, go-live, đo lường (chỉ chạy sau khi duyệt M2)
+- Bổ sung unit test (`pytest`), mở rộng `verify_all.py` và `docs/05_test_plan.md` (giữ nguyên 29 mã cũ + thêm mã mới), kịch bản E2E `reports/e2e_mua_hang_kho_<ngày>.md`, eval AI giải thích lệch.
+- Nhật ký lỗi, cập nhật `docs/06_huong_dan_su_dung.md` (Mua hàng & Thủ kho), checklist go-live, kế hoạch hypercare 2 tuần, định nghĩa KPI đo trước/sau, cập nhật `README.md`.
+- **Xong khi**: Toàn bộ `pytest`, `verify_all.py` (cũ + mới), E2E và `check_secrets.py` đạt.

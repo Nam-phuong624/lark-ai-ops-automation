@@ -23,6 +23,9 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 | P8 Bot Lark | Done |
 | P9 Lịch chạy & E2E | Done |
 | P10 Hoàn thiện & bàn giao | Done |
+| M1 Phân tích Mua hàng – Kho | Done (Đã duyệt 2026-12-10) |
+| M2 Xây dựng Mua hàng – Kho | Done (Đã duyệt kèm 7 điểm hoàn thiện) |
+| M3 Kiểm thử & Go-live Mua hàng – Kho | Done (tự động 39/39 + 66 pytest + E2E PASS; chờ kiểm tra tay B7 `TR-MK-03`) |
 
 ## P0 — Môi trường — Done
 - Thời gian: 2026-12-05
@@ -184,6 +187,47 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
 - Kết quả cuối (2026-12-06, sau B3–B5): `python scripts/verify_all.py` → **29/29 PASS, `ALL CHECKS PASSED`, exit 0**
   (583 s); `python scripts/check_secrets.py` → PASS; `python -m pytest -q` → 49 passed. README mục "Kết quả" đã cập nhật.
 
+## M1 — Phân tích (Phân hệ Mua hàng – Kho) — Chờ duyệt
+- Thời gian: 2026-12-10
+- Đã làm:
+  - `docs/08_phan_he_mua_hang_kho.md`: BRD, 8 User Story (Given/When/Then + MoSCoW), quy tắc nghiệp vụ `BR-MK-01..10`, Data Dictionary, Ma trận truy vết `US → BR-MK → TC`, và 7 câu hỏi mở / mâu thuẫn tiềm ẩn (`Q-MK-01..07`).
+  - `docs/bpmn/mua_hang_kho_bpmn.html` + 4 file `.bpmn` (`mk0` As-Is + `mk1..mk3` To-Be) đủ 5 swimlane (Hệ thống/Bot, Mua hàng, Quản lý duyệt, Thủ kho, Kế toán), đánh dấu `[Số hóa]`, `[Tự động]`, `[Tích hợp cũ]`, `[Điểm nghẽn]`; cập nhật `docs/bpmn/README.md` và liên kết trong `docs/03_quy_trinh_as_is_to_be.md`.
+  - `schema/mua_hang_kho_schema.json`: đặc tả 5 bảng mới (`nha_cung_cap`, `don_mua_hang`, `chi_tiet_po`, `phieu_nhap_kho`, `the_kho`), trường mở rộng (`san_pham`, `hoa_don`, `nhat_ky_ai`) và 4 khối dashboard mới (tách riêng trong M1 để giữ 29 kiểm tra `verify_all.py` không bị vỡ).
+- Lệnh kiểm tra: kiểm tra cú pháp JSON (`schema/mua_hang_kho_schema.json`), XML (`docs/bpmn/mk*.bpmn`), `.venv\Scripts\python -m pytest -q`, `.venv\Scripts\python scripts\check_secrets.py`.
+- Kết quả: 4 file `.bpmn` XML hợp lệ; `schema/mua_hang_kho_schema.json` hợp lệ; `pytest` cũ 49 passed; `check_secrets.py` PASS. Người dùng đã duyệt M1 và chốt `Q-MK-01..07` (2026-12-10).
+- Ước tính số dòng 5 bảng mới (mốc cutover = `_anchor_date` theo `Q-MK-04`, đảm bảo ≤ 2.000 dòng/bảng):
+  - `nha_cung_cap`: 8 dòng nền + 1 E2E ≈ **9 dòng** (< 2.000)
+  - `don_mua_hang`: 40 PO giả lập + 2 PO test/E2E ≈ **42 dòng** (< 2.000)
+  - `chi_tiet_po`: ~100 dòng chi tiết của 40 PO + ~4 dòng test/E2E ≈ **104 dòng** (< 2.000)
+  - `phieu_nhap_kho`: ~45 dòng nhập kho tương ứng + ~4 dòng test/E2E ≈ **49 dòng** (< 2.000)
+  - `the_kho`: 30 dòng `Tồn đầu kỳ` (mốc cutover) + ~35 dòng nhập/xuất/kiểm kê hậu cutover + ~6 dòng E2E ≈ **71 dòng** (dự phòng vận hành thêm < 300 dòng, rất xa trần 2.000 dòng).
+
+## M2 — Xây dựng (Phân hệ Mua hàng – Kho) — Chờ duyệt
+- Thời gian: 2026-12-10
+- Đã làm:
+  - Hợp nhất schema vào `schema/base_schema.json` (16 bảng, 185 trường, 23 view, 11 khối dashboard); sửa `src/aiops/base_schema.py`, `src/aiops/checks_base.py`, `scripts/setup_base.py` (thêm hỗ trợ cập nhật lựa chọn `single_select`).
+  - Mở rộng `scripts/gen_data.py` + `scripts/gen_mk_data.py`: sinh 8 NCC, 40 PO, 79 dòng chi tiết PO, 68 dòng phiếu nhập kho, file Excel tồn đầu kỳ cố ý bẩn `data/seed/ton_dau_ky_ban.xlsx` (38 dòng, 8 dòng lỗi), 10 hóa đơn Mua hàng (PO) `data/inbox_po/`, đơn hàng hậu cutover `mk_test_orders.csv`, và `data/expected/mk_expected.json`.
+  - Viết module mới: `src/aiops/inventory.py` (làm sạch Excel, thẻ kho, ROP, SL gợi ý `Q-MK-02`, chặn xuất âm & xuất bán bù `Q-MK-03`), `src/aiops/purchasing.py` (vòng đời PO, ngưỡng 20 triệu, kiểm tra nhập kho), `src/aiops/three_way_match.py` (đối chiếu 3 bên dung sai ±2% chính xác số nguyên + gọi Claude giải thích lệch), `prompts/po_invoice_extract.md`, `prompts/three_way_explain.md`.
+  - Mở rộng `src/aiops/invoice_ai.py`, `src/aiops/inbox.py`, `src/aiops/reconcile.py`, `src/aiops/reports.py`, `src/aiops/approval.py` (định nghĩa mới `"Mẫu Xanh – Duyệt mua hàng & chênh lệch"`), `src/aiops/bot_commands.py` (`/tonkho`, `/muahang`, `/nhapkho`), `src/aiops/scheduler.py` (`SC-MK-01` 08:10, `TR-MK-01..03`), `src/aiops/checks_p7.py` (lọc hóa đơn cũ cho `TC-APV-02`).
+  - Tạo `scripts/load_mk_data.py` và `scripts/eval_ai_po.py`, bổ sung mục 9 hướng dẫn tạo Rollup thủ công vào `docs/07_setup_thu_cong.md`.
+- Lệnh kiểm tra: `setup_base.py`, `check_base.py`, `load_mk_data.py`, `eval_ai_po.py --ingest-base`, demo `SC-MK-01` & lệnh bot, `pytest -q`, `check_secrets.py`.
+- Kết quả: Base thật đạt `TC-BASE-01..03` (16 bảng, 185 trường, 23 view, 11 khối dashboard); nạp thực tế `nha_cung_cap=8`, `don_mua_hang=40`, `chi_tiet_po=79`, `phieu_nhap_kho=68`, `the_kho=32` (tất cả << 2.000 dòng); chuyển đổi Excel `30/38` hợp lệ (loại 8 dòng lỗi → `reports/ton_dau_ky_chuyen_doi.md`); `eval_ai_po.py` đạt `10/10` trích xuất SKU & đối chiếu 3 bên (`reports/ai_po_eval.md`), gửi 3 phiếu duyệt PO + 5 phiếu lệch 3 bên trên định nghĩa Approval mới; `SC-MK-01` chạy thật gửi thẻ thành công (`alerted=5, sent_ok=True`); `job_bank` idempotent (`cong_no=25`); đã xử lý đủ 7 điểm rà soát khi duyệt M2.
+
+## M3 — Kiểm thử, Go-live & Đo lường (Phân hệ Mua hàng – Kho) — Done (phần tự động; chờ kiểm tra tay B7)
+- Thời gian: 2026-12-10
+- Đã làm:
+  - Hoàn thiện 7 điểm yêu cầu trước M3: viết 17 unit test thuần trong `tests/test_mk_inventory.py`, `tests/test_mk_purchasing.py`, `tests/test_mk_three_way.py`, `tests/test_mk_bot.py`; đồng bộ thẻ kho hậu cutover + đơn thử `MX900001/MX900002` và kiểm tra bất biến `30/30` SKU; chứng minh gửi thẻ thật `SC-MK-01`; ghi rõ chênh lệch `30 = 28 đang kinh doanh + 2 ngừng bán (SP013, SP027)` trong `reports/ton_dau_ky_chuyen_doi.md`; chứng minh `job_bank` idempotent; bổ sung `BR-MK-11` đơn giá vốn bình quân gia quyền vào tài liệu & code; ghi nhận tách phạm vi `TC-APV-02` vào `docs/05_test_plan.md` & `PROGRESS.md`.
+  - Hỗ trợ `--view-id` trong `BaseRepo.list_records` (`src/aiops/base_repo.py`) và bổ sung `TC-MK-01..10` (`src/aiops/checks_mk.py`) vào `scripts/verify_all.py` (`29 cũ + 10 mới = 39 mã`).
+  - Viết & chạy kịch bản E2E tự động `scripts/e2e_mk_demo.py` (8/8 bước PASS → `reports/e2e_mua_hang_kho_20261210.md`) kèm chế độ `--check-manual` cho kiểm tra tay `TR-MK-03`.
+  - Viết tài liệu vận hành & đo lường: `docs/06_huong_dan_su_dung.md` (hướng dẫn Mua hàng & Thủ kho), `docs/09_go_live_hypercare_kpi.md` (nhật ký lỗi `BUG-MK-01..03`, checklist go-live, kế hoạch hypercare 2 tuần, 5 KPI trước/sau `KPI-MK-01..05`), cập nhật ma trận truy vết `docs/08_phan_he_mua_hang_kho.md`, `README.md` và hướng dẫn kiểm tra tay `B7` trong `docs/nhat_ky_xay_dung/BLOCKERS.md`.
+- Lệnh kiểm tra: `.venv\Scripts\python -m pytest -q`, `.venv\Scripts\python scripts\eval_ai_po.py`, `.venv\Scripts\python -u scripts\verify_all.py`, `.venv\Scripts\python scripts\e2e_mk_demo.py --check-manual`, `.venv\Scripts\python scripts\check_secrets.py`.
+- Kết quả:
+  - `pytest`: **66 passed** (49 unit test lõi + 17 unit test logic thuần Mua hàng – Kho).
+  - `eval_ai_po.py`: **10/10** trích xuất dòng SKU & đối chiếu 3 bên khớp kỳ vọng, **5/5** giải thích lệch AI có độ tin cậy (`reports/ai_po_eval.md`).
+  - `verify_all.py`: **39/39 mục PASS (`29/29 cũ + 10/10 mới = 39`), `ALL CHECKS PASSED`** trong 909s (gồm `TC-E2E-01` 6/6 bước PASS `reports/e2e_20261210.md` và `TC-MK-10` 8/8 bước PASS `reports/e2e_mua_hang_kho_20261210.md`).
+  - `check_secrets.py`: **PASS `TC-SEC-01`** (0 bí mật rò rỉ).
+  - `e2e_mk_demo.py --check-manual`: **PENDING** (`reports/manual_approval_mk.md`) — chờ người dùng duyệt tay `PO-202612-036` và từ chối HĐ `0080005` trên Lark Approval (`B7`).
+
 ## Thay đổi yêu cầu
 (Ghi mọi chỉnh sửa với docs/00–05 kèm lý do.)
 - 2026-12-05 — docs/04 mục 4 "Doanh thu: … trạng thái Hoàn tất": diễn giải là đơn **đã hoàn tất** (trạng thái Hoàn tất
@@ -195,3 +239,4 @@ Claude Code cập nhật file này sau mỗi phase. Mẫu cho mỗi phase:
   **2.000 bản ghi/bảng** (API trả `800040832` khi bảng Đơn hàng đạt 2.000). Giữ nguyên quy mô 30–40 đơn/ngày của BRD
   (docs/01) và đủ 11 bảng; mọi ca kiểm thử cài sẵn giữ nguyên số lượng. Muốn 90 ngày: nâng gói Lark rồi đặt
   `N_DAYS = 90` trong `scripts/gen_data.py`.
+- 2026-12-10 — `docs/05_test_plan.md` (`TC-APV-02`) & `src/aiops/checks_p7.py`: giới hạn `TC-APV-02` cho hóa đơn dịch vụ (`Loại hóa đơn != "Mua hàng (PO)"`). Lý do: theo quyết định `Q-MK-01` & `Q-MK-06`, hóa đơn `Mua hàng (PO)` dùng luồng đối chiếu 3 bên và định nghĩa Approval mới `"Mẫu Xanh – Duyệt mua hàng & chênh lệch"`, tách phạm vi để không xung đột với `BR-01` của 60 hóa đơn cũ.

@@ -21,9 +21,12 @@ HELP_LINES = [
     ("/hoadon <nội dung hóa đơn>", "AI đọc hóa đơn (dán văn bản hoặc gửi file .txt kèm chú thích /hoadon), ghi vào "
                                    "Base; hóa đơn ≥ 5 triệu, tin cậy thấp hoặc thiếu MST sẽ có phiếu duyệt."),
     ("/gopy <mô tả việc lặp lại>", "AI chuẩn hóa góp ý thành hạng mục tự động hóa (nguồn \"Góp ý bot\")."),
+    ("/tonkho [SKU]", "Tồn hiện tại, điểm đặt hàng, số lượng đang về theo SKU (hoặc SKU dưới điểm đặt hàng)."),
+    ("/muahang", "Danh sách SKU cần đặt hàng kèm số lượng gợi ý và NCC chính."),
+    ("/nhapkho <số PO>", "Tóm tắt PO và số lượng từng SKU còn chờ nhận."),
     ("/trogiup", "Danh sách lệnh này."),
 ]
-COMMANDS = ("/trogiup", "/baocao", "/doisoat", "/hoadon", "/gopy")
+COMMANDS = ("/trogiup", "/baocao", "/doisoat", "/hoadon", "/gopy", "/tonkho", "/muahang", "/nhapkho")
 
 
 def today_local() -> date:
@@ -227,6 +230,112 @@ def cmd_feedback(repo, text: str) -> list:
     return [("card", feedback_card(code, res))]
 
 
+# ---------- /tonkho, /muahang, /nhapkho (Phân hệ Mua hàng - Kho) ----------
+def stock_card(plan_rows: list[dict], sku_arg: str = "") -> dict:
+    sku_q = sku_arg.strip().upper()
+    if sku_q:
+        rows = [r for r in plan_rows if r["sku"].upper() == sku_q]
+        if not rows:
+            return card(f"Tồn kho — {sku_q}", [f"Không tìm thấy SKU `{sku_q}` đang kinh doanh."], "orange")
+        r = rows[0]
+        md = (f"**SKU**: {r['sku']} — {r['ten_san_pham']}\n"
+              f"**Tồn hiện tại**: {r['ton_hien_tai']} · **Điểm đặt hàng**: {r['diem_dat_hang']} "
+              f"(tồn an toàn {r['ton_toi_thieu']})\n"
+              f"**Bán BQ 28 ngày**: {r['ban_bq_28d']}/ngày · **Lead time NCC**: {r['lead_time']} ngày\n"
+              f"**Số lượng đang về**: {r['sl_dang_ve']} · **SL gợi ý đặt**: {r['sl_goi_y']}\n"
+              f"**Trạng thái**: {r['ghi_chu']} · **NCC chính**: {r['ten_ncc']}")
+        return card(f"Tồn kho {r['sku']}", [md], "orange" if r["duoi_rop"] else "green",
+                    note="Tồn kho = tổng thẻ kho theo SKU (BR-MK-01).")
+
+    low = [r for r in plan_rows if r["duoi_rop"]]
+    lines = [f"**Tổng SKU kinh doanh**: {len(plan_rows)} · **Dưới điểm đặt hàng**: {len(low)}"]
+    show = low if low else sorted(plan_rows, key=lambda x: x["ton_hien_tai"])[:10]
+    lines.append("\n".join(
+        f"- **{r['sku']}** ({r['ten_san_pham'][:28]}): tồn **{r['ton_hien_tai']}** / ROP {r['diem_dat_hang']} · "
+        f"đang về {r['sl_dang_ve']} · _{r['ghi_chu']}_" for r in show[:12]
+    ))
+    return card("Tình hình tồn kho", lines, "orange" if low else "green",
+                note="Dùng `/tonkho <SKU>` để xem chi tiết một mã hàng.")
+
+
+def purchasing_card(plan_rows: list[dict]) -> dict:
+    low = [r for r in plan_rows if r["duoi_rop"]]
+    if not low:
+        return card("Đề xuất mua hàng", ["Hiện chưa có SKU nào dưới điểm đặt hàng."], "green")
+    need_buy = [r for r in low if r["sl_goi_y"] > 0]
+    covered = [r for r in low if r["sl_goi_y"] == 0 and r["sl_dang_ve"] > 0]
+    blocks = []
+    if need_buy:
+        blocks.append("**Cần đặt hàng ngay** (chu kỳ phủ 14 ngày):\n" + "\n".join(
+            f"- **{r['sku']}** — {r['ten_san_pham'][:26]}: tồn {r['ton_hien_tai']} (ROP {r['diem_dat_hang']}), "
+            f"đang về {r['sl_dang_ve']} → gợi ý đặt **{r['sl_goi_y']}** ({r['ten_ncc']})"
+            for r in need_buy[:12]
+        ))
+    if covered:
+        blocks.append("**Đã có PO đang về** (SL gợi ý = 0):\n" + "\n".join(
+            f"- **{r['sku']}**: tồn {r['ton_hien_tai']} (ROP {r['diem_dat_hang']}), "
+            f"đang về {r['sl_dang_ve']} — đã có PO đang về"
+            for r in covered[:10]
+        ))
+    return card("Đề xuất mua hàng (/muahang)", blocks, "orange" if need_buy else "green",
+                note="Công thức Q-MK-02: ceil(BQ 28 ngày × (lead time + 14) + tồn an toàn − tồn − đang về).")
+
+
+def receiving_card(summary: dict) -> dict:
+    lines = "\n".join(
+        f"- **{ln['sku']}**: đặt {ln['dat']} · đã nhận {ln['da_nhan']} · **còn chờ {ln['con_cho']}** "
+        f"(đơn giá {money(ln['don_gia'])})"
+        for ln in summary["lines"]
+    )
+    head = (f"**Số PO**: {summary['so_po']} · **Trạng thái**: {summary['trang_thai']}\n"
+            f"**NCC**: {summary['nha_cung_cap']} · **Giao dự kiến**: {summary['ngay_giao_du_kien'] or '—'}\n"
+            f"**Tổng tiền**: {money(summary['tong_tien'])} · **Còn chờ nhận**: {summary['tong_con_cho']}/{summary['tong_dat']} SP")
+    return card(f"Nhận hàng PO {summary['so_po']}", [head, lines or "(chưa có dòng hàng)"],
+                "green" if summary["tong_con_cho"] == 0 else "blue",
+                note="Thủ kho ghi nhận phiếu nhập vào bảng Phiếu nhập kho trên Base.")
+
+
+def _load_plan(repo) -> list[dict]:
+    from .inventory import load_base_inventory_state, plan_replenishment
+    from .reports import load_base_orders
+    st = load_base_inventory_state(repo)
+    orders, _, _ = load_base_orders(repo)
+    anchor = today_local()
+    # Nếu dữ liệu neo cũ hơn hôm nay, dùng max(anchor_file, ngay_hoan_tat) để test 28 ngày chuẩn trên demo
+    anchor_file = load_settings()  # chỉ giữ import; kiểm tra _anchor_date.txt
+    from .config import ROOT
+    af = ROOT / "data" / "seed" / "_anchor_date.txt"
+    if af.exists():
+        try:
+            anchor = date.fromisoformat(af.read_text(encoding="utf-8").strip())
+        except ValueError:
+            pass
+    return plan_replenishment(st["products"], orders, st["ledger"], st["pos"], st["po_items"], st["suppliers"], anchor)
+
+
+def cmd_stock(repo, arg: str) -> list:
+    return [("card", stock_card(_load_plan(repo), arg))]
+
+
+def cmd_purchasing(repo) -> list:
+    return [("card", purchasing_card(_load_plan(repo)))]
+
+
+def cmd_receiving(repo, arg: str) -> list:
+    from .inventory import load_base_inventory_state
+    from .purchasing import summarize_po_receiving
+    po_no = arg.strip().upper()
+    if not po_no:
+        return [("text", "Hãy nhập số PO sau lệnh, ví dụ: /nhapkho PO-202612-031")]
+    st = load_base_inventory_state(repo)
+    po = next((p for p in st["pos"] if (p.get("so_po") or "").upper() == po_no), None)
+    if not po:
+        return [("text", f"Không tìm thấy PO `{po_no}` trên hệ thống.")]
+    items = [it for it in st["po_items"] if it["so_po"] == po["so_po"]]
+    sup = next((s["ten_ncc"] for s in st["suppliers"] if s["ma_ncc"] == po["ma_ncc"]), "")
+    return [("card", receiving_card(summarize_po_receiving(po, items, sup)))]
+
+
 def handle(repo, text: str, submit_approval=lambda rid: None) -> tuple[str | None, list]:
     """Trả (lệnh, danh sách trả lời). Lệnh None → tin không phải lệnh (bot bỏ qua trong nhóm)."""
     cmd, arg = parse_command(text)
@@ -240,4 +349,10 @@ def handle(repo, text: str, submit_approval=lambda rid: None) -> tuple[str | Non
         return cmd, cmd_invoice(repo, arg, submit_approval)
     if cmd == "/gopy":
         return cmd, cmd_feedback(repo, arg)
+    if cmd == "/tonkho":
+        return cmd, cmd_stock(repo, arg)
+    if cmd == "/muahang":
+        return cmd, cmd_purchasing(repo)
+    if cmd == "/nhapkho":
+        return cmd, cmd_receiving(repo, arg)
     return None, []

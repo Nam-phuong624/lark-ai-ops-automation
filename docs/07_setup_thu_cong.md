@@ -61,3 +61,10 @@ Claude Code đọc `.env` và chạy `git push`. Không cần làm gì thêm; ch
 - `.env` đã điền đủ.
 - Trong thư mục dự án: `claude` → `/goal` (không tham số) báo "No goal set" là được.
 Sau đó làm theo `docs/nhat_ky_xay_dung/GOAL.md`.
+
+## 9. [Phân hệ Mua hàng – Kho] Thêm cột Rollup tồn kho trên bảng Sản phẩm (tùy chọn)
+Do `lark-cli` chưa hỗ trợ tạo trường kiểu `rollup` tự động qua API, hệ thống đang hiển thị tồn kho bằng view **"Tồn kho theo SKU"** (nhóm theo SKU) trên bảng `Thẻ kho`, lệnh `/tonkho` và khối Dashboard **"Giá trị tồn kho"**. Nếu muốn xem tổng tồn ngay trên từng dòng bảng `Sản phẩm`:
+1. Mở Base **"Mẫu Xanh – AI Ops"** → bảng **Sản phẩm** → bấm **`+`** thêm trường ở cuối bảng.
+2. Chọn loại trường **Lookup / Rollup (Tra cứu / Tổng hợp)**, đặt tên **`Tồn hiện tại (Rollup)`**.
+3. Chọn bảng liên kết **Thẻ kho**, trường **Số lượng**, phép tính **Sum (Tổng)**.
+4. Lưu lại; mỗi khi `Thẻ kho` phát sinh giao dịch mới, cột trên `Sản phẩm` sẽ tự cộng theo SKU.

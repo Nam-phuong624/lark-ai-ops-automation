@@ -91,3 +91,17 @@ Claude Code thêm mục theo mẫu dưới đây khi gặp việc không tự l�
   5. Nếu có cửa sổ `run_bot.py` đang chạy từ bước 2, đóng nó (Ctrl+C).
 - Cách kiểm tra đã xong: chạy `.venv\Scripts\python.exe scripts\check_bot.py` → 6 dòng PASS từ `TC-BOT-01` đến
   `TC-BKL-01` (trong nhóm sẽ thấy các lệnh thử và thẻ trả lời của bot).
+
+## B6 — Chốt 7 câu hỏi mở & quyết định nghiệp vụ trước khi bước vào M2 (Mua hàng – Kho) — Đã xử lý (2026-12-10)
+- Phase: M1 → M2
+- Kết quả: Người dùng đã duyệt Giai đoạn 1 và chốt cả 7 điểm `Q-MK-01` → `Q-MK-07` (chi tiết đã cập nhật vào `docs/08_phan_he_mua_hang_kho.md`, `docs/bpmn/mua_hang_kho_bpmn.html`, `schema/mua_hang_kho_schema.json`). Chuyển sang M2.
+
+## B7 — Kiểm tra tay có hướng dẫn cho Approval Mua hàng & Lệch 3 bên (`TR-MK-03`) — Chờ người dùng thao tác
+- Phase: M3
+- Ngữ cảnh: E2E tự động đã kiểm tra luồng chính, nhưng cần người dùng thực hiện 1 lượt duyệt thật trên Lark Approval mới (`"Mẫu Xanh – Duyệt mua hàng & chênh lệch"`) để chứng minh `TR-MK-03` đồng bộ trạng thái về Base trong ≤ 1 phút.
+- Hướng dẫn từng bước cho người dùng:
+  1. Mở 2 cửa sổ PowerShell riêng tại `c:\Users\User\Desktop\lark-ai-ops-automation`: chạy `.venv\Scripts\python scripts\run_bot.py` và `.venv\Scripts\python scripts\run_scheduler.py` (hoặc chạy kiểm tra sau khi thao tác).
+  2. Mở ứng dụng **Lark Approval**, vào mục **Cần duyệt (To Approve)** thuộc định nghĩa **"Mẫu Xanh – Duyệt mua hàng & chênh lệch"**:
+     - **Duyệt (Approve)** phiếu của đơn mua hàng **`PO-202612-036`** (`don_mua_hang` sẽ chuyển `Chờ duyệt` → `Đã duyệt`).
+     - **Từ chối (Reject)** phiếu của hóa đơn lệch 3 bên **`0080005`** (`hoa_don` sẽ cập nhật `Trạng thái duyệt = Từ chối` và không ghi vào `cong_no_phai_tra`).
+  3. Đợi tối đa 1 phút cho `TR-MK-03` đồng bộ (hoặc chạy `.venv\Scripts\python scripts\e2e_mk_demo.py --check-manual`) để xuất báo cáo xác nhận `reports/manual_approval_mk.md`.

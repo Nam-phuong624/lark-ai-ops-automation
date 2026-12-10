@@ -1,0 +1,14 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080008
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-202610-006
+Đơn vị bán: Công ty CP Thảo Mộc Việt (giả lập)
+Mã số thuế: 9900001006
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP006] Mặt nạ đất sét 100g | SL: 23 | Đơn giá: 393.120 đ | Thành tiền: 9.041.760 đ
+  2. [SP014] Má hồng dạng kem | SL: 17 | Đơn giá: 165.000 đ | Thành tiền: 2.805.000 đ
+  3. [SP030] Dầu massage 100ml | SL: 23 | Đơn giá: 266.000 đ | Thành tiền: 6.118.000 đ
+Cộng tiền hàng (trước thuế): 17.964.760 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 1.796.476 đ
+Tổng cộng tiền thanh toán: 19.761.236 đ

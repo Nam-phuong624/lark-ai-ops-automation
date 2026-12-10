@@ -1,0 +1,374 @@
+{
+  "_note": "Mở rộng schema cho Phân hệ Mua hàng – Kho (Giai đoạn 1). Sẽ hợp nhất vào schema/base_schema.json ở Giai đoạn 2 trước khi chạy setup_base.py, để không làm sai lệch TC-BASE-01 (11 bảng) trong Giai đoạn 1.",
+  "module": "Phân hệ Mua hàng – Kho (Procure-to-Stock)",
+  "enums_add": {
+    "trang_thai_po": [
+      "Nháp",
+      "Chờ duyệt",
+      "Đã duyệt",
+      "Nhận một phần",
+      "Đã nhận đủ",
+      "Đóng",
+      "Hủy"
+    ],
+    "loai_giao_dich_kho": [
+      "Tồn đầu kỳ",
+      "Nhập mua",
+      "Xuất bán",
+      "Hoàn hàng",
+      "Điều chỉnh kiểm kê"
+    ],
+    "ket_qua_3_ben": [
+      "Chưa đối chiếu",
+      "Khớp",
+      "Lệch số lượng",
+      "Lệch giá",
+      "Không có PO"
+    ],
+    "loai_hoa_don": [
+      "Chi phí dịch vụ",
+      "Mua hàng (PO)"
+    ],
+    "trang_thai_kho_don": [
+      "Chưa xử lý",
+      "Đã xuất",
+      "Chờ xuất bù",
+      "Đã hoàn"
+    ],
+    "tac_vu_ai_add": [
+      "Giải thích lệch 3 bên"
+    ]
+  },
+  "extend_existing_tables": [
+    {
+      "key": "san_pham",
+      "add_fields": [
+        {
+          "name": "Tồn tối thiểu",
+          "type": "number"
+        },
+        {
+          "name": "Điểm đặt hàng",
+          "type": "number"
+        },
+        {
+          "name": "NCC chính",
+          "type": "link",
+          "target": "nha_cung_cap",
+          "multiple": false
+        }
+      ]
+    },
+    {
+      "key": "don_hang",
+      "add_fields": [
+        {
+          "name": "Trạng thái kho",
+          "type": "single_select",
+          "enum": "trang_thai_kho_don"
+        }
+      ]
+    },
+    {
+      "key": "hoa_don",
+      "add_fields": [
+        {
+          "name": "Loại hóa đơn",
+          "type": "single_select",
+          "enum": "loai_hoa_don"
+        },
+        {
+          "name": "PO liên kết",
+          "type": "link",
+          "target": "don_mua_hang",
+          "multiple": false
+        },
+        {
+          "name": "Chi tiết hàng (JSON)",
+          "type": "text"
+        },
+        {
+          "name": "Kết quả đối chiếu 3 bên",
+          "type": "single_select",
+          "enum": "ket_qua_3_ben"
+        },
+        {
+          "name": "Giải thích lệch 3 bên",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "new_tables": [
+    {
+      "key": "nha_cung_cap",
+      "name": "Nhà cung cấp",
+      "fields": [
+        {
+          "name": "Mã NCC",
+          "type": "text"
+        },
+        {
+          "name": "Tên NCC",
+          "type": "text"
+        },
+        {
+          "name": "MST",
+          "type": "text"
+        },
+        {
+          "name": "Điều khoản thanh toán (ngày)",
+          "type": "number"
+        },
+        {
+          "name": "Lead time (ngày)",
+          "type": "number"
+        },
+        {
+          "name": "SKU cung cấp",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": true
+        },
+        {
+          "name": "Đang hợp tác",
+          "type": "checkbox"
+        }
+      ],
+      "views": [
+        {
+          "name": "Đang hợp tác",
+          "type": "grid",
+          "filter": "Đang hợp tác = true"
+        }
+      ]
+    },
+    {
+      "key": "don_mua_hang",
+      "name": "Đơn mua hàng (PO)",
+      "fields": [
+        {
+          "name": "Số PO",
+          "type": "text"
+        },
+        {
+          "name": "Nhà cung cấp",
+          "type": "link",
+          "target": "nha_cung_cap",
+          "multiple": false
+        },
+        {
+          "name": "Ngày đặt",
+          "type": "date"
+        },
+        {
+          "name": "Ngày giao dự kiến",
+          "type": "date"
+        },
+        {
+          "name": "Trạng thái",
+          "type": "single_select",
+          "enum": "trang_thai_po"
+        },
+        {
+          "name": "Tổng tiền",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Mã phiếu duyệt",
+          "type": "text"
+        },
+        {
+          "name": "Trạng thái duyệt",
+          "type": "single_select",
+          "enum": "trang_thai_duyet"
+        },
+        {
+          "name": "Ghi chú",
+          "type": "text"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
+      ],
+      "views": [
+        {
+          "name": "Theo trạng thái",
+          "type": "kanban",
+          "group_by": "Trạng thái"
+        },
+        {
+          "name": "Chờ nhận hàng",
+          "type": "grid",
+          "filter": "Trạng thái in [Đã duyệt, Nhận một phần]"
+        }
+      ]
+    },
+    {
+      "key": "chi_tiet_po",
+      "name": "Chi tiết PO",
+      "fields": [
+        {
+          "name": "Mã dòng PO",
+          "type": "text",
+          "note": "Số PO|SKU"
+        },
+        {
+          "name": "PO",
+          "type": "link",
+          "target": "don_mua_hang",
+          "multiple": false
+        },
+        {
+          "name": "SKU",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": false
+        },
+        {
+          "name": "Số lượng đặt",
+          "type": "number"
+        },
+        {
+          "name": "Đơn giá",
+          "type": "currency_vnd"
+        },
+        {
+          "name": "Thành tiền",
+          "type": "formula",
+          "expr": "Số lượng đặt * Đơn giá"
+        },
+        {
+          "name": "Số lượng đã nhận",
+          "type": "number"
+        },
+        {
+          "name": "Số lượng còn chờ",
+          "type": "formula",
+          "expr": "Số lượng đặt - Số lượng đã nhận"
+        }
+      ],
+      "views": [
+        {
+          "name": "Còn chờ nhận",
+          "type": "grid",
+          "filter": "Số lượng còn chờ > 0"
+        }
+      ]
+    },
+    {
+      "key": "phieu_nhap_kho",
+      "name": "Phiếu nhập kho",
+      "fields": [
+        {
+          "name": "Mã dòng nhập",
+          "type": "text",
+          "note": "Số phiếu|SKU"
+        },
+        {
+          "name": "Số phiếu",
+          "type": "text"
+        },
+        {
+          "name": "PO",
+          "type": "link",
+          "target": "don_mua_hang",
+          "multiple": false
+        },
+        {
+          "name": "Ngày nhận",
+          "type": "date"
+        },
+        {
+          "name": "SKU",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": false
+        },
+        {
+          "name": "Số lượng thực nhận",
+          "type": "number"
+        },
+        {
+          "name": "Số lượng lỗi",
+          "type": "number"
+        },
+        {
+          "name": "Người nhận",
+          "type": "text"
+        },
+        {
+          "name": "Ghi chú",
+          "type": "text"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
+      ],
+      "views": [
+        {
+          "name": "Có hàng lỗi",
+          "type": "grid",
+          "filter": "Số lượng lỗi > 0"
+        }
+      ]
+    },
+    {
+      "key": "the_kho",
+      "name": "Thẻ kho",
+      "fields": [
+        {
+          "name": "Mã giao dịch kho",
+          "type": "text"
+        },
+        {
+          "name": "SKU",
+          "type": "link",
+          "target": "san_pham",
+          "multiple": false
+        },
+        {
+          "name": "Loại giao dịch",
+          "type": "single_select",
+          "enum": "loai_giao_dich_kho"
+        },
+        {
+          "name": "Số lượng",
+          "type": "number",
+          "note": "Dương khi nhập/hoàn/tồn đầu; âm khi xuất/giảm kiểm kê"
+        },
+        {
+          "name": "Chứng từ gốc",
+          "type": "text"
+        },
+        {
+          "name": "Thời điểm",
+          "type": "datetime"
+        },
+        {
+          "name": "Ghi chú",
+          "type": "text"
+        },
+        {
+          "name": "Là dữ liệu thử",
+          "type": "checkbox"
+        }
+      ],
+      "views": [
+        {
+          "name": "Tồn kho theo SKU",
+          "type": "grid",
+          "group_by": "SKU"
+        }
+      ]
+    }
+  ],
+  "dashboard_blocks_add": [
+    "Giá trị tồn kho (chỉ số)",
+    "SKU dưới điểm đặt hàng (chỉ số)",
+    "PO quá hạn giao (chỉ số)",
+    "Tỷ lệ khớp 3 bên (chỉ số)"
+  ]
+}

@@ -1,0 +1,12 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080005
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-202611-027
+Đơn vị bán: Công ty TNHH Mỹ phẩm Sao Mai (giả lập)
+Mã số thuế: 9900001001
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP009] Son kem lì | SL: 30 | Đơn giá: 221.000 đ | Thành tiền: 6.630.000 đ
+Cộng tiền hàng (trước thuế): 6.630.000 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 663.000 đ
+Tổng cộng tiền thanh toán: 7.293.000 đ

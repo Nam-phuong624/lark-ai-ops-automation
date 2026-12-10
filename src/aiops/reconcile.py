@@ -140,7 +140,13 @@ def compute_payables(invoices: list[dict], chi_matches: dict[str, Match], txs: l
                 paid[k] += amount.get(gd, 0)
     out = {}
     for inv in invoices:
-        if inv.get("trang_thai_duyet") not in PAYABLE_STATUSES or inv.get("tong_tien") is None:
+        if inv.get("loai_hoa_don") == "Mua hàng (PO)":
+            # Q-MK-01 / BR-MK-08: Hóa đơn Mua hàng (PO) chỉ vào công nợ khi Khớp 3 bên hoặc đã duyệt ngoại lệ
+            if inv.get("ket_qua_3_ben") != "Khớp" and inv.get("trang_thai_duyet") != "Đã duyệt":
+                continue
+        elif inv.get("trang_thai_duyet") not in PAYABLE_STATUSES:
+            continue
+        if inv.get("tong_tien") is None:
             continue
         remain = inv["tong_tien"] - paid[inv["key"]]
         if remain > 0 and inv.get("ngay"):
@@ -172,10 +178,13 @@ def run_reconcile(repo, today: date | None = None, term_days: int = 30, log=prin
     net = {k: v["doanh_thu_thuan"] for k, v in compute_kpis(orders, campaigns, spend, [], days).items()
            if "doanh_thu_thuan" in v}
     inv_recs = repo.list_records("hoa_don", fields=["Khóa hóa đơn", "Số hóa đơn", "MST người bán", "Nhà cung cấp",
-                                                    "Tổng tiền", "Trạng thái duyệt", "Ngày hóa đơn"])
+                                                    "Tổng tiền", "Trạng thái duyệt", "Ngày hóa đơn",
+                                                    "Loại hóa đơn", "Kết quả đối chiếu 3 bên"])
     invoices = [{"key": r["Khóa hóa đơn"], "so_hoa_don": r.get("Số hóa đơn"), "mst": r.get("MST người bán"),
                  "nha_cung_cap": r.get("Nhà cung cấp"), "tong_tien": r.get("Tổng tiền"),
                  "trang_thai_duyet": _sel(r.get("Trạng thái duyệt")), "ngay": r.get("Ngày hóa đơn"),
+                 "loai_hoa_don": _sel(r.get("Loại hóa đơn")),
+                 "ket_qua_3_ben": _sel(r.get("Kết quả đối chiếu 3 bên")),
                  "record_id": r["record_id"]} for r in inv_recs]
     inv_rid = {i["key"]: i["record_id"] for i in invoices}
     tx_recs = repo.list_records("giao_dich_ngan_hang")

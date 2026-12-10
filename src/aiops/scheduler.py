@@ -33,6 +33,10 @@ JOB_SPECS = {  # mã → (mô tả, loại lịch, tham số)
     "TR-05": ("Đồng bộ kết quả phiếu duyệt", "interval", {"minutes": 1}),
     "SC-01": ("Gửi thẻ báo cáo ngày vào nhóm", "cron", {"hour": 8, "minute": 0}),
     "SC-02": ("Cập nhật công nợ và số ngày quá hạn", "cron", {"hour": 8, "minute": 5}),
+    "SC-MK-01": ("Tính điểm đặt hàng & gửi đề xuất mua hàng", "cron", {"hour": 8, "minute": 10}),
+    "TR-MK-01": ("Đồng bộ xuất bán / hoàn hàng vào thẻ kho", "interval", {"minutes": 1}),
+    "TR-MK-02": ("Đồng bộ phiếu nhập kho & xuất bán bù", "interval", {"minutes": 1}),
+    "TR-MK-03": ("Đồng bộ duyệt PO & lệch 3 bên", "interval", {"minutes": 1}),
 }
 
 
@@ -128,8 +132,148 @@ def job_payables(repo: BaseRepo | None = None) -> dict | None:
     return job_bank(repo, force=True)
 
 
+def job_replenishment(repo: BaseRepo | None = None) -> dict:
+    """SC-MK-01 (08:10): Tính điểm đặt hàng, cập nhật Cần đặt hàng và gửi thẻ khi SL gợi ý > 0."""
+    from .bot import send_to_chat
+    from .bot_commands import _load_plan, purchasing_card
+    from .chat import ensure_chat_info
+    repo = repo or BaseRepo()
+    plan = _load_plan(repo)
+    upd = {}
+    for p in repo.list_records("san_pham", fields=["SKU", "Cần đặt hàng"]):
+        row = next((r for r in plan if r["sku"] == p.get("SKU")), None)
+        want = bool(row and row["duoi_rop"])
+        if bool(p.get("Cần đặt hàng")) != want:
+            upd[p["record_id"]] = {"Cần đặt hàng": want}
+    if upd:
+        repo.update("san_pham", upd)
+    to_alert = [r for r in plan if r["gui_the_ngay"]]
+    sent_code = None
+    msg_id = None
+    if to_alert:
+        chat_id = ensure_chat_info(_info)["chat_id"]
+        resp = send_to_chat(chat_id, "card", purchasing_card(to_alert))
+        sent_code = resp.get("code")
+        msg_id = (resp.get("data") or {}).get("message_id")
+    return {"checked": len(plan), "below_rop": sum(r["duoi_rop"] for r in plan),
+            "alerted": len(to_alert), "sent_ok": sent_code == 0, "lark_code": sent_code, "message_id": msg_id}
+
+
+def job_stock_orders(repo: BaseRepo | None = None) -> dict:
+    """TR-MK-01: Ghi thẻ kho Xuất bán / Hoàn hàng cho đơn hậu cutover, đánh dấu Chờ xuất bù nếu thiếu tồn."""
+    from .inventory import apply_order_stock_events, load_base_inventory_state
+    from .reports import load_base_orders
+    repo = repo or BaseRepo()
+    st = load_base_inventory_state(repo)
+    orders, _, _ = load_base_orders(repo)
+    af = ROOT / "data" / "seed" / "_anchor_date.txt"
+    cutover = af.read_text(encoding="utf-8").strip() if af.exists() else ""
+    post_orders = [o for o in orders if (o.get("ngay_hoan_tat") or o.get("ngay_dat") or "") > cutover]
+    unit_costs = {p["sku"]: p["gia_von"] for p in st["products"]}
+    new_entries, order_upds, oversell = apply_order_stock_events(post_orders, st["ledger"], unit_costs)
+    if new_entries:
+        payload = []
+        for idx, e in enumerate(new_entries, 1):
+            pid = st["sku_to_prod_id"].get(e["sku"])
+            if not pid:
+                continue
+            payload.append({
+                "Mã giao dịch kho": f"TK-ORD-{e['chung_tu_goc']}-{idx}",
+                "SKU": [{"id": pid}],
+                "Loại giao dịch": [e["loai_giao_dich"]],
+                "Số lượng": e["so_luong"],
+                "Đơn giá vốn": e["don_gia_von"],
+                "Chứng từ gốc": e["chung_tu_goc"],
+                "Thời điểm": f"{e['thoi_diem']} 12:00" if len(e["thoi_diem"]) == 10 else e["thoi_diem"],
+                "Ghi chú": e["ghi_chu"],
+                "Là dữ liệu thử": False,
+            })
+        if payload:
+            repo.create("the_kho", payload)
+    if order_upds:
+        ord_rid = {o["ma_don"]: o["record_id"] for o in post_orders}
+        upd = {ord_rid[u["ma_don"]]: {"Trạng thái kho": [u["trang_thai_kho"]]}
+               for u in order_upds if u["ma_don"] in ord_rid}
+        if upd:
+            repo.update("don_hang", upd)
+    return {"entries": len(new_entries), "orders_updated": len(order_upds), "oversell": oversell}
+
+
+def job_receipts_and_backfill(repo: BaseRepo | None = None) -> dict:
+    """TR-MK-02: Đồng bộ phiếu nhập kho hậu cutover vào the_kho & tự xuất bán bù đơn Chờ xuất bù."""
+    from .inventory import backfill_pending_orders, load_base_inventory_state
+    from .purchasing import evaluate_receipt_against_po
+    from .reports import load_base_orders
+    repo = repo or BaseRepo()
+    st = load_base_inventory_state(repo)
+    recs = repo.list_records("phieu_nhap_kho")
+    af = ROOT / "data" / "seed" / "_anchor_date.txt"
+    cutover = af.read_text(encoding="utf-8").strip() if af.exists() else ""
+    seen_tk = {(r["loai_giao_dich"], r["chung_tu_goc"], r["sku"]) for r in st["ledger"]}
+    unit_costs = {p["sku"]: p["gia_von"] for p in st["products"]}
+    po_item_price = {(it["so_po"], it["sku"]): int(it.get("don_gia") or 0) for it in st["po_items"]}
+    new_tk = []
+    for r in recs:
+        so_phieu = r.get("Số phiếu") or ""
+        p_link = r.get("PO") or []
+        po_no = st["po_id_to_no"].get(p_link[0].get("id")) if p_link and isinstance(p_link[0], dict) else ""
+        sku = st["prod_id_to_sku"].get((r.get("SKU") or [{}])[0].get("id")) if isinstance(r.get("SKU"), list) else None
+        q_ok = int(r.get("Số lượng thực nhận") or 0)
+        ngay = str(r.get("Ngày nhận") or "")[:10]
+        if not sku or not so_phieu or q_ok <= 0 or ngay <= cutover:
+            continue
+        if ("Nhập mua", so_phieu, sku) in seen_tk:
+            continue
+        seen_tk.add(("Nhập mua", so_phieu, sku))
+        pid = st["sku_to_prod_id"][sku]
+        new_tk.append({
+            "Mã giao dịch kho": f"TK-PNK-{so_phieu}-{sku}",
+            "SKU": [{"id": pid}],
+            "Loại giao dịch": ["Nhập mua"],
+            "Số lượng": q_ok,
+            "Đơn giá vốn": po_item_price.get((po_no, sku)) or unit_costs.get(sku, 0),
+            "Chứng từ gốc": so_phieu,
+            "Thời điểm": f"{ngay} 09:00",
+            "Ghi chú": f"Nhập kho từ {so_phieu}",
+            "Là dữ liệu thử": bool(r.get("Là dữ liệu thử")),
+        })
+    if new_tk:
+        repo.create("the_kho", new_tk)
+        st = load_base_inventory_state(repo)
+    orders, _, _ = load_base_orders(repo)
+    pending = [o for o in orders if o.get("trang_thai_kho") == "Chờ xuất bù"]
+    bf_entries, bf_upds = backfill_pending_orders(pending, st["ledger"], unit_costs)
+    if bf_entries:
+        payload = [{
+            "Mã giao dịch kho": f"TK-BU-{e['chung_tu_goc']}",
+            "SKU": [{"id": st["sku_to_prod_id"][e["sku"]]}],
+            "Loại giao dịch": ["Xuất bán"],
+            "Số lượng": e["so_luong"],
+            "Đơn giá vốn": e["don_gia_von"],
+            "Chứng từ gốc": e["chung_tu_goc"],
+            "Thời điểm": f"{e['thoi_diem']} 12:00" if len(e["thoi_diem"]) == 10 else e["thoi_diem"],
+            "Ghi chú": e["ghi_chu"],
+            "Là dữ liệu thử": False,
+        } for e in bf_entries if e["sku"] in st["sku_to_prod_id"]]
+        if payload:
+            repo.create("the_kho", payload)
+        ord_rid = {o["ma_don"]: o["record_id"] for o in pending}
+        upd = {ord_rid[u["ma_don"]]: {"Trạng thái kho": [u["trang_thai_kho"]]}
+               for u in bf_upds if u["ma_don"] in ord_rid}
+        if upd:
+            repo.update("don_hang", upd)
+    return {"receipts_posted": len(new_tk), "backfilled": len(bf_upds)}
+
+
+def job_mk_approval(repo: BaseRepo | None = None) -> dict:
+    from .approval import sync_mk_status
+    return sync_mk_status(repo or BaseRepo(), log=_info)
+
+
 JOB_FUNCS = {"TR-01": job_inbox, "TR-03": job_bank, "TR-04": job_orders, "TR-05": job_approval,
-             "SC-01": job_daily_report, "SC-02": job_payables}
+             "SC-01": job_daily_report, "SC-02": job_payables,
+             "SC-MK-01": job_replenishment, "TR-MK-01": job_stock_orders,
+             "TR-MK-02": job_receipts_and_backfill, "TR-MK-03": job_mk_approval}
 
 
 def _safe(code: str):

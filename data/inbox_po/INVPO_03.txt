@@ -1,0 +1,13 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080003
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-202610-003
+Đơn vị bán: Công ty TNHH Tinh dầu Thiên Nhiên (giả lập)
+Mã số thuế: 9900001003
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP003] Serum vitamin C 30ml | SL: 17 | Đơn giá: 113.220 đ | Thành tiền: 1.924.740 đ
+  2. [SP019] Ủ tóc keratin 200g | SL: 34 | Đơn giá: 88.000 đ | Thành tiền: 2.992.000 đ
+Cộng tiền hàng (trước thuế): 4.916.740 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 491.674 đ
+Tổng cộng tiền thanh toán: 5.408.414 đ

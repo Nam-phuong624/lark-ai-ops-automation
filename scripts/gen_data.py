@@ -554,12 +554,16 @@ def generate(out: Path, anchor: date | None = None, seed: int = SEED) -> dict:
     write_json(expd / "marketplace_diffs.json", mk_diffs)
     write_json(expd / "bank_cases.json", bank_cases)
 
+    from gen_mk_data import generate_mk
+    mk_summary = generate_mk(out, anchor, products, orders, seed=seed)
+
     summary = {"anchor": anchor.isoformat(), "start": start.isoformat(), "products": len(products),
                "campaigns": len(campaigns), "ad_spend": len(ad_spend), "orders": len(orders), "bank": len(bank),
                "invoices": len(invoices), "hard": sum(i["hard"] == "true" for i in invoices),
                "big_invoices": sum(i["tong_tien"] >= 5_000_000 for i in invoices),
                "accounting_diffs": len(acc_diffs), "marketplace_diffs": len(mk_diffs),
-               "bank_cases": {k: len(v) for k, v in bank_cases.items()}}
+               "bank_cases": {k: len(v) for k, v in bank_cases.items()},
+               "mk": mk_summary}
     return summary
 
 

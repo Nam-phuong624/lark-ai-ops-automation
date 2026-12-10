@@ -31,15 +31,47 @@ def find_invoice(repo: BaseRepo, key: str) -> dict | None:
 
 def ingest_text(repo: BaseRepo, text: str, source: str, filename: str = "", test: bool = False,
                 on_created: Callable[[str, invoice_ai.InvoiceResult], None] | None = None) -> IngestOutcome:
-    res = invoice_ai.extract(text)
+    is_po = invoice_ai.is_purchase_invoice_text(text)
+    res = invoice_ai.extract_po(text) if is_po else invoice_ai.extract(text)
     if res.ai and res.ai.quota_exceeded:
         sync_ai_log(repo)
         return IngestOutcome("chờ", None, res)
-    rec = invoice_ai.to_base_record(res, source, filename, test=test)
+    po_id_map = None
+    if is_po and res.ok and res.data.get("po_so"):
+        try:
+            po_id_map = {r.get("Số PO"): r["record_id"] for r in repo.list_records("don_mua_hang", fields=["Số PO"]) if r.get("Số PO")}
+        except Exception:
+            po_id_map = None
+    rec = invoice_ai.to_base_record(res, source, filename, test=test, po_id_map=po_id_map)
     existing = find_invoice(repo, rec["Khóa hóa đơn"])
     if existing:
         sync_ai_log(repo)
         return IngestOutcome("trùng", existing["record_id"], res)
+    if is_po and res.ok:
+        from .inventory import load_base_inventory_state
+        from .three_way_match import explain_discrepancy, match_three_way
+        st = load_base_inventory_state(repo)
+        po_so = (res.data.get("po_so") or "").strip()
+        po_row = next((p for p in st["pos"] if p.get("so_po") == po_so), None)
+        po_items = [it for it in st["po_items"] if it.get("so_po") == po_so]
+        pnks = []
+        for pnk in repo.list_records("phieu_nhap_kho"):
+            p_link = pnk.get("PO") or []
+            p_no = st["po_id_to_no"].get(p_link[0]["id"]) if p_link and isinstance(p_link[0], dict) else None
+            s_link = pnk.get("SKU") or []
+            s_code = st["prod_id_to_sku"].get(s_link[0]["id"]) if s_link and isinstance(s_link[0], dict) else None
+            if p_no == po_so and s_code:
+                pnks.append({"so_po": p_no, "sku": s_code, "so_luong_thuc_nhan": int(pnk.get("Số lượng thực nhận") or 0)})
+        tw = match_three_way(res.data, po_row, po_items, pnks)
+        if tw.status != "Khớp":
+            explain_discrepancy(tw, res.data)
+            rec["Trạng thái duyệt"] = ["Chờ duyệt"]
+            if tw.ai_review:
+                rec["Cần người kiểm tra"] = True
+        else:
+            rec["Trạng thái duyệt"] = ["Không cần duyệt"]
+        rec["Kết quả đối chiếu 3 bên"] = [tw.status]
+        rec["Giải thích lệch 3 bên"] = (tw.ai_explanation or tw.summary_text)[:1500]
     rid = repo.create("hoa_don", [rec])
     rid = rid[0] if rid and rid[0] else (find_invoice(repo, rec["Khóa hóa đơn"]) or {}).get("record_id")
     sync_ai_log(repo)

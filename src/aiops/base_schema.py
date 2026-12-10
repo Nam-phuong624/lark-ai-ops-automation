@@ -35,8 +35,11 @@ def options_of(field: dict, schema: dict) -> list[str]:
 
 def _formula_expr(expr: str, field_names: list[str]) -> str:
     """Chuyển biểu thức logic trong schema (tên trường trần) sang cú pháp Lark: [Tên trường]."""
-    if expr.startswith("IF(Kết quả đúng"):
-        return 'IF([Kết quả đúng]="Đúng",1,0)'
+    m = re.fullmatch(r"IF\(\s*(.+?)\s*=\s*(.+?)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)", expr)
+    if m:
+        fld, val, t_val, f_val = m.groups()
+        val = val.strip().strip('"').strip("'")
+        return f'IF([{fld.strip()}]="{val}",{t_val},{f_val})'
     out = expr
     for name in sorted(field_names, key=len, reverse=True):
         out = re.sub(rf"(?<!\[){re.escape(name)}(?!\])", f"[{name}]", out)

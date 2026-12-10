@@ -48,7 +48,8 @@ def load_base_orders(repo):
                        "trang_thai": _sel(r.get("Trạng thái")), "ngay_hoan_tat": _d(r.get("Ngày hoàn tất")),
                        "ngay_huy": _d(r.get("Ngày hủy")), "ngay_hoan": _d(r.get("Ngày hoàn")),
                        "cach_gan": _sel(r.get("Cách gán chiến dịch")), "ma_chien_dich_gan": camp,
-                       "da_thu_tien": bool(r.get("Đã thu tiền")), "la_du_lieu_thu": bool(r.get("Là dữ liệu thử"))})
+                       "da_thu_tien": bool(r.get("Đã thu tiền")), "la_du_lieu_thu": bool(r.get("Là dữ liệu thử")),
+                       "trang_thai_kho": _sel(r.get("Trạng thái kho"))})
     return orders, campaigns, spend
 
 

@@ -1,0 +1,14 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080004
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-202610-004
+Đơn vị bán: Công ty CP Sắc Đẹp Phương Đông (giả lập)
+Mã số thuế: 9900001004
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP004] Kem dưỡng ẩm lô hội 50g | SL: 39 | Đơn giá: 350.660 đ | Thành tiền: 13.675.740 đ
+  2. [SP012] Mascara dày mi | SL: 31 | Đơn giá: 194.000 đ | Thành tiền: 6.014.000 đ
+  3. [SP020] Xịt dưỡng tóc 150ml | SL: 30 | Đơn giá: 164.000 đ | Thành tiền: 4.920.000 đ
+Cộng tiền hàng (trước thuế): 24.609.740 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 2.460.974 đ
+Tổng cộng tiền thanh toán: 27.070.714 đ

@@ -19,12 +19,20 @@ class BaseRepo:
     def _run(self, *args):
         return larkcli.run("base", *args, "--base-token", self.tok, as_=self.as_)
 
-    def list_records(self, key: str, fields: list[str] | None = None, filter_json: str | None = None) -> list[dict]:
+    def list_records(
+        self,
+        key: str,
+        fields: list[str] | None = None,
+        filter_json: str | None = None,
+        view_id: str | None = None,
+    ) -> list[dict]:
         """Trả [{'record_id':..., <tên trường>: giá trị}] — đọc hết các trang (json, 200 dòng/trang)."""
         out, offset = [], 0
         while True:
             args = ["+record-list", "--table-id", self.tid(key), "--format", "json", "--limit", "200",
                     "--offset", str(offset)]
+            if view_id:
+                args += ["--view-id", view_id]
             for f in fields or []:
                 args += ["--field-id", f]
             if filter_json:

@@ -249,3 +249,201 @@ def submit_record(repo: BaseRepo, record_id: str) -> str | None:
     inst = create_instance(code, owner, rec)
     repo.update("hoa_don", {record_id: {"Mã phiếu duyệt": inst}})
     return inst
+
+
+# =========================================================================
+# Định nghĩa phê duyệt mới cho Phân hệ Mua hàng – Kho (Q-MK-06)
+# Không sửa định nghĩa "Mẫu Xanh – Duyệt chi hóa đơn" cũ.
+# =========================================================================
+MK_APPROVAL_NAME = "Mẫu Xanh – Duyệt mua hàng & chênh lệch"
+MK_WIDGETS = [
+    ("so_po", "input", "Số PO", True),
+    ("ket_qua_3_ben", "input", "Kết quả 3 bên", True),
+    ("giai_thich_ai", "textarea", "Giải thích AI", True),
+    ("doi_tuong", "input", "Nhà cung cấp / Chứng từ", True),
+    ("tong_tien", "number", "Tổng tiền (VND)", True),
+]
+
+
+def mk_definition_body(approver_open_id: str) -> dict:
+    texts = {
+        "@i18n@approval_name": MK_APPROVAL_NAME,
+        "@i18n@approval_desc": "Duyệt Đơn mua hàng >= 20 triệu (BR-MK-03) và Chênh lệch đối chiếu 3 bên (BR-MK-08)",
+        "@i18n@node_approve": "Quản lý duyệt Mua hàng – Kho",
+    }
+    form = []
+    for wid, wtype, label, req in MK_WIDGETS:
+        key = f"@i18n@w_{wid}"
+        texts[key] = label
+        form.append({"id": wid, "type": wtype, "required": req, "name": key})
+    i18n = [{"locale": loc, "is_default": loc == "en-US",
+             "texts": [{"key": k, "value": v} for k, v in texts.items()]} for loc in ("en-US", "zh-CN")]
+    return {
+        "approval_name": "@i18n@approval_name",
+        "description": "@i18n@approval_desc",
+        "viewers": [{"viewer_type": "TENANT"}],
+        "form": {"form_content": json.dumps(form, ensure_ascii=False)},
+        "node_list": [
+            {"id": "START"},
+            {"id": "approve_mk_manager", "name": "@i18n@node_approve", "node_type": "AND",
+             "approver": [{"type": "Personal", "user_id": approver_open_id}],
+             "starter_assignee": "STARTER"},
+            {"id": "END"},
+        ],
+        "settings": {"revert_interval": 0, "revert_option": 0, "reject_option": 0, "quick_approval_option": 1},
+        "config": {"can_update_viewer": False, "can_update_form": False, "can_update_process": False,
+                   "can_update_revert": False},
+        "icon": 0,
+        "i18n_resources": i18n,
+    }
+
+
+def ensure_mk_definition(approver_open_id: str, log=print) -> str:
+    ids = load_ids()
+    info = ids.get("approval_mk") or {}
+    if info.get("approval_code"):
+        d = get_definition(info["approval_code"])
+        if d.get("approval_name") != MK_APPROVAL_NAME:
+            raise ApprovalError(f"approval_mk đã lưu trỏ tới '{d.get('approval_name')}'")
+        return info["approval_code"]
+    d = _ok(request("POST", "/open-apis/approval/v4/approvals", body=mk_definition_body(approver_open_id),
+                    query={"user_id_type": "open_id"}), "Tạo định nghĩa phê duyệt MK")
+    code = d["approval_code"]
+    ids["approval_mk"] = {"approval_code": code, "approval_name": MK_APPROVAL_NAME}
+    save_ids(ids)
+    log(f"  + tạo định nghĩa phê duyệt '{MK_APPROVAL_NAME}' ({code})")
+    sub = request("POST", f"/open-apis/approval/v4/approvals/{code}/subscribe")
+    if sub.get("code") not in (0, 1390007):
+        log(f"  ! đăng ký sự kiện approval_mk lỗi {sub.get('code')}: {sub.get('msg')}")
+    return code
+
+
+def mk_widget_map(approval_code: str) -> dict[str, str]:
+    ids = load_ids()
+    info = ids.setdefault("approval_mk", {})
+    if info.get("approval_code") == approval_code and info.get("widgets"):
+        return info["widgets"]
+    form = json.loads(get_definition(approval_code).get("form") or "[]")
+    wm = {w["custom_id"]: w["id"] for w in form if w.get("custom_id")}
+    missing = [wid for wid, *_ in MK_WIDGETS if wid not in wm]
+    if missing:
+        raise ApprovalError(f"Định nghĩa MK thiếu widget {missing}")
+    info["widgets"] = wm
+    save_ids(ids)
+    return wm
+
+
+def mk_form_values(so_po: str, ket_qua_3_ben: str, giai_thich_ai: str, doi_tuong: str, tong_tien: int,
+                   wmap: dict[str, str] | None = None) -> list[dict]:
+    vals = {
+        "so_po": so_po or "(không có PO)",
+        "ket_qua_3_ben": ket_qua_3_ben or "Chờ duyệt PO",
+        "giai_thich_ai": giai_thich_ai or "Không có",
+        "doi_tuong": doi_tuong or "(trống)",
+        "tong_tien": int(tong_tien or 0),
+    }
+    wmap = wmap or {}
+    return [{"id": wmap.get(wid, wid), "type": wtype, "value": vals[wid]} for wid, wtype, *_ in MK_WIDGETS]
+
+
+def setup_mk(log=print) -> dict:
+    from .chat import ensure_chat_info
+    info = ensure_chat_info(log)
+    code = ensure_mk_definition(info["owner_open_id_app"], log)
+    return {"approval_code": code, "owner_open_id_app": info["owner_open_id_app"]}
+
+
+def create_mk_instance(approval_code: str, initiator_open_id: str, unique_key: str,
+                       so_po: str, ket_qua_3_ben: str, giai_thich_ai: str,
+                       doi_tuong: str, tong_tien: int) -> str:
+    u = instance_uuid(f"MK|{unique_key}")
+    body = {
+        "approval_code": approval_code,
+        "open_id": initiator_open_id,
+        "uuid": u,
+        "form": json.dumps(mk_form_values(so_po, ket_qua_3_ben, giai_thich_ai, doi_tuong, tong_tien,
+                                          mk_widget_map(approval_code)), ensure_ascii=False),
+    }
+    r = request("POST", "/open-apis/approval/v4/instances", body=body)
+    if r.get("code") == 0:
+        return r["data"]["instance_code"]
+    if r.get("code") == 60012:
+        return get_instance(u)["instance_code"]
+    raise ApprovalError(f"Tạo phiếu duyệt MK lỗi {r.get('code')}: {r.get('msg')}")
+
+
+def submit_mk_pending(repo: BaseRepo, log=print) -> dict[str, int]:
+    """Gửi phiếu duyệt cho PO >= 20tr ('Chờ duyệt' chưa có mã phiếu) và Hóa đơn PO lệch 3 bên."""
+    ids = load_ids()
+    code = (ids.get("approval_mk") or {}).get("approval_code")
+    owner = (ids.get("chat") or {}).get("owner_open_id_app")
+    if not code or not owner:
+        info = setup_mk(log)
+        code, owner = info["approval_code"], info["owner_open_id_app"]
+
+    created_po = created_3way = 0
+    pos = repo.list_records("don_mua_hang", fields=["Số PO", "Trạng thái", "Tổng tiền", "Mã phiếu duyệt", "Ghi chú"])
+    for p in pos:
+        if _sel(p.get("Trạng thái")) == "Chờ duyệt" and not p.get("Mã phiếu duyệt"):
+            so_po = p.get("Số PO") or p["record_id"]
+            inst = create_mk_instance(
+                code, owner, f"PO|{so_po}|{p['record_id']}",
+                so_po=so_po, ket_qua_3_ben="PO ≥ 20.000.000 đ (BR-MK-03)",
+                giai_thich_ai=p.get("Ghi chú") or f"Đơn mua hàng {so_po} đạt ngưỡng duyệt 20 triệu.",
+                doi_tuong=so_po, tong_tien=int(p.get("Tổng tiền") or 0),
+            )
+            repo.update("don_mua_hang", {p["record_id"]: {"Mã phiếu duyệt": inst, "Trạng thái duyệt": ["Chờ duyệt"]}})
+            created_po += 1
+            log(f"  + phiếu MK {inst[:8]}… cho PO {so_po}")
+
+    invs = repo.list_records("hoa_don", fields=["Khóa hóa đơn", "Số hóa đơn", "Nhà cung cấp", "Tổng tiền",
+                                                 "Loại hóa đơn", "Kết quả đối chiếu 3 bên",
+                                                 "Giải thích lệch 3 bên", "Trạng thái duyệt", "Mã phiếu duyệt"])
+    for r in invs:
+        if (_sel(r.get("Loại hóa đơn")) == "Mua hàng (PO)"
+                and _sel(r.get("Kết quả đối chiếu 3 bên")) in ("Lệch số lượng", "Lệch giá", "Không có PO")
+                and _sel(r.get("Trạng thái duyệt")) == "Chờ duyệt"
+                and not r.get("Mã phiếu duyệt")):
+            k3 = _sel(r.get("Kết quả đối chiếu 3 bên")) or "Lệch 3 bên"
+            so_hd = r.get("Số hóa đơn") or r.get("Khóa hóa đơn") or r["record_id"]
+            inst = create_mk_instance(
+                code, owner, f"3WAY|{r.get('Khóa hóa đơn')}|{r['record_id']}",
+                so_po=r.get("Số hóa đơn") or so_hd, ket_qua_3_ben=k3,
+                giai_thich_ai=r.get("Giải thích lệch 3 bên") or k3,
+                doi_tuong=f"HĐ {so_hd} — {r.get('Nhà cung cấp') or ''}",
+                tong_tien=int(r.get("Tổng tiền") or 0),
+            )
+            repo.update("hoa_don", {r["record_id"]: {"Mã phiếu duyệt": inst}})
+            created_3way += 1
+            log(f"  + phiếu MK {inst[:8]}… cho lệch 3 bên HĐ {so_hd}")
+    return {"po_submitted": created_po, "three_way_submitted": created_3way}
+
+
+def sync_mk_status(repo: BaseRepo, log=print) -> dict[str, int]:
+    """TR-MK-03: Đồng bộ kết quả duyệt PO & Hóa đơn lệch 3 bên về Base."""
+    updated_po = updated_inv = 0
+    pos = [r for r in repo.list_records("don_mua_hang", fields=["Số PO", "Trạng thái", "Trạng thái duyệt", "Mã phiếu duyệt"])
+           if r.get("Mã phiếu duyệt") and _sel(r.get("Trạng thái")) == "Chờ duyệt"]
+    po_upd = {}
+    for p in pos:
+        st = get_instance(p["Mã phiếu duyệt"]).get("status")
+        mapped = STATUS_MAP.get(st)
+        if mapped == "Đã duyệt":
+            po_upd[p["record_id"]] = {"Trạng thái": ["Đã duyệt"], "Trạng thái duyệt": ["Đã duyệt"]}
+        elif mapped == "Từ chối":
+            po_upd[p["record_id"]] = {"Trạng thái": ["Hủy"], "Trạng thái duyệt": ["Từ chối"]}
+    if po_upd:
+        repo.update("don_mua_hang", po_upd)
+        updated_po = len(po_upd)
+        log(f"  ~ đồng bộ {updated_po} PO từ Approval MK")
+
+    invs = [r for r in repo.list_records("hoa_don", fields=["Số hóa đơn", "Loại hóa đơn", "Trạng thái duyệt", "Mã phiếu duyệt"])
+            if _sel(r.get("Loại hóa đơn")) == "Mua hàng (PO)"
+            and r.get("Mã phiếu duyệt") and _sel(r.get("Trạng thái duyệt")) == "Chờ duyệt"]
+    statuses = {r["Mã phiếu duyệt"]: get_instance(r["Mã phiếu duyệt"]).get("status") for r in invs}
+    inv_upd = status_updates(invs, statuses)
+    if inv_upd:
+        repo.update("hoa_don", inv_upd)
+        updated_inv = len(inv_upd)
+        log(f"  ~ đồng bộ {updated_inv} HĐ lệch 3 bên từ Approval MK")
+    return {"po_updated": updated_po, "inv_updated": updated_inv}

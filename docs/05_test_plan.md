@@ -23,7 +23,7 @@ Mỗi mục gọi API Lark thật hoặc chạy trên dữ liệu thật của d
 | TC-RPT-03 | Phát hiện chênh lệch so với file sàn | 100% ca trong `data/expected/marketplace_diffs.json`, 0 báo sai |
 | TC-RPT-04 | ROAS, CPO để trống khi mẫu số = 0 | 100% |
 | TC-APV-01 | Định nghĩa phê duyệt "Mẫu Xanh – Duyệt chi hóa đơn" tồn tại | Có |
-| TC-APV-02 | Hóa đơn thỏa BR-01 có mã phiếu; hóa đơn không thỏa thì không | 100% |
+| TC-APV-02 | Hóa đơn dịch vụ (`Loại hóa đơn != Mua hàng (PO)`) thỏa BR-01 có mã phiếu; không thỏa thì không | 100% |
 | TC-APV-03 | Ít nhất 1 phiếu Đã duyệt và 1 phiếu Từ chối được phản ánh đúng trên Base | Có |
 | TC-BOT-01..05 | `/trogiup`, `/baocao <ngày>`, `/doisoat` trả lời ≤ 30 giây; `/hoadon`, `/gopy` (có gọi AI qua `claude -p`) ≤ 90 giây; nội dung đúng | 5/5 |
 | TC-BKL-01 | `/gopy` tạo hạng mục nguồn "Góp ý bot" có đủ trường bắt buộc | Có |
@@ -34,6 +34,22 @@ Mỗi mục gọi API Lark thật hoặc chạy trên dữ liệu thật của d
 Thứ tự chạy gợi ý: ENV → BASE → DATA → AI → REC → RPT → APV → BOT → BKL → SCH → E2E → SEC.
 Có thể dùng kết quả đã lưu trong `reports/` cho các mục tốn chi phí (AI), nhưng file kết quả phải mới hơn lần sửa mã gần nhất.
 
+## 1b. Kiểm tra tự động — Phân hệ Mua hàng – Kho (`TC-MK-01..10`)
+*(Bổ sung ngoài 29 mã cũ: tổng cộng 29 cũ + 10 mới = 39 mã kiểm tra tự động trong `scripts/verify_all.py`.)*
+
+| Mã | Kiểm tra | Truy vết | Ngưỡng đạt |
+|---|---|---|---|
+| TC-MK-01 | 5 bảng mới có đủ trường và số dòng `< 2.000` mỗi bảng | US-MK-01..08, Q-MK-04 | Đạt 5/5 bảng |
+| TC-MK-02 | Tồn đầu kỳ (`30/38`) & bất biến tồn kho trên Base khớp `mk_expected.json` | US-MK-04, US-MK-07, BR-MK-01, BR-MK-09 | 30/30 SKU khớp |
+| TC-MK-03 | Đề xuất mua (`7` dưới ROP, `2` SKU đủ PO không gửi thẻ, `5` SKU gửi thẻ) | US-MK-01, BR-MK-02 | 100% khớp |
+| TC-MK-04 | Không xuất âm kho & đơn `MX900002` đánh dấu `Chờ xuất bù` | US-MK-04, BR-MK-06 | 0 SKU âm kho |
+| TC-MK-05 | Khớp tồn 3 nơi: tồn code = tồn view `Tồn kho theo SKU` = `/tonkho SP003` | US-MK-06, BR-MK-01, Q-MK-07 | Khớp tuyệt đối |
+| TC-MK-06 | Đối chiếu 3 bên (`4` Khớp vào công nợ; `5` Lệch/Ko PO ngoài công nợ + có giải thích AI) | US-MK-05, BR-MK-07, BR-MK-08 | 9/9 HĐ trên Base |
+| TC-MK-07 | Định nghĩa Approval `"Mẫu Xanh – Duyệt mua hàng & chênh lệch"` ACTIVE + phiếu PO/Lệch thật | US-MK-02, US-MK-05, BR-MK-03 | ACTIVE + đủ phiếu |
+| TC-MK-08 | Bot trả lời `/tonkho SP003`, `/muahang`, `/nhapkho PO-202611-031` đúng nội dung ≤ 30s | US-MK-06 | 3/3 lệnh |
+| TC-MK-09 | Scheduler đăng ký đủ `SC-MK-01` (08:10) và `TR-MK-01..03` (1 phút) | US-MK-01, US-MK-03, US-MK-04 | 4/4 job |
+| TC-MK-10 | Kịch bản E2E Mua hàng – Kho (`reports/e2e_mua_hang_kho_*.md`) PASS đủ 8 bước | US-MK-01..06 | 8/8 bước PASS |
+
 ## 2. Ca kiểm thử thủ công (nghiệm thu với "bộ phận sử dụng")
 | Mã | Người thực hiện | Bước | Kỳ vọng |
 |---|---|---|---|
@@ -42,6 +58,9 @@ Có thể dùng kết quả đã lưu trong `reports/` cho các mục tốn chi 
 | UAT-03 | Quản lý | Gõ `/baocao` trong nhóm | Thẻ KPI đúng ngày hôm qua |
 | UAT-04 | Kế toán | Gõ `/doisoat` | Thấy các giao dịch lệch cài sẵn |
 | UAT-05 | Nhân viên | Gõ `/gopy Mỗi sáng em copy số đơn từ 3 sàn sang Excel mất 20 phút` | Có hạng mục mới với ước tính hợp lý |
+| UAT-MK-01 | Quản lý duyệt | Duyệt `PO-202612-036` và từ chối lệch 3 bên HĐ `0080005` trên Approval | `TR-MK-03` đồng bộ Base trong ≤ 1 phút |
+| UAT-MK-02 | Thủ kho | Gõ `/nhapkho PO-202611-031`, tạo phiếu nhập trên Base | Thẻ kho tăng đúng SL thực nhận, PO chuyển trạng thái |
+| UAT-MK-03 | Mua hàng | Gõ `/muahang` và `/tonkho SP003` | Thấy SL gợi ý đặt & danh sách `"đã có PO đang về"` |
 
 ## 3. Kịch bản E2E (`scripts/e2e_demo.py`)
 1. Tạo 1 đơn Website mới (Mới) → chuyển Hoàn tất → KPI ngày tăng đúng doanh thu đơn.

@@ -1,0 +1,14 @@
+HÓA ĐƠN GIÁ TRỊ GIA TĂNG (MUA HÀNG)
+Ký hiệu: 1C26MK   Số hóa đơn: 0080009
+Ngày lập: 02/12/2026
+Tham chiếu Đơn mua hàng (PO): PO-999999-999
+Đơn vị bán: Công ty TNHH Hóa mỹ phẩm Á Châu (giả lập)
+Mã số thuế: 9900001007
+Đơn vị mua: Công ty TNHH Mẫu Xanh (giả lập) — MST: 9900000000
+Chi tiết hàng hóa:
+  1. [SP007] Tẩy tế bào chết cà phê 120g | SL: 31 | Đơn giá: 479.000 đ | Thành tiền: 14.849.000 đ
+  2. [SP015] Chì kẻ mày | SL: 15 | Đơn giá: 151.000 đ | Thành tiền: 2.265.000 đ
+  3. [SP023] Sữa tắm cà phê 500ml | SL: 33 | Đơn giá: 144.000 đ | Thành tiền: 4.752.000 đ
+Cộng tiền hàng (trước thuế): 21.866.000 đ
+Thuế suất GTGT: 10%   Tiền thuế GTGT: 2.186.600 đ
+Tổng cộng tiền thanh toán: 24.052.600 đ
