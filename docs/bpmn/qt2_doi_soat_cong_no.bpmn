@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_qt2" targetNamespace="http://mauxanh.aiops/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Hệ thống Đối soát &amp; Công nợ — Mẫu Xanh" processRef="Process_qt2" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_qt2" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="lane_base" name="Lark Base (Kho dữ liệu)">
+
+      </bpmn:lane>
+      <bpmn:lane id="lane_rec" name="Engine Đối soát &amp; Lịch (Python)">
+        <bpmn:flowNodeRef>r_tr03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_sc02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_gw_type</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_thu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_chi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_gw_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_matched</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_unmatched</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_ap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>r_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_acc" name="Kế toán (Bot Lark /doisoat)">
+        <bpmn:flowNodeRef>k_cmd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>k_recv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>k_fix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>k_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:dataStoreReference id="ds_tx" name="giao_dich_ngan_hang" />
+    <bpmn:dataStoreReference id="ds_ord_inv" name="don_hang &amp; hoa_don" />
+    <bpmn:dataStoreReference id="ds_ap" name="cong_no_phai_tra" />
+    <bpmn:startEvent id="r_tr03" name="TR-03: Quét 1 phút giao dịch mới">
+      <bpmn:timerEventDefinition id="r_tr03_timer" />
+    </bpmn:startEvent>
+    <bpmn:startEvent id="r_sc02" name="SC-02: 08:05 hằng ngày (công nợ)">
+      <bpmn:timerEventDefinition id="r_sc02_timer" />
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="r_gw_type" name="Thu hay Chi?" />
+    <bpmn:serviceTask id="r_thu" name="Ghép Thu: Đối soát sàn hoặc mã đơn MX (BR-04)" />
+    <bpmn:serviceTask id="r_chi" name="Ghép Chi: MST/NCC + Số HĐ với HĐ đã duyệt" />
+    <bpmn:exclusiveGateway id="r_gw_ok" name="BR-02: Khớp chắc chắn?" />
+    <bpmn:serviceTask id="r_matched" name="Ghi &quot;Khớp&quot; &amp; liên kết đơn / hóa đơn" />
+    <bpmn:serviceTask id="r_unmatched" name="Ghi &quot;Lệch&quot; / &quot;Không tìm thấy&quot; / &quot;Cần KT&quot;" />
+    <bpmn:serviceTask id="r_ap" name="Cập nhật công nợ &amp; số ngày quá hạn" />
+    <bpmn:endEvent id="r_end" name="Hoàn tất đối soát &amp; công nợ" />
+    <bpmn:startEvent id="k_cmd" name="TR-02: Gõ /doisoat">
+      <bpmn:messageEventDefinition id="k_cmd_msg" />
+    </bpmn:startEvent>
+    <bpmn:receiveTask id="k_recv" name="Nhận thẻ Lệch / Công nợ quá hạn" />
+    <bpmn:userTask id="k_fix" name="Đối chiếu chứng từ &amp; xử lý ngoại lệ" />
+    <bpmn:endEvent id="k_end" name="Đóng ngoại lệ" />
+    <bpmn:sequenceFlow id="flow_0" name="" sourceRef="r_tr03" targetRef="r_gw_type" />
+    <bpmn:sequenceFlow id="flow_1" name="Thu" sourceRef="r_gw_type" targetRef="r_thu" />
+    <bpmn:sequenceFlow id="flow_2" name="Chi" sourceRef="r_gw_type" targetRef="r_chi" />
+    <bpmn:sequenceFlow id="flow_3" name="" sourceRef="r_thu" targetRef="r_gw_ok" />
+    <bpmn:sequenceFlow id="flow_4" name="" sourceRef="r_chi" targetRef="r_gw_ok" />
+    <bpmn:sequenceFlow id="flow_5" name="Có" sourceRef="r_gw_ok" targetRef="r_matched" />
+    <bpmn:sequenceFlow id="flow_6" name="Không" sourceRef="r_gw_ok" targetRef="r_unmatched" />
+    <bpmn:sequenceFlow id="flow_7" name="" sourceRef="r_matched" targetRef="r_ap" />
+    <bpmn:sequenceFlow id="flow_8" name="" sourceRef="r_sc02" targetRef="r_ap" />
+    <bpmn:sequenceFlow id="flow_9" name="" sourceRef="r_ap" targetRef="r_end" />
+    <bpmn:sequenceFlow id="flow_10" name="Dữ liệu Lệch" sourceRef="r_unmatched" targetRef="k_recv" />
+    <bpmn:sequenceFlow id="flow_11" name="" sourceRef="k_cmd" targetRef="k_recv" />
+    <bpmn:sequenceFlow id="flow_12" name="" sourceRef="k_recv" targetRef="k_fix" />
+    <bpmn:sequenceFlow id="flow_13" name="" sourceRef="k_fix" targetRef="k_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_shape" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="10" y="40" width="1540" height="580" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_base_di" bpmnElement="lane_base" isHorizontal="true"><dc:Bounds x="40" y="40" width="1510" height="135" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_rec_di" bpmnElement="lane_rec" isHorizontal="true"><dc:Bounds x="40" y="175" width="1510" height="300" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_acc_di" bpmnElement="lane_acc" isHorizontal="true"><dc:Bounds x="40" y="475" width="1510" height="145" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ds_tx_di" bpmnElement="ds_tx"><dc:Bounds x="70" y="76" width="120" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ds_ord_inv_di" bpmnElement="ds_ord_inv"><dc:Bounds x="460" y="76" width="120" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ds_ap_di" bpmnElement="ds_ap"><dc:Bounds x="1150" y="76" width="120" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_tr03_di" bpmnElement="r_tr03"><dc:Bounds x="110" y="250" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_sc02_di" bpmnElement="r_sc02"><dc:Bounds x="110" y="390" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_gw_type_di" bpmnElement="r_gw_type"><dc:Bounds x="286" y="246" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_thu_di" bpmnElement="r_thu"><dc:Bounds x="442" y="191" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_chi_di" bpmnElement="r_chi"><dc:Bounds x="442" y="301" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_gw_ok_di" bpmnElement="r_gw_ok"><dc:Bounds x="721" y="246" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_matched_di" bpmnElement="r_matched"><dc:Bounds x="882" y="191" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_unmatched_di" bpmnElement="r_unmatched"><dc:Bounds x="882" y="301" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_ap_di" bpmnElement="r_ap"><dc:Bounds x="1132" y="311" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r_end_di" bpmnElement="r_end"><dc:Bounds x="1410" y="325" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k_cmd_di" bpmnElement="k_cmd"><dc:Bounds x="725" y="525" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k_recv_di" bpmnElement="k_recv"><dc:Bounds x="882" y="511" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k_fix_di" bpmnElement="k_fix"><dc:Bounds x="1132" y="511" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k_end_di" bpmnElement="k_end"><dc:Bounds x="1410" y="525" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_0_di" bpmnElement="flow_0">
+        <di:waypoint x="150" y="270" />
+        <di:waypoint x="286" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_1_di" bpmnElement="flow_1">
+        <di:waypoint x="334" y="270" />
+        <di:waypoint x="378" y="270" />
+        <di:waypoint x="378" y="225" />
+        <di:waypoint x="442" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_2_di" bpmnElement="flow_2">
+        <di:waypoint x="334" y="270" />
+        <di:waypoint x="378" y="270" />
+        <di:waypoint x="378" y="335" />
+        <di:waypoint x="442" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_3_di" bpmnElement="flow_3">
+        <di:waypoint x="598" y="225" />
+        <di:waypoint x="680" y="225" />
+        <di:waypoint x="680" y="270" />
+        <di:waypoint x="721" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_4_di" bpmnElement="flow_4">
+        <di:waypoint x="598" y="335" />
+        <di:waypoint x="680" y="335" />
+        <di:waypoint x="680" y="270" />
+        <di:waypoint x="721" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_5_di" bpmnElement="flow_5">
+        <di:waypoint x="769" y="270" />
+        <di:waypoint x="820" y="270" />
+        <di:waypoint x="820" y="225" />
+        <di:waypoint x="882" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_6_di" bpmnElement="flow_6">
+        <di:waypoint x="769" y="270" />
+        <di:waypoint x="820" y="270" />
+        <di:waypoint x="820" y="335" />
+        <di:waypoint x="882" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_7_di" bpmnElement="flow_7">
+        <di:waypoint x="1038" y="225" />
+        <di:waypoint x="1085" y="225" />
+        <di:waypoint x="1085" y="345" />
+        <di:waypoint x="1132" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_8_di" bpmnElement="flow_8">
+        <di:waypoint x="150" y="410" />
+        <di:waypoint x="1210" y="410" />
+        <di:waypoint x="1210" y="379" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_9_di" bpmnElement="flow_9">
+        <di:waypoint x="1288" y="345" />
+        <di:waypoint x="1410" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_10_di" bpmnElement="flow_10">
+        <di:waypoint x="960" y="369" />
+        <di:waypoint x="960" y="511" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_11_di" bpmnElement="flow_11">
+        <di:waypoint x="765" y="545" />
+        <di:waypoint x="882" y="545" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_12_di" bpmnElement="flow_12">
+        <di:waypoint x="1038" y="545" />
+        <di:waypoint x="1132" y="545" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_13_di" bpmnElement="flow_13">
+        <di:waypoint x="1288" y="545" />
+        <di:waypoint x="1410" y="545" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

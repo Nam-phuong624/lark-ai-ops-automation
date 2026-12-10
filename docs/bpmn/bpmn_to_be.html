@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPMN 2.0 — Quy trình To-Be | Mẫu Xanh AI Ops</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-2: #0284c7;
+      --chart-3: #0d9488;
+      --chart-5: #7c3aed;
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --card-border: #334155;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-2: #38bdf8;
+      --chart-3: #2dd4bf;
+      --chart-5: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+    }
+    .bpmn-node { cursor: pointer; transition: filter 0.15s ease; }
+    .bpmn-node:hover { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18)); }
+    .bpmn-node.selected .node-outline { stroke: var(--primary) !important; stroke-width: 2.5px !important; }
+    .canvas-grab { cursor: grab; }
+    .canvas-grab:active { cursor: grabbing; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="flex flex-col min-h-screen w-full">
+    <!-- Top Header -->
+    <header class="border-b border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">BPMN 2.0</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Quy trình To-Be — Mẫu Xanh AI Ops</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Chuẩn ký hiệu Pool / Swimlane · Nhấn vào từng bước để xem quy tắc nghiệp vụ (BR), Trigger và mã nguồn
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-theme" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] transition">
+          Giao diện: Sáng
+        </button>
+        <button id="btn-legend" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] transition">
+          Chú giải BPMN
+        </button>
+        <button id="btn-export-svg" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] transition">
+          Tải .SVG
+        </button>
+        <button id="btn-export-bpmn" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          Tải .BPMN (XML)
+        </button>
+      </div>
+    </header>
+
+    <!-- Process Tabs -->
+    <nav class="border-b border-[var(--border)] bg-[var(--card)] px-4 py-2 flex items-center gap-2 overflow-x-auto whitespace-nowrap" id="tabs-bar">
+    </nav>
+
+    <!-- Collapsible Legend -->
+    <div id="legend-bar" class="hidden border-b border-[var(--border)] bg-[var(--content)] px-4 py-2.5 text-xs">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-4 h-4 rounded-full border-2 border-[var(--success)]"></span>
+          <span>Start Event (Trigger / Tin nhắn / Lịch)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-4 h-4 rounded-full border-[3px] border-[var(--error)]"></span>
+          <span>End Event</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-5 h-3.5 rounded border border-[var(--primary)] bg-[var(--card)]"></span>
+          <span>Service / AI / Send Task</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-5 h-3.5 rounded border border-[var(--warning)] bg-[var(--card)]"></span>
+          <span>User Task (Con người)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-3.5 h-3.5 rotate-45 border border-[var(--warning)] bg-[var(--card)]"></span>
+          <span>Exclusive Gateway (XOR)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-6 border-t-2 border-[var(--foreground)]"></span>
+          <span>Sequence Flow</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-6 border-t-2 border-dashed border-[var(--primary)]"></span>
+          <span>Message Flow</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-6 border-t-2 border-dotted border-[var(--muted-foreground)]"></span>
+          <span>Data Association</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace: Diagram Canvas + Node Inspector -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+      <div class="flex-1 flex flex-col min-w-0 relative bg-[var(--content)]">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-[var(--border)] bg-[var(--background)] text-xs">
+          <div id="proc-meta" class="text-[var(--muted-foreground)] flex flex-wrap items-center gap-2 min-w-0"></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="zoom-out" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--card-border)]" title="Thu nhỏ">−</button>
+            <span id="zoom-readout" class="font-mono w-12 text-center">100%</span>
+            <button id="zoom-in" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--card-border)]" title="Phóng to">+</button>
+            <button id="zoom-fit" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--card-border)]" title="Vừa khung hình">Vừa khung</button>
+          </div>
+        </div>
+
+        <!-- SVG Viewport -->
+        <div id="svg-viewport" class="flex-1 overflow-auto relative canvas-grab p-3" style="min-height: 480px;">
+          <svg id="bpmn-svg" xmlns="http://www.w3.org/2000/svg" class="block select-none"></svg>
+        </div>
+      </div>
+
+      <!-- Inspector Panel -->
+      <aside class="w-full lg:w-80 xl:w-96 border-t lg:border-t-0 lg:border-l border-[var(--border)] bg-[var(--card)] p-4 flex flex-col gap-3 shrink-0">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+          <h2 class="text-sm font-semibold">Chi tiết phần tử BPMN</h2>
+          <span id="insp-badge" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">Chưa chọn</span>
+        </div>
+        <div id="inspector-body" class="text-xs space-y-3 leading-relaxed">
+          <p class="text-[var(--muted-foreground)]">
+            Nhấn vào một <strong>Event</strong>, <strong>Task</strong>, <strong>Gateway</strong> hoặc <strong>Data Store</strong> trên sơ đồ để xem chi tiết nghiệp vụ, quy tắc kiểm tra, trigger và file code tương ứng.
+          </p>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Tổng quan quy trình đang xem</div>
+            <div id="proc-summary" class="text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const PROCESSES = [
+      {
+        id: "qt1",
+        short: "QT1: Hóa đơn & Duyệt chi",
+        title: "QT1 — Tiếp nhận, Trích xuất AI & Phê duyệt Hóa đơn Đầu vào",
+        pool: "Hệ thống Tự động hóa Hóa đơn — Mẫu Xanh",
+        refs: "US-01, US-02, US-03, US-04, US-05 · TR-01, TR-02, TR-05 · BR-01, BR-06",
+        summary: "Tự động hóa từ lúc nhận hóa đơn (qua thư mục inbox mô phỏng email mỗi 5 phút hoặc lệnh /hoadon) đến trích xuất JSON bằng AI, kiểm tra quy tắc nghiệp vụ, tạo phiếu Lark Approval theo ngưỡng BR-01 và đồng bộ kết quả về Lark Base.",
+        width: 1960,
+        height: 750,
+        lanes: [
+          { id: "lane_user", name: "Nhân viên / Kế toán", y: 40, h: 155, role: "Con người" },
+          { id: "lane_bot", name: "Bot & Scheduler (Python)", y: 195, h: 215, role: "Hệ thống" },
+          { id: "lane_ai", name: "AI (Claude Haiku)", y: 410, h: 185, role: "AI Engine" },
+          { id: "lane_apv", name: "Giám đốc / KTT (Lark Approval)", y: 595, h: 135, role: "Người duyệt" }
+        ],
+        nodes: [
+          {
+            id: "n_send", type: "startEvent", eventKind: "message", lane: "lane_user",
+            x: 110, y: 115, title: "Gửi /hoadon\n(+ văn bản/file)",
+            meta: { bpmnType: "Message Start Event", actor: "Nhân viên / Kế toán", trigger: "TR-02 (tức thời qua WebSocket long connection)", rules: "US-02: Người dùng gửi /hoadon kèm nội dung hoặc file .txt trên nhóm Lark.", code: "src/aiops/bot_commands.py (cmd_invoice)" }
+          },
+          {
+            id: "n_review", type: "userTask", lane: "lane_user",
+            x: 980, y: 115, title: "Kiểm tra bản ghi\n\"Cần kiểm tra\"",
+            meta: { bpmnType: "User Task", actor: "Kế toán", trigger: "Khi Cần kiểm tra = True (AI lỗi, thiếu MST, lệch số học, tin cậy < 0,80 hoặc nghi injection)", rules: "US-01, US-03: Kế toán đối chiếu PDF/XML gốc và chỉnh sửa trường sai trên bảng hoa_don.", tables: "hoa_don", code: "src/aiops/invoice_ai.py (rule_checks)" }
+          },
+          {
+            id: "n_end_rev", type: "endEvent", lane: "lane_user",
+            x: 1165, y: 115, title: "Hoàn tất rà soát\nthủ công",
+            meta: { bpmnType: "End Event", actor: "Kế toán", rules: "Dữ liệu hóa đơn đã được xác thực trên Lark Base." }
+          },
+          {
+            id: "b_timer", type: "startEvent", eventKind: "timer", lane: "lane_bot",
+            x: 110, y: 310, title: "TR-01: Quét inbox\n(5 phút/lần)",
+            meta: { bpmnType: "Timer Start Event", actor: "APScheduler (job_inbox)", trigger: "TR-01 — Interval 5 phút quét data/inbox/*.txt", rules: "US-01: Mô phỏng nhận email hóa đơn đầu vào.", code: "src/aiops/scheduler.py, src/aiops/inbox.py" }
+          },
+          {
+            id: "b_ack", type: "sendTask", lane: "lane_bot",
+            x: 255, y: 245, title: "Trả lời ngay:\n\"Đang đọc hóa đơn…\"",
+            meta: { bpmnType: "Send Task", actor: "Bot Lark", rules: "US-02: Phản hồi ngay để người dùng biết bot đã nhận lệnh (≤ 90s trả thẻ kết quả).", code: "src/aiops/bot.py, src/aiops/bot_commands.py" }
+          },
+          {
+            id: "b_merge", type: "exclusiveGateway", lane: "lane_bot",
+            x: 385, y: 310, title: "Hợp luồng",
+            meta: { bpmnType: "Exclusive Gateway (Merge)", actor: "Bot / Scheduler", rules: "Gộp 2 nguồn đầu vào (Email inbox & Bot /hoadon) vào cùng pipeline ingest_text()." }
+          },
+          {
+            id: "b_redact", type: "serviceTask", lane: "lane_bot",
+            x: 525, y: 310, title: "Đọc nội dung &\nche SĐT, email",
+            meta: { bpmnType: "Service Task", actor: "Pipeline xử lý hóa đơn", rules: "BR-06: Không gửi dữ liệu cá nhân (SĐT, email) cho AI — hàm redact() thay bằng [đã ẩn] / [email].", code: "src/aiops/invoice_ai.py (redact)" }
+          },
+          {
+            id: "b_dedup", type: "exclusiveGateway", lane: "lane_bot",
+            x: 825, y: 310, title: "Trùng khóa HĐ?", labelPos: "topLeft",
+            meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Pipeline xử lý hóa đơn", rules: "US-01: Khóa chống trùng = MST người bán | Ký hiệu | Số HĐ. Nếu đã tồn tại trong hoa_don thì không ghi trùng.", tables: "hoa_don", code: "src/aiops/inbox.py (find_invoice)" }
+          },
+          {
+            id: "b_end_dup", type: "endEvent", lane: "lane_bot",
+            x: 825, y: 228, title: "Bỏ qua trùng\n(chuyển processed/)",
+            meta: { bpmnType: "End Event", actor: "Pipeline xử lý hóa đơn", rules: "File vẫn được chuyển sang data/inbox/processed/ để không quét lại." }
+          },
+          {
+            id: "b_save", type: "serviceTask", lane: "lane_bot",
+            x: 980, y: 310, title: "Ghi Base hoa_don\n& nhat_ky_ai",
+            meta: { bpmnType: "Service Task", actor: "BaseRepo + AI Log", rules: "US-01, US-04: Lưu đầy đủ 12+ trường hóa đơn vào hoa_don và 1 dòng vào nhat_ky_ai (latency, cost, cache, status).", tables: "hoa_don, nhat_ky_ai", code: "src/aiops/inbox.py, src/aiops/ai_log.py" }
+          },
+          {
+            id: "b_br01", type: "exclusiveGateway", lane: "lane_bot",
+            x: 1165, y: 310, title: "BR-01: ≥5tr /\ntin cậy<0,8 / thiếu MST?",
+            meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Luồng phân loại duyệt chi", rules: "BR-01: Tổng tiền ≥ 5.000.000 đ HOẶC Độ tin cậy AI < 0,80 HOẶC Thiếu MST người bán → bắt buộc qua Lark Approval.", code: "src/aiops/invoice_ai.py (approval_check)" }
+          },
+          {
+            id: "b_no_apv", type: "serviceTask", lane: "lane_bot",
+            x: 1345, y: 245, title: "Đánh dấu\n\"Không cần duyệt\"",
+            meta: { bpmnType: "Service Task", actor: "Hệ thống", rules: "US-05, BR-01: Hóa đơn dưới ngưỡng & tin cậy cao → trạng thái duyệt = 'Không cần duyệt'.", tables: "hoa_don" }
+          },
+          {
+            id: "b_mk_apv", type: "serviceTask", lane: "lane_bot",
+            x: 1345, y: 365, title: "Tạo phiếu\nLark Approval",
+            meta: { bpmnType: "Service Task", actor: "Approval Client", rules: "US-05: Tạo phiếu 'Mẫu Xanh – Duyệt chi hóa đơn' (UUID chống tạo trùng theo khóa HĐ + record_id), trạng thái 'Chờ duyệt'.", tables: "hoa_don (ma_phe_duyet, trang_thai_duyet)", code: "src/aiops/approval.py (submit_record)" }
+          },
+          {
+            id: "b_sync", type: "serviceTask", lane: "lane_bot",
+            x: 1555, y: 365, title: "TR-05: Cập nhật\nĐã duyệt / Từ chối",
+            meta: { bpmnType: "Service Task", actor: "Bot / Scheduler", trigger: "TR-05: Sự kiện webhook approval_instance hoặc quét 1 phút/lần", rules: "US-05: Cập nhật trạng thái về hoa_don trong ≤ 1 phút và kích hoạt lại đối soát công nợ (job_bank).", tables: "hoa_don", code: "src/aiops/approval.py (sync_status)" }
+          },
+          {
+            id: "b_merge_out", type: "exclusiveGateway", lane: "lane_bot",
+            x: 1690, y: 310, title: "Hợp kết quả",
+            meta: { bpmnType: "Exclusive Gateway (Merge)", actor: "Hệ thống", rules: "Hợp 2 nhánh (Không cần duyệt & Đã xử lý Approval)." }
+          },
+          {
+            id: "b_reply_card", type: "sendTask", lane: "lane_bot",
+            x: 1810, y: 310, title: "Gửi thẻ kết quả\n(/hoadon) & dọn file",
+            meta: { bpmnType: "Send Task", actor: "Bot Lark / Inbox Scanner", rules: "US-01, US-02: Chuyển file sang processed/ (nếu từ inbox) hoặc gửi thẻ kết quả + trạng thái duyệt (nếu từ /hoadon).", code: "src/aiops/bot_commands.py" }
+          },
+          {
+            id: "b_end_ok", type: "endEvent", lane: "lane_bot",
+            x: 1925, y: 310, title: "Xong",
+            meta: { bpmnType: "End Event", actor: "Hệ thống", rules: "Hóa đơn đã lưu chuẩn trên Base và sẵn sàng cho đối soát công nợ." }
+          },
+          {
+            id: "a_extract", type: "aiTask", lane: "lane_ai",
+            x: 525, y: 495, title: "AI trích xuất JSON\n+ phân loại + tin cậy",
+            meta: { bpmnType: "AI / Service Task", actor: "Claude Code CLI (claude -p, model Haiku)", rules: "US-01, US-03: Dùng prompt prompts/invoice_extract_classify.md, JSON schema nghiêm ngặt, cache theo hash ở .ai_cache/, retry tối đa 2 lần nếu lỗi.", code: "src/aiops/claude_runner.py, src/aiops/invoice_ai.py" }
+          },
+          {
+            id: "a_quota_gw", type: "exclusiveGateway", lane: "lane_ai",
+            x: 685, y: 495, title: "Còn hạn mức\nClaude Pro?", labelPos: "top",
+            meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Claude Runner", rules: "Nếu chạm giới hạn Pro 5h/tuần → không lặp vô hạn, giữ file lại ở data/inbox/ để quét tiếp ở chu kỳ sau.", code: "src/aiops/inbox.py" }
+          },
+          {
+            id: "a_end_wait", type: "endEvent", lane: "lane_ai",
+            x: 685, y: 568, title: "Giữ file inbox/\nchờ chạy lại",
+            meta: { bpmnType: "End Event", actor: "Hệ thống", rules: "Ghi lỗi hạn mức vào nhat_ky_ai và dừng vòng quét hiện tại." }
+          },
+          {
+            id: "a_rules", type: "serviceTask", lane: "lane_ai",
+            x: 825, y: 495, title: "Kiểm tra quy tắc\n(MST, số học, lỗi)",
+            meta: { bpmnType: "Service Task", actor: "Rule Engine", rules: "Kiểm tra: định dạng MST (10 hoặc 13 số), trước thuế + thuế = tổng tiền (±1đ), thiếu số/ký hiệu, ký tự lỗi, prompt injection, độ tin cậy < 0,80.", code: "src/aiops/invoice_ai.py (rule_checks)" }
+          },
+          {
+            id: "g_approve", type: "userTask", lane: "lane_apv",
+            x: 1450, y: 660, title: "Xem phiếu & bấm\nDuyệt / Từ chối",
+            meta: { bpmnType: "User Task", actor: "Giám đốc / Kế toán trưởng", rules: "US-05: Nhận thông báo Lark Approval trên điện thoại/desktop, xem đủ Số HĐ, NCC, Tổng tiền, Danh mục, Lý do cần duyệt.", tables: "Lark Approval Instance" }
+          }
+        ],
+        edges: [
+          { from: "n_send", to: "b_ack", kind: "message", waypoints: [[130, 115], [255, 115], [255, 211]], label: "" },
+          { from: "b_ack", to: "b_merge", kind: "sequence", waypoints: [[333, 245], [385, 245], [385, 286]], label: "" },
+          { from: "b_timer", to: "b_merge", kind: "sequence", label: "" },
+          { from: "b_merge", to: "b_redact", kind: "sequence", label: "" },
+          { from: "b_redact", to: "a_extract", kind: "sequence", label: "" },
+          { from: "a_extract", to: "a_quota_gw", kind: "sequence", label: "" },
+          { from: "a_quota_gw", to: "a_end_wait", kind: "sequence", label: "Hết", lx: 708, ly: 534 },
+          { from: "a_quota_gw", to: "a_rules", kind: "sequence", label: "Còn", lx: 728, ly: 482 },
+          { from: "a_rules", to: "b_dedup", kind: "sequence", label: "" },
+          { from: "b_dedup", to: "b_end_dup", kind: "sequence", label: "Trùng", lx: 858, ly: 270 },
+          { from: "b_dedup", to: "b_save", kind: "sequence", label: "Mới", lx: 878, ly: 297 },
+          { from: "b_save", to: "n_review", kind: "sequence", label: "Cần kiểm tra", lx: 980, ly: 210 },
+          { from: "n_review", to: "n_end_rev", kind: "sequence", label: "" },
+          { from: "b_save", to: "b_br01", kind: "sequence", label: "" },
+          { from: "b_br01", to: "b_no_apv", kind: "sequence", waypoints: [[1189, 310], [1222, 310], [1222, 245], [1267, 245]], label: "Không", lx: 1222, ly: 232 },
+          { from: "b_br01", to: "b_mk_apv", kind: "sequence", waypoints: [[1189, 310], [1222, 310], [1222, 365], [1267, 365]], label: "Có", lx: 1222, ly: 382 },
+          { from: "b_mk_apv", to: "g_approve", kind: "message", waypoints: [[1345, 399], [1345, 660], [1372, 660]], label: "Phiếu duyệt", lx: 1300, ly: 515 },
+          { from: "g_approve", to: "b_sync", kind: "message", waypoints: [[1528, 660], [1555, 660], [1555, 399]], label: "Kết quả duyệt", lx: 1595, ly: 515 },
+          { from: "b_no_apv", to: "b_merge_out", kind: "sequence", waypoints: [[1423, 245], [1690, 245], [1690, 286]], label: "" },
+          { from: "b_sync", to: "b_merge_out", kind: "sequence", waypoints: [[1633, 365], [1690, 365], [1690, 334]], label: "" },
+          { from: "b_merge_out", to: "b_reply_card", kind: "sequence", label: "" },
+          { from: "b_reply_card", to: "b_end_ok", kind: "sequence", label: "" }
+        ]
+      },
+      {
+        id: "qt2",
+        short: "QT2: Đối soát & Công nợ",
+        title: "QT2 — Đối soát Ngân hàng & Quản lý Công nợ phải trả",
+        pool: "Hệ thống Đối soát & Công nợ — Mẫu Xanh",
+        refs: "US-06, US-07 · TR-02 (/doisoat), TR-03, SC-02 · BR-02, BR-04",
+        summary: "Mỗi 1 phút kiểm tra giao dịch ngân hàng mới chưa đối soát: tiền Thu ghép theo đối soát sàn hoặc mã đơn MX (hỗ trợ gộp nhiều đơn BR-04); tiền Chi ghép hóa đơn đã duyệt (hỗ trợ trả nhiều lần). Lúc 08:05 hằng ngày cập nhật công nợ phải trả & ngày quá hạn; các ca lệch/chưa khớp gửi qua lệnh /doisoat.",
+        width: 1560,
+        height: 640,
+        lanes: [
+          { id: "lane_base", name: "Lark Base (Kho dữ liệu)", y: 40, h: 135, role: "Dữ liệu" },
+          { id: "lane_rec", name: "Engine Đối soát & Lịch (Python)", y: 175, h: 300, role: "Hệ thống" },
+          { id: "lane_acc", name: "Kế toán (Bot Lark /doisoat)", y: 475, h: 145, role: "Con người" }
+        ],
+        nodes: [
+          { id: "ds_tx", type: "dataStore", lane: "lane_base", x: 130, y: 105, title: "giao_dich_ngan_hang", meta: { bpmnType: "Data Store", tables: "giao_dich_ngan_hang", rules: "Lưu giao dịch Thu / Chi từ sao kê ngân hàng và trạng thái đối soát." } },
+          { id: "ds_ord_inv", type: "dataStore", lane: "lane_base", x: 520, y: 105, title: "don_hang & hoa_don", meta: { bpmnType: "Data Store", tables: "don_hang, hoa_don", rules: "Nguồn đối chiếu: đơn hàng Website/Sàn và hóa đơn đã duyệt / không cần duyệt." } },
+          { id: "ds_ap", type: "dataStore", lane: "lane_base", x: 1210, y: 105, title: "cong_no_phai_tra", meta: { bpmnType: "Data Store", tables: "cong_no_phai_tra", rules: "US-07: Theo dõi số tiền còn nợ, hạn thanh toán (30 ngày), số ngày quá hạn." } },
+          { id: "r_tr03", type: "startEvent", eventKind: "timer", lane: "lane_rec", x: 130, y: 270, title: "TR-03: Quét 1 phút\ngiao dịch mới", meta: { bpmnType: "Timer Start Event", actor: "APScheduler (job_bank)", trigger: "TR-03 (1 phút/lần) — lọc bản ghi 'Chưa đối soát'", code: "src/aiops/scheduler.py (job_bank)" } },
+          { id: "r_sc02", type: "startEvent", eventKind: "timer", lane: "lane_rec", x: 130, y: 410, title: "SC-02: 08:05 hằng ngày\n(công nợ)", meta: { bpmnType: "Timer Start Event", actor: "APScheduler (job_payables)", trigger: "SC-02 (08:05 hằng ngày)", rules: "US-07: Cập nhật trạng thái thanh toán & tính số ngày quá hạn cho mọi hóa đơn đã duyệt.", code: "src/aiops/scheduler.py, src/aiops/reconcile.py" } },
+          { id: "r_gw_type", type: "exclusiveGateway", lane: "lane_rec", x: 310, y: 270, title: "Thu hay Chi?", meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Reconcile Engine", rules: "Phân nhánh theo loại giao dịch Thu (tiền vào) hoặc Chi (tiền ra)." } },
+          { id: "r_thu", type: "serviceTask", lane: "lane_rec", x: 520, y: 225, title: "Ghép Thu: Đối soát sàn\nhoặc mã đơn MX (BR-04)", meta: { bpmnType: "Service Task", actor: "match_thu()", rules: "US-06, BR-04: Chuẩn hóa nội dung CK, tách nhiều mã đơn MXxxxxxx (chịu khoảng trắng/thiếu tiền tố) hoặc kỳ đối soát sàn; tổng tiền phải khớp chính xác.", code: "src/aiops/reconcile.py (match_thu)" } },
+          { id: "r_chi", type: "serviceTask", lane: "lane_rec", x: 520, y: 335, title: "Ghép Chi: MST/NCC\n+ Số HĐ với HĐ đã duyệt", meta: { bpmnType: "Service Task", actor: "match_chi_all()", rules: "US-07: Chỉ tự khớp với hóa đơn 'Đã duyệt' hoặc 'Không cần duyệt'; hỗ trợ trả đủ 1 lần hoặc cộng dồn nhiều lần.", code: "src/aiops/reconcile.py (match_chi_all)" } },
+          { id: "r_gw_ok", type: "exclusiveGateway", lane: "lane_rec", x: 745, y: 270, title: "BR-02: Khớp\nchắc chắn?", meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Reconcile Engine", rules: "BR-02: Quy tắc xác định (độ tin cậy 1,0). Không bao giờ tự xác nhận khớp nếu mơ hồ hoặc hóa đơn chưa duyệt." } },
+          { id: "r_matched", type: "serviceTask", lane: "lane_rec", x: 960, y: 225, title: "Ghi \"Khớp\" &\nliên kết đơn / hóa đơn", meta: { bpmnType: "Service Task", actor: "BaseRepo", rules: "Cập nhật Trạng thái đối soát = 'Khớp', gắn link đơn hàng hoặc hóa đơn liên quan.", tables: "giao_dich_ngan_hang" } },
+          { id: "r_unmatched", type: "serviceTask", lane: "lane_rec", x: 960, y: 335, title: "Ghi \"Lệch\" / \"Không\ntìm thấy\" / \"Cần KT\"", meta: { bpmnType: "Service Task", actor: "BaseRepo", rules: "BR-02: Ghi rõ lý do lệch số tiền hoặc không tìm thấy để kế toán xử lý qua /doisoat.", tables: "giao_dich_ngan_hang" } },
+          { id: "r_ap", type: "serviceTask", lane: "lane_rec", x: 1210, y: 345, title: "Cập nhật công nợ &\nsố ngày quá hạn", meta: { bpmnType: "Service Task", actor: "Reconcile Engine", rules: "US-07: Hóa đơn đã duyệt chưa trả đủ → tính còn nợ, hạn mặc định 30 ngày, số ngày quá hạn.", tables: "cong_no_phai_tra", code: "src/aiops/reconcile.py (run_reconcile)" } },
+          { id: "r_end", type: "endEvent", lane: "lane_rec", x: 1430, y: 345, title: "Hoàn tất đối soát\n& công nợ", meta: { bpmnType: "End Event", actor: "Hệ thống", rules: "Bảng giao_dich_ngan_hang và cong_no_phai_tra đã đồng bộ." } },
+          { id: "k_cmd", type: "startEvent", eventKind: "message", lane: "lane_acc", x: 745, y: 545, title: "TR-02: Gõ\n/doisoat", meta: { bpmnType: "Message Start Event", actor: "Kế toán", trigger: "TR-02 (/doisoat)", rules: "US-06, US-07: Kế toán yêu cầu bot liệt kê giao dịch bất thường và công nợ quá hạn.", code: "src/aiops/bot_commands.py (cmd_reconcile)" } },
+          { id: "k_recv", type: "receiveTask", lane: "lane_acc", x: 960, y: 545, title: "Nhận thẻ Lệch /\nCông nợ quá hạn", meta: { bpmnType: "Receive Task", actor: "Kế toán (nhận từ Bot)", rules: "Bot tổng hợp giao dịch Lệch / Không tìm thấy / Cần kiểm tra và danh sách công nợ quá hạn." } },
+          { id: "k_fix", type: "userTask", lane: "lane_acc", x: 1210, y: 545, title: "Đối chiếu chứng từ\n& xử lý ngoại lệ", meta: { bpmnType: "User Task", actor: "Kế toán", rules: "Kế toán kiểm tra sao kê, liên hệ khách/NCC hoặc cập nhật lại mã trên Base." } },
+          { id: "k_end", type: "endEvent", lane: "lane_acc", x: 1430, y: 545, title: "Đóng ngoại lệ", meta: { bpmnType: "End Event", actor: "Kế toán", rules: "Ngoại lệ đối soát đã được giải quyết." } }
+        ],
+        edges: [
+          { from: "ds_tx", to: "r_tr03", kind: "data", label: "" },
+          { from: "r_tr03", to: "r_gw_type", kind: "sequence", label: "" },
+          { from: "r_gw_type", to: "r_thu", kind: "sequence", waypoints: [[334, 270], [378, 270], [378, 225], [442, 225]], label: "Thu", lx: 378, ly: 212 },
+          { from: "r_gw_type", to: "r_chi", kind: "sequence", waypoints: [[334, 270], [378, 270], [378, 335], [442, 335]], label: "Chi", lx: 378, ly: 352 },
+          { from: "ds_ord_inv", to: "r_thu", kind: "data", label: "" },
+          { from: "ds_ord_inv", to: "r_chi", kind: "data", waypoints: [[580, 105], [630, 105], [630, 335], [598, 335]], label: "" },
+          { from: "r_thu", to: "r_gw_ok", kind: "sequence", waypoints: [[598, 225], [680, 225], [680, 270], [721, 270]], label: "" },
+          { from: "r_chi", to: "r_gw_ok", kind: "sequence", waypoints: [[598, 335], [680, 335], [680, 270], [721, 270]], label: "" },
+          { from: "r_gw_ok", to: "r_matched", kind: "sequence", waypoints: [[769, 270], [820, 270], [820, 225], [882, 225]], label: "Có", lx: 820, ly: 212 },
+          { from: "r_gw_ok", to: "r_unmatched", kind: "sequence", waypoints: [[769, 270], [820, 270], [820, 335], [882, 335]], label: "Không", lx: 825, ly: 322 },
+          { from: "r_matched", to: "r_ap", kind: "sequence", waypoints: [[1038, 225], [1085, 225], [1085, 345], [1132, 345]], label: "" },
+          { from: "r_sc02", to: "r_ap", kind: "sequence", waypoints: [[150, 410], [1210, 410], [1210, 379]], label: "" },
+          { from: "r_ap", to: "ds_ap", kind: "data", label: "" },
+          { from: "r_ap", to: "r_end", kind: "sequence", label: "" },
+          { from: "r_unmatched", to: "k_recv", kind: "message", label: "Dữ liệu Lệch", lx: 960, ly: 435 },
+          { from: "k_cmd", to: "k_recv", kind: "sequence", label: "" },
+          { from: "k_recv", to: "k_fix", kind: "sequence", label: "" },
+          { from: "k_fix", to: "k_end", kind: "sequence", label: "" }
+        ]
+      },
+      {
+        id: "qt3",
+        short: "QT3: Báo cáo Ngày",
+        title: "QT3 — Tổng hợp KPI Báo cáo Ngày & Đối chiếu Số liệu",
+        pool: "Hệ thống Báo cáo & Đối chiếu — Mẫu Xanh",
+        refs: "US-08, US-09, US-10 · TR-02 (/baocao), TR-04, SC-01 · BR-03, BR-05",
+        summary: "Tự động tính lại KPI ngày-kênh mỗi khi đơn hàng đổi trạng thái (TR-04, quét 1 phút) và chạy tổng hợp, đối chiếu với file kế toán & file sàn lúc 08:00 hằng ngày (SC-01) để gửi thẻ báo cáo vào nhóm Lark. Quản lý có thể tra cứu bất kỳ ngày nào bằng /baocao.",
+        width: 1680,
+        height: 600,
+        lanes: [
+          { id: "lane_data", name: "Dữ liệu Nguồn & File Đối chiếu", y: 40, h: 130, role: "Dữ liệu" },
+          { id: "lane_rep", name: "Scheduler & Engine Báo cáo", y: 170, h: 270, role: "Hệ thống" },
+          { id: "lane_mgr", name: "Quản lý / Vận hành (Bot Lark)", y: 440, h: 140, role: "Người dùng" }
+        ],
+        nodes: [
+          { id: "d_src", type: "dataStore", lane: "lane_data", x: 425, y: 105, title: "don_hang, chi_phi_qc, GD NH", meta: { bpmnType: "Data Store", tables: "don_hang, chi_phi_qc, giao_dich_ngan_hang", rules: "Dữ liệu nguồn tính doanh thu, hủy/hoàn, ROAS, chi phí/đơn và dòng tiền." } },
+          { id: "d_exp", type: "dataObject", lane: "lane_data", x: 685, y: 105, title: "File Kế toán & Sàn\n(data/exports/)", meta: { bpmnType: "Data Object", rules: "US-10: File đối chiếu độc lập từ bộ phận kế toán và các sàn TMĐT." } },
+          { id: "d_rep", type: "dataStore", lane: "lane_data", x: 1265, y: 105, title: "bao_cao_ngay", meta: { bpmnType: "Data Store", tables: "bao_cao_ngay", rules: "Lưu KPI từng (ngày, kênh) và dòng tổng hợp Toàn bộ kèm trạng thái đối chiếu." } },
+          { id: "p_tr04", type: "startEvent", eventKind: "timer", lane: "lane_rep", x: 115, y: 240, title: "TR-04: Quét 1 phút\nđổi trạng thái đơn", meta: { bpmnType: "Timer / Conditional Start Event", actor: "APScheduler (job_orders)", trigger: "TR-04 (1 phút/lần) — so fingerprint don_hang", rules: "US-08: Khi đơn chuyển Hoàn tất / Hủy / Hoàn → tính lại KPI.", code: "src/aiops/scheduler.py (job_orders)" } },
+          { id: "p_sc01", type: "startEvent", eventKind: "timer", lane: "lane_rep", x: 115, y: 365, title: "SC-01: 08:00\nhằng ngày", meta: { bpmnType: "Timer Start Event", actor: "APScheduler (job_daily_report)", trigger: "SC-01 (Cron 08:00 mỗi ngày)", rules: "US-08: Chốt báo cáo ngày hôm qua và gửi thẻ vào nhóm 'Mẫu Xanh – AI Ops'.", code: "src/aiops/scheduler.py (job_daily_report)" } },
+          { id: "p_merge", type: "exclusiveGateway", lane: "lane_rep", x: 255, y: 300, title: "Hợp lịch", meta: { bpmnType: "Exclusive Gateway (Merge)", actor: "Engine", rules: "Cả TR-04 và SC-01 đều gọi run_reports()." } },
+          { id: "p_kpi", type: "serviceTask", lane: "lane_rep", x: 425, y: 300, title: "Tính KPI ngày-kênh\n& dòng tiền (BR-03)", meta: { bpmnType: "Service Task", actor: "KPI Engine (reports.py)", rules: "BR-03: Doanh thu ghi theo ngày Hoàn tất; đơn Hủy không tính; đơn Hoàn trừ doanh thu ngày Hoàn. Tính thêm ROAS, CPO, Tiền vào/ra/ròng.", code: "src/aiops/kpi.py, src/aiops/reports.py" } },
+          { id: "p_cmp", type: "serviceTask", lane: "lane_rep", x: 685, y: 300, title: "Đối chiếu với file\nKế toán & file Sàn", meta: { bpmnType: "Service Task", actor: "Reconcile Reports", rules: "US-10, BR-05: So sánh từng (ngày, kênh) với số liệu kế toán và sàn TMĐT.", code: "src/aiops/reports.py" } },
+          { id: "p_gw", type: "exclusiveGateway", lane: "lane_rep", x: 880, y: 300, title: "BR-05: Lệch\n> 0 đ?", meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Engine Đối chiếu", rules: "BR-05: Chênh lệch > 0 đ ở bất kỳ (ngày, kênh) nào → gắn cờ 'Lệch'." } },
+          { id: "p_diff", type: "serviceTask", lane: "lane_rep", x: 1065, y: 235, title: "Đánh dấu \"Lệch\" +\nchi tiết chênh lệch", meta: { bpmnType: "Service Task", actor: "Engine Đối chiếu", rules: "Ghi số tiền lệch kế toán & lệch sàn để hiển thị cảnh báo đỏ trên thẻ." } },
+          { id: "p_ok", type: "serviceTask", lane: "lane_rep", x: 1065, y: 365, title: "Đánh dấu \"Khớp\"\ntoàn bộ kênh", meta: { bpmnType: "Service Task", actor: "Engine Đối chiếu", rules: "Không có chênh lệch — thẻ báo cáo hiển thị màu xanh." } },
+          { id: "p_save", type: "serviceTask", lane: "lane_rep", x: 1265, y: 300, title: "Cập nhật bảng\nbao_cao_ngay", meta: { bpmnType: "Service Task", actor: "BaseRepo", rules: "Ghi mới hoặc cập nhật các dòng báo cáo (upsert idempotent).", tables: "bao_cao_ngay" } },
+          { id: "p_send", type: "sendTask", lane: "lane_rep", x: 1475, y: 300, title: "Gửi thẻ Báo cáo Ngày\nvào nhóm (khi SC-01)", meta: { bpmnType: "Send Task", actor: "Bot Lark", rules: "US-08: Thẻ tương tác Lark gửi lúc 08:00 gồm Tổng 4 kênh, chi tiết từng kênh, Dòng tiền và Cảnh báo lệch.", code: "src/aiops/bot_commands.py (report_card)" } },
+          { id: "p_end", type: "endEvent", lane: "lane_rep", x: 1615, y: 300, title: "Xong", meta: { bpmnType: "End Event", actor: "Hệ thống", rules: "Hoàn tất chu kỳ báo cáo." } },
+          { id: "m_req", type: "startEvent", eventKind: "message", lane: "lane_mgr", x: 1065, y: 510, title: "TR-02: Gõ\n/baocao [ngày]", meta: { bpmnType: "Message Start Event", actor: "Quản lý / Vận hành", trigger: "TR-02 (/baocao [yyyy-mm-dd])", rules: "US-09: Mặc định xem ngày hôm qua nếu không nhập ngày.", code: "src/aiops/bot_commands.py (cmd_report)" } },
+          { id: "m_query", type: "serviceTask", lane: "lane_mgr", x: 1265, y: 510, title: "Bot đọc bao_cao_ngay\n& dựng thẻ KPI", meta: { bpmnType: "Service Task", actor: "Bot Lark", rules: "Truy vấn trực tiếp bảng bao_cao_ngay theo ngày yêu cầu.", tables: "bao_cao_ngay" } },
+          { id: "m_recv", type: "receiveTask", lane: "lane_mgr", x: 1475, y: 510, title: "Xem thẻ KPI &\ncảnh báo lệch", meta: { bpmnType: "Receive Task", actor: "Quản lý / Trưởng phòng Bán hàng", rules: "Theo dõi doanh thu, ROAS, tỷ lệ hủy/hoàn và xử lý nếu có cảnh báo Lệch." } },
+          { id: "m_end", type: "endEvent", lane: "lane_mgr", x: 1615, y: 510, title: "Hoàn tất", meta: { bpmnType: "End Event", actor: "Quản lý", rules: "Đã nắm số liệu vận hành." } }
+        ],
+        edges: [
+          { from: "p_tr04", to: "p_merge", kind: "sequence", waypoints: [[135, 240], [198, 240], [198, 300], [231, 300]], label: "" },
+          { from: "p_sc01", to: "p_merge", kind: "sequence", waypoints: [[135, 365], [198, 365], [198, 300], [231, 300]], label: "" },
+          { from: "p_merge", to: "p_kpi", kind: "sequence", label: "" },
+          { from: "d_src", to: "p_kpi", kind: "data", label: "" },
+          { from: "p_kpi", to: "p_cmp", kind: "sequence", label: "" },
+          { from: "d_exp", to: "p_cmp", kind: "data", label: "" },
+          { from: "p_cmp", to: "p_gw", kind: "sequence", label: "" },
+          { from: "p_gw", to: "p_diff", kind: "sequence", waypoints: [[904, 300], [945, 300], [945, 235], [987, 235]], label: "Lệch > 0", lx: 942, ly: 222 },
+          { from: "p_gw", to: "p_ok", kind: "sequence", waypoints: [[904, 300], [945, 300], [945, 365], [987, 365]], label: "Khớp", lx: 942, ly: 382 },
+          { from: "p_diff", to: "p_save", kind: "sequence", waypoints: [[1143, 235], [1168, 235], [1168, 300], [1187, 300]], label: "" },
+          { from: "p_ok", to: "p_save", kind: "sequence", waypoints: [[1143, 365], [1168, 365], [1168, 300], [1187, 300]], label: "" },
+          { from: "p_save", to: "d_rep", kind: "data", label: "" },
+          { from: "p_save", to: "p_send", kind: "sequence", label: "08:00", lx: 1372, ly: 286 },
+          { from: "p_send", to: "p_end", kind: "sequence", label: "" },
+          { from: "p_send", to: "m_recv", kind: "message", label: "Thẻ 08:00", lx: 1515, ly: 410 },
+          { from: "m_req", to: "m_query", kind: "sequence", label: "" },
+          { from: "m_query", to: "d_rep", kind: "data", waypoints: [[1343, 510], [1365, 510], [1365, 105], [1325, 105]], label: "" },
+          { from: "m_query", to: "m_recv", kind: "sequence", label: "" },
+          { from: "m_recv", to: "m_end", kind: "sequence", label: "" }
+        ]
+      },
+      {
+        id: "qt4",
+        short: "QT4: Góp ý & Backlog",
+        title: "QT4 — Thu thập Góp ý Tự động hóa & Hướng dẫn qua Bot",
+        pool: "Hệ thống Cải tiến liên tục — Mẫu Xanh",
+        refs: "US-11, US-12 · TR-02 (/gopy, /trogiup)",
+        summary: "Nhân viên dùng /trogiup để xem hướng dẫn hoặc /gopy mô tả tác vụ lặp lại; AI chuẩn hóa thành hạng mục có cấu trúc (bộ phận, tần suất/tuần, phút/lần) lưu vào bảng hang_muc_tdh để Trưởng phòng Công nghệ xét ưu tiên.",
+        width: 1320,
+        height: 520,
+        lanes: [
+          { id: "lane_emp", name: "Nhân viên (Lark Chat)", y: 40, h: 140, role: "Người dùng" },
+          { id: "lane_bot_ai", name: "Bot Lark & AI (Claude)", y: 180, h: 170, role: "Hệ thống / AI" },
+          { id: "lane_tp", name: "Trưởng phòng Công nghệ", y: 350, h: 145, role: "Quản lý" }
+        ],
+        nodes: [
+          { id: "u_start", type: "startEvent", eventKind: "message", lane: "lane_emp", x: 115, y: 110, title: "TR-02: Gõ /gopy\nhoặc /trogiup", meta: { bpmnType: "Message Start Event", actor: "Nhân viên", trigger: "TR-02", rules: "US-11, US-12: Người dùng nhắn lệnh tới bot hoặc tag bot trong nhóm.", code: "src/aiops/bot_commands.py" } },
+          { id: "u_gw", type: "exclusiveGateway", lane: "lane_emp", x: 270, y: 110, title: "Lệnh nào?", labelPos: "top", meta: { bpmnType: "Exclusive Gateway (XOR)", actor: "Bot Parser", rules: "Phân loại lệnh /trogiup vs /gopy." } },
+          { id: "u_help_recv", type: "receiveTask", lane: "lane_emp", x: 470, y: 110, title: "Đọc thẻ hướng dẫn\n5 lệnh Bot", meta: { bpmnType: "Receive Task", actor: "Nhân viên", rules: "US-12: Hiển thị cú pháp /baocao, /doisoat, /hoadon, /gopy, /trogiup." } },
+          { id: "u_conf_recv", type: "receiveTask", lane: "lane_emp", x: 990, y: 110, title: "Nhận xác nhận +\nmã hạng mục", meta: { bpmnType: "Receive Task", actor: "Nhân viên", rules: "US-11: Bot báo đã ghi nhận hạng mục mới kèm mã HM-xxx." } },
+          { id: "u_end", type: "endEvent", lane: "lane_emp", x: 1185, y: 110, title: "Hoàn tất", meta: { bpmnType: "End Event", actor: "Nhân viên", rules: "Kết thúc tương tác." } },
+          { id: "ba_help", type: "sendTask", lane: "lane_bot_ai", x: 270, y: 265, title: "Dựng & gửi thẻ\n/trogiup", meta: { bpmnType: "Send Task", actor: "Bot Lark", rules: "cmd_help() trả lời ngay không qua AI.", code: "src/aiops/bot_commands.py (cmd_help)" } },
+          { id: "ba_ai", type: "aiTask", lane: "lane_bot_ai", x: 500, y: 265, title: "AI chuẩn hóa góp ý\n(tên, bộ phận, phút/lần)", meta: { bpmnType: "AI / Service Task", actor: "Claude Haiku (prompts/feedback_to_backlog.md)", rules: "US-11: Trích xuất có cấu trúc: tên hạng mục, bộ phận, mô tả, ước tính số lần/tuần, phút/lần.", code: "src/aiops/backlog.py" } },
+          { id: "ba_save", type: "serviceTask", lane: "lane_bot_ai", x: 745, y: 265, title: "Ghi hang_muc_tdh\n(\"Góp ý bot\" · \"Đề xuất\")", meta: { bpmnType: "Service Task", actor: "BaseRepo", rules: "US-11: Tạo bản ghi mới trong bảng hang_muc_tdh với Nguồn = 'Góp ý bot', Trạng thái = 'Đề xuất'.", tables: "hang_muc_tdh", code: "src/aiops/backlog.py" } },
+          { id: "ba_reply", type: "sendTask", lane: "lane_bot_ai", x: 990, y: 265, title: "Gửi thẻ xác nhận\nkèm mã hạng mục", meta: { bpmnType: "Send Task", actor: "Bot Lark", rules: "Trả thẻ xác nhận thông tin đã chuẩn hóa + nút mở Base." } },
+          { id: "tp_review", type: "userTask", lane: "lane_tp", x: 745, y: 420, title: "Đánh giá ROI &\nxếp ưu tiên Backlog", meta: { bpmnType: "User Task", actor: "Trưởng phòng Công nghệ / BA", rules: "Xem tổng giờ tiết kiệm ước tính trên hang_muc_tdh để quyết định sprint tiếp theo.", tables: "hang_muc_tdh" } },
+          { id: "tp_end", type: "endEvent", lane: "lane_tp", x: 990, y: 420, title: "Đưa vào lộ trình\ntự động hóa", meta: { bpmnType: "End Event", actor: "Trưởng phòng Công nghệ", rules: "Cập nhật trạng thái Đang làm / Đã xong." } }
+        ],
+        edges: [
+          { from: "u_start", to: "u_gw", kind: "sequence", label: "" },
+          { from: "u_gw", to: "ba_help", kind: "sequence", label: "/trogiup", lx: 308, ly: 192 },
+          { from: "ba_help", to: "u_help_recv", kind: "message", waypoints: [[348, 265], [470, 265], [470, 144]], label: "Thẻ trợ giúp", lx: 412, ly: 215 },
+          { from: "u_help_recv", to: "u_end", kind: "sequence", waypoints: [[470, 76], [470, 56], [1185, 56], [1185, 90]], label: "" },
+          { from: "u_gw", to: "ba_ai", kind: "sequence", waypoints: [[294, 110], [380, 110], [380, 265], [422, 265]], label: "/gopy", lx: 350, ly: 155 },
+          { from: "ba_ai", to: "ba_save", kind: "sequence", label: "" },
+          { from: "ba_save", to: "ba_reply", kind: "sequence", label: "" },
+          { from: "ba_reply", to: "u_conf_recv", kind: "message", label: "Thẻ xác nhận", lx: 1038, ly: 195 },
+          { from: "u_conf_recv", to: "u_end", kind: "sequence", label: "" },
+          { from: "ba_save", to: "tp_review", kind: "sequence", label: "Backlog mới", lx: 792, ly: 342 },
+          { from: "tp_review", to: "tp_end", kind: "sequence", label: "" }
+        ]
+      }
+    ];
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    let activeProcId = PROCESSES[0].id;
+    let selectedNodeId = null;
+    let zoom = 1;
+    let isDark = false;
+
+    const svgEl = document.getElementById("bpmn-svg");
+    const viewportEl = document.getElementById("svg-viewport");
+    const tabsBar = document.getElementById("tabs-bar");
+    const procMetaEl = document.getElementById("proc-meta");
+    const procSummaryEl = document.getElementById("proc-summary");
+    const inspectorBody = document.getElementById("inspector-body");
+    const inspBadge = document.getElementById("insp-badge");
+    const zoomReadout = document.getElementById("zoom-readout");
+    const btnTheme = document.getElementById("btn-theme");
+
+    btnTheme.addEventListener("click", () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      btnTheme.textContent = isDark ? "Giao diện: Tối" : "Giao diện: Sáng";
+    });
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      for (const c of children) node.appendChild(c);
+      return node;
+    }
+
+    function textLines(x, y, text, opts = {}) {
+      const lines = String(text || "").split("\n");
+      const lineH = opts.lineH || 15;
+      const startY = y - ((lines.length - 1) * lineH) / 2;
+      const t = el("text", {
+        x, y: startY,
+        "text-anchor": opts.anchor || "middle",
+        "dominant-baseline": "central",
+        "font-size": opts.size || 12,
+        "font-weight": opts.weight || 500,
+        fill: opts.fill || "var(--foreground)"
+      });
+      lines.forEach((ln, idx) => {
+        const sp = el("tspan", { x, dy: idx === 0 ? 0 : lineH });
+        sp.textContent = ln;
+        t.appendChild(sp);
+      });
+      return t;
+    }
+
+    function nodeBounds(n) {
+      if (n.type === "startEvent" || n.type === "endEvent") return { w: 40, h: 40 };
+      if (n.type === "exclusiveGateway") return { w: 48, h: 48 };
+      if (n.type === "dataStore") return { w: 120, h: 58 };
+      if (n.type === "dataObject") return { w: 124, h: 58 };
+      return { w: 156, h: 68 };
+    }
+
+    function portPoint(n, targetPt) {
+      const { w, h } = nodeBounds(n);
+      const dx = targetPt[0] - n.x;
+      const dy = targetPt[1] - n.y;
+      if (Math.abs(dx) >= Math.abs(dy)) return [n.x + (dx >= 0 ? w / 2 : -w / 2), n.y];
+      return [n.x, n.y + (dy >= 0 ? h / 2 : -h / 2)];
+    }
+
+    function buildEdgePoints(edge, nodeMap) {
+      const src = nodeMap[edge.from];
+      const dst = nodeMap[edge.to];
+      if (!src || !dst) return [];
+      if (edge.waypoints && edge.waypoints.length >= 2) return [...edge.waypoints];
+      const p1 = portPoint(src, [dst.x, dst.y]);
+      const p2 = portPoint(dst, [src.x, src.y]);
+      if (Math.abs(p1[0] - p2[0]) < 2 || Math.abs(p1[1] - p2[1]) < 2) return [p1, p2];
+      const midX = (p1[0] + p2[0]) / 2;
+      return [p1, [midX, p1[1]], [midX, p2[1]], p2];
+    }
+
+    function orthogonalPath(pts) {
+      if (!pts.length) return "";
+      return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+    }
+
+    function renderDiagram() {
+      const proc = PROCESSES.find(p => p.id === activeProcId);
+      if (!proc) return;
+      svgEl.innerHTML = "";
+      svgEl.setAttribute("viewBox", `0 0 ${proc.width} ${proc.height}`);
+      svgEl.setAttribute("width", Math.round(proc.width * zoom));
+      svgEl.setAttribute("height", Math.round(proc.height * zoom));
+
+      const defs = el("defs", {}, [
+        el("marker", { id: "arrow-seq", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, [
+          el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "var(--foreground)" })
+        ]),
+        el("marker", { id: "arrow-msg", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, [
+          el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "var(--card)", stroke: "var(--primary)", "stroke-width": 1.5 })
+        ]),
+        el("marker", { id: "circle-msg", viewBox: "0 0 10 10", refX: 5, refY: 5, markerWidth: 6, markerHeight: 6 }, [
+          el("circle", { cx: 5, cy: 5, r: 3.5, fill: "var(--card)", stroke: "var(--primary)", "stroke-width": 1.5 })
+        ]),
+        el("marker", { id: "arrow-data", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, [
+          el("path", { d: "M 1 1 L 9 5 L 1 9", fill: "none", stroke: "var(--muted-foreground)", "stroke-width": 1.6 })
+        ])
+      ]);
+      svgEl.appendChild(defs);
+
+      const totalLanesH = proc.lanes.reduce((acc, l) => acc + l.h, 0);
+      const poolGroup = el("g", {});
+      poolGroup.appendChild(el("rect", {
+        x: 10, y: 40, width: proc.width - 20, height: totalLanesH,
+        rx: 6, fill: "var(--card)", stroke: "var(--border)", "stroke-width": 1.8
+      }));
+      poolGroup.appendChild(el("rect", {
+        x: 10, y: 6, width: proc.width - 20, height: 28,
+        rx: 5, fill: "var(--card)", stroke: "var(--border)", "stroke-width": 1.2
+      }));
+      const poolTitle = el("text", {
+        x: proc.width / 2, y: 20, "text-anchor": "middle", "dominant-baseline": "central",
+        "font-size": 14, "font-weight": 700, fill: "var(--foreground)"
+      });
+      poolTitle.textContent = `Pool: ${proc.pool}`;
+      poolGroup.appendChild(poolTitle);
+
+      proc.lanes.forEach((lane, idx) => {
+        poolGroup.appendChild(el("rect", {
+          x: 10, y: lane.y, width: proc.width - 20, height: lane.h,
+          fill: idx % 2 === 0 ? "var(--background)" : "var(--card)",
+          "fill-opacity": idx % 2 === 0 ? "0.45" : "0.75",
+          stroke: "var(--border)", "stroke-width": 1
+        }));
+        poolGroup.appendChild(el("rect", {
+          x: 10, y: lane.y, width: 42, height: lane.h,
+          fill: "var(--content)", stroke: "var(--border)", "stroke-width": 1
+        }));
+        const lbl = el("text", {
+          x: 31, y: lane.y + lane.h / 2,
+          "text-anchor": "middle", "dominant-baseline": "central",
+          "font-size": 12, "font-weight": 600, fill: "var(--foreground)",
+          transform: `rotate(-90 31 ${lane.y + lane.h / 2})`
+        });
+        lbl.textContent = lane.name;
+        poolGroup.appendChild(lbl);
+      });
+      svgEl.appendChild(poolGroup);
+
+      const nodeMap = Object.fromEntries(proc.nodes.map(n => [n.id, n]));
+      const edgesLayer = el("g", {});
+      proc.edges.forEach(edge => {
+        const pts = buildEdgePoints(edge, nodeMap);
+        if (!pts.length) return;
+        const pathAttrs = { d: orthogonalPath(pts), fill: "none", "stroke-linejoin": "round" };
+        if (edge.kind === "message") {
+          pathAttrs.stroke = "var(--primary)";
+          pathAttrs["stroke-width"] = 1.6;
+          pathAttrs["stroke-dasharray"] = "6 4";
+          pathAttrs["marker-start"] = "url(#circle-msg)";
+          pathAttrs["marker-end"] = "url(#arrow-msg)";
+        } else if (edge.kind === "data") {
+          pathAttrs.stroke = "var(--muted-foreground)";
+          pathAttrs["stroke-width"] = 1.5;
+          pathAttrs["stroke-dasharray"] = "3 4";
+          pathAttrs["marker-end"] = "url(#arrow-data)";
+        } else {
+          pathAttrs.stroke = "var(--foreground)";
+          pathAttrs["stroke-width"] = 1.6;
+          pathAttrs["marker-end"] = "url(#arrow-seq)";
+        }
+        edgesLayer.appendChild(el("path", pathAttrs));
+
+        if (edge.label) {
+          const mid = pts[Math.floor(pts.length / 2)];
+          const prev = pts[Math.floor(pts.length / 2) - 1] || pts[0];
+          const lx = edge.lx ?? (prev[0] + mid[0]) / 2;
+          const ly = edge.ly ?? (prev[1] + mid[1]) / 2;
+          const tw = Math.max(36, edge.label.length * 7.2 + 12);
+          edgesLayer.appendChild(el("rect", {
+            x: lx - tw / 2, y: ly - 10, width: tw, height: 20, rx: 4,
+            fill: "var(--card)", stroke: "var(--border)", "stroke-width": 0.8
+          }));
+          const lt = el("text", {
+            x: lx, y: ly, "text-anchor": "middle", "dominant-baseline": "central",
+            "font-size": 12, "font-weight": 600,
+            fill: edge.kind === "message" ? "var(--primary)" : "var(--foreground)"
+          });
+          lt.textContent = edge.label;
+          edgesLayer.appendChild(lt);
+        }
+      });
+      svgEl.appendChild(edgesLayer);
+
+      const nodesLayer = el("g", {});
+      proc.nodes.forEach(n => {
+        const g = el("g", { class: `bpmn-node ${selectedNodeId === n.id ? "selected" : ""}`, "data-id": n.id });
+        g.addEventListener("click", () => selectNode(n));
+
+        if (n.type === "startEvent") {
+          g.appendChild(el("circle", { class: "node-outline", cx: n.x, cy: n.y, r: 20, fill: "var(--card)", stroke: "var(--success)", "stroke-width": 2.4 }));
+          if (n.eventKind === "timer") {
+            g.appendChild(el("circle", { cx: n.x, cy: n.y, r: 11, fill: "none", stroke: "var(--success)", "stroke-width": 1.5 }));
+            g.appendChild(el("path", { d: `M ${n.x} ${n.y - 6} L ${n.x} ${n.y} L ${n.x + 5} ${n.y + 2}`, fill: "none", stroke: "var(--success)", "stroke-width": 1.5, "stroke-linecap": "round" }));
+          } else {
+            g.appendChild(el("rect", { x: n.x - 9, y: n.y - 6, width: 18, height: 12, rx: 1.5, fill: "none", stroke: "var(--success)", "stroke-width": 1.5 }));
+            g.appendChild(el("path", { d: `M ${n.x - 9} ${n.y - 6} L ${n.x} ${n.y + 1} L ${n.x + 9} ${n.y - 6}`, fill: "none", stroke: "var(--success)", "stroke-width": 1.5 }));
+          }
+          g.appendChild(textLines(n.x, n.y + 36, n.title, { size: 12, weight: 600, lineH: 14 }));
+        } else if (n.type === "endEvent") {
+          g.appendChild(el("circle", { class: "node-outline", cx: n.x, cy: n.y, r: 20, fill: "var(--card)", stroke: "var(--error)", "stroke-width": 4 }));
+          g.appendChild(el("circle", { cx: n.x, cy: n.y, r: 8, fill: "var(--error)" }));
+          g.appendChild(textLines(n.x, n.y + 36, n.title, { size: 12, weight: 600, lineH: 14 }));
+        } else if (n.type === "exclusiveGateway") {
+          const r = 24;
+          g.appendChild(el("polygon", { class: "node-outline", points: `${n.x},${n.y - r} ${n.x + r},${n.y} ${n.x},${n.y + r} ${n.x - r},${n.y}`, fill: "var(--card)", stroke: "var(--warning)", "stroke-width": 2.2 }));
+          g.appendChild(el("path", { d: `M ${n.x - 7} ${n.y - 7} L ${n.x + 7} ${n.y + 7} M ${n.x + 7} ${n.y - 7} L ${n.x - 7} ${n.y + 7}`, stroke: "var(--warning)", "stroke-width": 2.4, "stroke-linecap": "round" }));
+          const lp = n.labelPos === "top" ? { x: n.x, y: n.y - 38 } : n.labelPos === "topLeft" ? { x: n.x - 58, y: n.y - 34 } : { x: n.x, y: n.y + 38 };
+          g.appendChild(textLines(lp.x, lp.y, n.title, { size: 12, weight: 600, lineH: 14 }));
+        } else if (n.type === "dataStore") {
+          const w = 120, h = 58, x0 = n.x - w / 2, y0 = n.y - h / 2;
+          g.appendChild(el("path", { class: "node-outline", d: `M ${x0} ${y0 + 10} L ${x0} ${y0 + h - 10} A ${w / 2} 10 0 0 0 ${x0 + w} ${y0 + h - 10} L ${x0 + w} ${y0 + 10} Z`, fill: "var(--card)", stroke: "var(--chart-3)", "stroke-width": 1.8 }));
+          g.appendChild(el("ellipse", { cx: n.x, cy: y0 + 10, rx: w / 2, ry: 10, fill: "var(--card)", stroke: "var(--chart-3)", "stroke-width": 1.8 }));
+          g.appendChild(textLines(n.x, n.y + 6, n.title, { size: 12, weight: 600, lineH: 14 }));
+        } else if (n.type === "dataObject") {
+          const w = 124, h = 58, x0 = n.x - w / 2, y0 = n.y - h / 2, fold = 12;
+          g.appendChild(el("path", { class: "node-outline", d: `M ${x0} ${y0} L ${x0 + w - fold} ${y0} L ${x0 + w} ${y0 + fold} L ${x0 + w} ${y0 + h} L ${x0} ${y0 + h} Z`, fill: "var(--card)", stroke: "var(--muted-foreground)", "stroke-width": 1.6 }));
+          g.appendChild(el("path", { d: `M ${x0 + w - fold} ${y0} L ${x0 + w - fold} ${y0 + fold} L ${x0 + w} ${y0 + fold}`, fill: "none", stroke: "var(--muted-foreground)", "stroke-width": 1.4 }));
+          g.appendChild(textLines(n.x, n.y + 2, n.title, { size: 12, weight: 600, lineH: 14 }));
+        } else {
+          const w = 156, h = 68, x0 = n.x - w / 2, y0 = n.y - h / 2;
+          const colorMap = { serviceTask: "var(--primary)", aiTask: "var(--chart-5)", userTask: "var(--warning)", sendTask: "var(--chart-2)", receiveTask: "var(--chart-2)" };
+          const stroke = colorMap[n.type] || "var(--primary)";
+          g.appendChild(el("rect", { class: "node-outline", x: x0, y: y0, width: w, height: h, rx: 8, fill: "var(--card)", stroke, "stroke-width": 1.9 }));
+          const badgeLabel = n.type === "userTask" ? "User" : n.type === "aiTask" ? "AI" : n.type === "sendTask" ? "Send" : n.type === "receiveTask" ? "Recv" : "Sys";
+          g.appendChild(el("rect", { x: x0 + 6, y: y0 + 5, width: 32, height: 15, rx: 3, fill: stroke, "fill-opacity": "0.15" }));
+          const bt = el("text", { x: x0 + 22, y: y0 + 12.5, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 12, "font-weight": 700, fill: stroke });
+          bt.textContent = badgeLabel;
+          g.appendChild(bt);
+          g.appendChild(textLines(n.x, n.y + 7, n.title, { size: 12, weight: 600, lineH: 15 }));
+        }
+        nodesLayer.appendChild(g);
+      });
+      svgEl.appendChild(nodesLayer);
+
+      procMetaEl.innerHTML = `<span class="font-semibold text-[var(--foreground)]">${proc.title}</span><span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${proc.refs}</span>`;
+      procSummaryEl.textContent = proc.summary;
+    }
+
+    function selectNode(n) {
+      selectedNodeId = n.id;
+      document.querySelectorAll(".bpmn-node").forEach(el => el.classList.toggle("selected", el.getAttribute("data-id") === n.id));
+      const m = n.meta || {};
+      inspBadge.textContent = m.bpmnType || n.type;
+      const rows = [
+        { k: "Tên phần tử", v: n.title.replace(/\n/g, " ") },
+        m.actor ? { k: "Vai trò / Thành phần", v: m.actor } : null,
+        m.trigger ? { k: "Trigger / Tần suất", v: m.trigger } : null,
+        m.rules ? { k: "Nghiệp vụ & Quy tắc (BR/US)", v: m.rules } : null,
+        m.tables ? { k: "Bảng Lark Base", v: m.tables, mono: true } : null,
+        m.code ? { k: "Mã nguồn", v: m.code, mono: true } : null
+      ].filter(Boolean);
+      inspectorBody.innerHTML = rows.map(r => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-[var(--muted-foreground)] mb-0.5">${r.k}</div>
+          <div class="${r.mono ? "font-mono text-[var(--primary)]" : "font-medium text-[var(--foreground)]"} break-words">${r.v}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      tabsBar.innerHTML = "";
+      PROCESSES.forEach(p => {
+        const active = p.id === activeProcId;
+        const btn = document.createElement("button");
+        btn.className = `px-3 py-1.5 rounded-md text-xs font-medium transition shrink-0 ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]"
+        }`;
+        btn.textContent = p.short;
+        btn.addEventListener("click", () => {
+          activeProcId = p.id;
+          selectedNodeId = null;
+          inspBadge.textContent = "Chưa chọn";
+          inspectorBody.innerHTML = `<p class="text-[var(--muted-foreground)]">Nhấn vào một phần tử trên sơ đồ <strong>${p.short}</strong> để xem chi tiết.</p><div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5"><div class="font-semibold">Tổng quan quy trình</div><div class="text-[var(--muted-foreground)]">${p.summary}</div></div>`;
+          renderTabs();
+          fitZoom();
+        });
+        tabsBar.appendChild(btn);
+      });
+    }
+
+    function setZoom(z) {
+      zoom = Math.max(0.45, Math.min(1.8, z));
+      zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
+      renderDiagram();
+    }
+
+    function fitZoom() {
+      const proc = PROCESSES.find(p => p.id === activeProcId);
+      const availW = Math.max(320, viewportEl.clientWidth - 28);
+      setZoom(Math.min(1.0, availW / proc.width));
+    }
+
+    let panning = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+    viewportEl.addEventListener("mousedown", e => {
+      if (e.target.closest(".bpmn-node")) return;
+      panning = true;
+      startX = e.pageX - viewportEl.offsetLeft;
+      startY = e.pageY - viewportEl.offsetTop;
+      scrollL = viewportEl.scrollLeft;
+      scrollT = viewportEl.scrollTop;
+    });
+    window.addEventListener("mouseup", () => panning = false);
+    viewportEl.addEventListener("mousemove", e => {
+      if (!panning) return;
+      e.preventDefault();
+      viewportEl.scrollLeft = scrollL - (e.pageX - viewportEl.offsetLeft - startX);
+      viewportEl.scrollTop = scrollT - (e.pageY - viewportEl.offsetTop - startY);
+    });
+
+    document.getElementById("zoom-in").addEventListener("click", () => setZoom(zoom + 0.12));
+    document.getElementById("zoom-out").addEventListener("click", () => setZoom(zoom - 0.12));
+    document.getElementById("zoom-fit").addEventListener("click", fitZoom);
+    document.getElementById("btn-legend").addEventListener("click", () => document.getElementById("legend-bar").classList.toggle("hidden"));
+
+    document.getElementById("btn-export-svg").addEventListener("click", () => {
+      const proc = PROCESSES.find(p => p.id === activeProcId);
+      const clone = svgEl.cloneNode(true);
+      const styleMap = getComputedStyle(document.documentElement);
+      const vars = ["--background", "--card", "--content", "--border", "--foreground", "--muted-foreground", "--primary", "--success", "--warning", "--error", "--chart-2", "--chart-3", "--chart-5"];
+      const cssVars = vars.map(v => `${v}: ${styleMap.getPropertyValue(v).trim() || "#64748b"};`).join(" ");
+      const styleEl = document.createElementNS(SVG_NS, "style");
+      styleEl.textContent = `:root { ${cssVars} } text { font-family: system-ui, -apple-system, sans-serif; }`;
+      clone.insertBefore(styleEl, clone.firstChild);
+      downloadBlob(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml;charset=utf-8" }), `${proc.id}_to_be.svg`);
+    });
+
+    document.getElementById("btn-export-bpmn").addEventListener("click", () => {
+      const proc = PROCESSES.find(p => p.id === activeProcId);
+      const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const nodeMap = Object.fromEntries(proc.nodes.map(n => [n.id, n]));
+      const tagMap = { startEvent: "bpmn:startEvent", endEvent: "bpmn:endEvent", exclusiveGateway: "bpmn:exclusiveGateway", serviceTask: "bpmn:serviceTask", aiTask: "bpmn:serviceTask", userTask: "bpmn:userTask", sendTask: "bpmn:sendTask", receiveTask: "bpmn:receiveTask", dataStore: "bpmn:dataStoreReference", dataObject: "bpmn:dataObjectReference" };
+      const flowNodes = proc.nodes.filter(n => n.type !== "dataStore" && n.type !== "dataObject");
+      const seqEdges = proc.edges.filter(e => e.kind === "sequence" || e.kind === "message");
+      const lanesXml = proc.lanes.map(l => `      <bpmn:lane id="${esc(l.id)}" name="${esc(l.name)}">\n${flowNodes.filter(n => n.lane === l.id).map(n => `        <bpmn:flowNodeRef>${esc(n.id)}</bpmn:flowNodeRef>`).join("\n")}\n      </bpmn:lane>`).join("\n");
+      const nodesXml = proc.nodes.map(n => {
+        const t = tagMap[n.type] || "bpmn:task";
+        const name = esc(n.title.replace(/\n/g, " "));
+        if (n.type === "startEvent" && n.eventKind === "timer") return `    <${t} id="${esc(n.id)}" name="${name}">\n      <bpmn:timerEventDefinition id="${esc(n.id)}_timer" />\n    </${t}>`;
+        if (n.type === "startEvent" && n.eventKind === "message") return `    <${t} id="${esc(n.id)}" name="${name}">\n      <bpmn:messageEventDefinition id="${esc(n.id)}_msg" />\n    </${t}>`;
+        return `    <${t} id="${esc(n.id)}" name="${name}" />`;
+      }).join("\n");
+      const edgesXml = seqEdges.map((e, i) => `    <bpmn:sequenceFlow id="flow_${i}" name="${esc(e.label || "")}" sourceRef="${esc(e.from)}" targetRef="${esc(e.to)}" />`).join("\n");
+      const shapesXml = [
+        `      <bpmndi:BPMNShape id="Participant_shape" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="10" y="40" width="${proc.width - 20}" height="${proc.lanes.reduce((a, b) => a + b.h, 0)}" /></bpmndi:BPMNShape>`,
+        ...proc.lanes.map(l => `      <bpmndi:BPMNShape id="${esc(l.id)}_di" bpmnElement="${esc(l.id)}" isHorizontal="true"><dc:Bounds x="40" y="${l.y}" width="${proc.width - 50}" height="${l.h}" /></bpmndi:BPMNShape>`),
+        ...proc.nodes.map(n => { const b = nodeBounds(n); return `      <bpmndi:BPMNShape id="${esc(n.id)}_di" bpmnElement="${esc(n.id)}"><dc:Bounds x="${Math.round(n.x - b.w / 2)}" y="${Math.round(n.y - b.h / 2)}" width="${b.w}" height="${b.h}" /></bpmndi:BPMNShape>`; })
+      ].join("\n");
+      const edgeDiXml = seqEdges.map((e, i) => `      <bpmndi:BPMNEdge id="flow_${i}_di" bpmnElement="flow_${i}">\n${buildEdgePoints(e, nodeMap).map(p => `        <di:waypoint x="${Math.round(p[0])}" y="${Math.round(p[1])}" />`).join("\n")}\n      </bpmndi:BPMNEdge>`).join("\n");
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_${esc(proc.id)}" targetNamespace="http://mauxanh.aiops/bpmn">\n  <bpmn:collaboration id="Collaboration_1"><bpmn:participant id="Participant_1" name="${esc(proc.pool)}" processRef="Process_${esc(proc.id)}" /></bpmn:collaboration>\n  <bpmn:process id="Process_${esc(proc.id)}" isExecutable="false">\n    <bpmn:laneSet id="LaneSet_1">\n${lanesXml}\n    </bpmn:laneSet>\n${nodesXml}\n${edgesXml}\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">\n${shapesXml}\n${edgeDiXml}\n  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>\n</bpmn:definitions>`;
+      downloadBlob(new Blob([xml], { type: "application/xml;charset=utf-8" }), `${proc.id}_to_be.bpmn`);
+    });
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    renderTabs();
+    window.addEventListener("resize", () => { if (zoom <= 1.0) fitZoom(); });
+    fitZoom();
+  </script>
+</body>
+</html>

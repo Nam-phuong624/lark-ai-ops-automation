@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_qt1" targetNamespace="http://mauxanh.aiops/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Hệ thống Tự động hóa Hóa đơn — Mẫu Xanh" processRef="Process_qt1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_qt1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="lane_user" name="Nhân viên / Kế toán">
+        <bpmn:flowNodeRef>n_send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>n_review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>n_end_rev</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_bot" name="Bot &amp; Scheduler (Python)">
+        <bpmn:flowNodeRef>b_timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_ack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_redact</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_dedup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_end_dup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_br01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_no_apv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_mk_apv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_sync</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_merge_out</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_reply_card</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b_end_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_ai" name="AI (Claude Haiku)">
+        <bpmn:flowNodeRef>a_extract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_quota_gw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_end_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_rules</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_apv" name="Giám đốc / KTT (Lark Approval)">
+        <bpmn:flowNodeRef>g_approve</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="n_send" name="Gửi /hoadon (+ văn bản/file)">
+      <bpmn:messageEventDefinition id="n_send_msg" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="n_review" name="Kiểm tra bản ghi &quot;Cần kiểm tra&quot;" />
+    <bpmn:endEvent id="n_end_rev" name="Hoàn tất rà soát thủ công" />
+    <bpmn:startEvent id="b_timer" name="TR-01: Quét inbox (5 phút/lần)">
+      <bpmn:timerEventDefinition id="b_timer_timer" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="b_ack" name="Trả lời ngay: &quot;Đang đọc hóa đơn…&quot;" />
+    <bpmn:exclusiveGateway id="b_merge" name="Hợp luồng" />
+    <bpmn:serviceTask id="b_redact" name="Đọc nội dung &amp; che SĐT, email" />
+    <bpmn:exclusiveGateway id="b_dedup" name="Trùng khóa HĐ?" />
+    <bpmn:endEvent id="b_end_dup" name="Bỏ qua trùng (chuyển processed/)" />
+    <bpmn:serviceTask id="b_save" name="Ghi Base hoa_don &amp; nhat_ky_ai" />
+    <bpmn:exclusiveGateway id="b_br01" name="BR-01: ≥5tr / tin cậy&lt;0,8 / thiếu MST?" />
+    <bpmn:serviceTask id="b_no_apv" name="Đánh dấu &quot;Không cần duyệt&quot;" />
+    <bpmn:serviceTask id="b_mk_apv" name="Tạo phiếu Lark Approval" />
+    <bpmn:serviceTask id="b_sync" name="TR-05: Cập nhật Đã duyệt / Từ chối" />
+    <bpmn:exclusiveGateway id="b_merge_out" name="Hợp kết quả" />
+    <bpmn:sendTask id="b_reply_card" name="Gửi thẻ kết quả (/hoadon) &amp; dọn file" />
+    <bpmn:endEvent id="b_end_ok" name="Xong" />
+    <bpmn:serviceTask id="a_extract" name="AI trích xuất JSON + phân loại + tin cậy" />
+    <bpmn:exclusiveGateway id="a_quota_gw" name="Còn hạn mức Claude Pro?" />
+    <bpmn:endEvent id="a_end_wait" name="Giữ file inbox/ chờ chạy lại" />
+    <bpmn:serviceTask id="a_rules" name="Kiểm tra quy tắc (MST, số học, lỗi)" />
+    <bpmn:userTask id="g_approve" name="Xem phiếu &amp; bấm Duyệt / Từ chối" />
+    <bpmn:sequenceFlow id="flow_0" name="" sourceRef="n_send" targetRef="b_ack" />
+    <bpmn:sequenceFlow id="flow_1" name="" sourceRef="b_ack" targetRef="b_merge" />
+    <bpmn:sequenceFlow id="flow_2" name="" sourceRef="b_timer" targetRef="b_merge" />
+    <bpmn:sequenceFlow id="flow_3" name="" sourceRef="b_merge" targetRef="b_redact" />
+    <bpmn:sequenceFlow id="flow_4" name="" sourceRef="b_redact" targetRef="a_extract" />
+    <bpmn:sequenceFlow id="flow_5" name="" sourceRef="a_extract" targetRef="a_quota_gw" />
+    <bpmn:sequenceFlow id="flow_6" name="Hết" sourceRef="a_quota_gw" targetRef="a_end_wait" />
+    <bpmn:sequenceFlow id="flow_7" name="Còn" sourceRef="a_quota_gw" targetRef="a_rules" />
+    <bpmn:sequenceFlow id="flow_8" name="" sourceRef="a_rules" targetRef="b_dedup" />
+    <bpmn:sequenceFlow id="flow_9" name="Trùng" sourceRef="b_dedup" targetRef="b_end_dup" />
+    <bpmn:sequenceFlow id="flow_10" name="Mới" sourceRef="b_dedup" targetRef="b_save" />
+    <bpmn:sequenceFlow id="flow_11" name="Cần kiểm tra" sourceRef="b_save" targetRef="n_review" />
+    <bpmn:sequenceFlow id="flow_12" name="" sourceRef="n_review" targetRef="n_end_rev" />
+    <bpmn:sequenceFlow id="flow_13" name="" sourceRef="b_save" targetRef="b_br01" />
+    <bpmn:sequenceFlow id="flow_14" name="Không" sourceRef="b_br01" targetRef="b_no_apv" />
+    <bpmn:sequenceFlow id="flow_15" name="Có" sourceRef="b_br01" targetRef="b_mk_apv" />
+    <bpmn:sequenceFlow id="flow_16" name="Phiếu duyệt" sourceRef="b_mk_apv" targetRef="g_approve" />
+    <bpmn:sequenceFlow id="flow_17" name="Kết quả duyệt" sourceRef="g_approve" targetRef="b_sync" />
+    <bpmn:sequenceFlow id="flow_18" name="" sourceRef="b_no_apv" targetRef="b_merge_out" />
+    <bpmn:sequenceFlow id="flow_19" name="" sourceRef="b_sync" targetRef="b_merge_out" />
+    <bpmn:sequenceFlow id="flow_20" name="" sourceRef="b_merge_out" targetRef="b_reply_card" />
+    <bpmn:sequenceFlow id="flow_21" name="" sourceRef="b_reply_card" targetRef="b_end_ok" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_shape" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="10" y="40" width="1940" height="690" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_user_di" bpmnElement="lane_user" isHorizontal="true"><dc:Bounds x="40" y="40" width="1910" height="155" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_bot_di" bpmnElement="lane_bot" isHorizontal="true"><dc:Bounds x="40" y="195" width="1910" height="215" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_ai_di" bpmnElement="lane_ai" isHorizontal="true"><dc:Bounds x="40" y="410" width="1910" height="185" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_apv_di" bpmnElement="lane_apv" isHorizontal="true"><dc:Bounds x="40" y="595" width="1910" height="135" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_send_di" bpmnElement="n_send"><dc:Bounds x="90" y="95" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_review_di" bpmnElement="n_review"><dc:Bounds x="902" y="81" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_end_rev_di" bpmnElement="n_end_rev"><dc:Bounds x="1145" y="95" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_timer_di" bpmnElement="b_timer"><dc:Bounds x="90" y="290" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ack_di" bpmnElement="b_ack"><dc:Bounds x="177" y="211" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_merge_di" bpmnElement="b_merge"><dc:Bounds x="361" y="286" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_redact_di" bpmnElement="b_redact"><dc:Bounds x="447" y="276" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_dedup_di" bpmnElement="b_dedup"><dc:Bounds x="801" y="286" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_end_dup_di" bpmnElement="b_end_dup"><dc:Bounds x="805" y="208" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_save_di" bpmnElement="b_save"><dc:Bounds x="902" y="276" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_br01_di" bpmnElement="b_br01"><dc:Bounds x="1141" y="286" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_no_apv_di" bpmnElement="b_no_apv"><dc:Bounds x="1267" y="211" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_mk_apv_di" bpmnElement="b_mk_apv"><dc:Bounds x="1267" y="331" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_sync_di" bpmnElement="b_sync"><dc:Bounds x="1477" y="331" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_merge_out_di" bpmnElement="b_merge_out"><dc:Bounds x="1666" y="286" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_reply_card_di" bpmnElement="b_reply_card"><dc:Bounds x="1732" y="276" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_end_ok_di" bpmnElement="b_end_ok"><dc:Bounds x="1905" y="290" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_extract_di" bpmnElement="a_extract"><dc:Bounds x="447" y="461" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_quota_gw_di" bpmnElement="a_quota_gw"><dc:Bounds x="661" y="471" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_end_wait_di" bpmnElement="a_end_wait"><dc:Bounds x="665" y="548" width="40" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_rules_di" bpmnElement="a_rules"><dc:Bounds x="747" y="461" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_approve_di" bpmnElement="g_approve"><dc:Bounds x="1372" y="626" width="156" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_0_di" bpmnElement="flow_0">
+        <di:waypoint x="130" y="115" />
+        <di:waypoint x="255" y="115" />
+        <di:waypoint x="255" y="211" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_1_di" bpmnElement="flow_1">
+        <di:waypoint x="333" y="245" />
+        <di:waypoint x="385" y="245" />
+        <di:waypoint x="385" y="286" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_2_di" bpmnElement="flow_2">
+        <di:waypoint x="130" y="310" />
+        <di:waypoint x="361" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_3_di" bpmnElement="flow_3">
+        <di:waypoint x="409" y="310" />
+        <di:waypoint x="447" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_4_di" bpmnElement="flow_4">
+        <di:waypoint x="525" y="344" />
+        <di:waypoint x="525" y="461" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_5_di" bpmnElement="flow_5">
+        <di:waypoint x="603" y="495" />
+        <di:waypoint x="661" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_6_di" bpmnElement="flow_6">
+        <di:waypoint x="685" y="519" />
+        <di:waypoint x="685" y="548" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_7_di" bpmnElement="flow_7">
+        <di:waypoint x="709" y="495" />
+        <di:waypoint x="747" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_8_di" bpmnElement="flow_8">
+        <di:waypoint x="825" y="461" />
+        <di:waypoint x="825" y="334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_9_di" bpmnElement="flow_9">
+        <di:waypoint x="825" y="286" />
+        <di:waypoint x="825" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_10_di" bpmnElement="flow_10">
+        <di:waypoint x="849" y="310" />
+        <di:waypoint x="902" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_11_di" bpmnElement="flow_11">
+        <di:waypoint x="980" y="276" />
+        <di:waypoint x="980" y="149" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_12_di" bpmnElement="flow_12">
+        <di:waypoint x="1058" y="115" />
+        <di:waypoint x="1145" y="115" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_13_di" bpmnElement="flow_13">
+        <di:waypoint x="1058" y="310" />
+        <di:waypoint x="1141" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_14_di" bpmnElement="flow_14">
+        <di:waypoint x="1189" y="310" />
+        <di:waypoint x="1222" y="310" />
+        <di:waypoint x="1222" y="245" />
+        <di:waypoint x="1267" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_15_di" bpmnElement="flow_15">
+        <di:waypoint x="1189" y="310" />
+        <di:waypoint x="1222" y="310" />
+        <di:waypoint x="1222" y="365" />
+        <di:waypoint x="1267" y="365" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_16_di" bpmnElement="flow_16">
+        <di:waypoint x="1345" y="399" />
+        <di:waypoint x="1345" y="660" />
+        <di:waypoint x="1372" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_17_di" bpmnElement="flow_17">
+        <di:waypoint x="1528" y="660" />
+        <di:waypoint x="1555" y="660" />
+        <di:waypoint x="1555" y="399" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_18_di" bpmnElement="flow_18">
+        <di:waypoint x="1423" y="245" />
+        <di:waypoint x="1690" y="245" />
+        <di:waypoint x="1690" y="286" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_19_di" bpmnElement="flow_19">
+        <di:waypoint x="1633" y="365" />
+        <di:waypoint x="1690" y="365" />
+        <di:waypoint x="1690" y="334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_20_di" bpmnElement="flow_20">
+        <di:waypoint x="1714" y="310" />
+        <di:waypoint x="1732" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_21_di" bpmnElement="flow_21">
+        <di:waypoint x="1888" y="310" />
+        <di:waypoint x="1905" y="310" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
